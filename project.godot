@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="GAME401 MVP"
+run/main_scene="uid://d2vobciwcg8b7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://d0ujj6dxwloke"
 
 [display]
 
@@ -28,3 +29,8 @@ window/stretch/aspect="expand"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[xr]
+
+openxr/enabled=true
+shaders/enabled=true
