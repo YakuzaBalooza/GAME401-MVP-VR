@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dcbc4we3pd0ll"]
+
+[ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Scripts/item.gd" id="1_ys0gr"]
+[ext_resource type="ArrayMesh" uid="uid://cddmctbttqh2w" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
+
+[node name="Item" type="Node3D" unique_id=1760490061]
+script = ExtResource("1_ys0gr")
+
+[node name="MeshRoot" type="Node3D" parent="." unique_id=64402378]
+
+[node name="Mesh" type="MeshInstance3D" parent="MeshRoot" unique_id=239756563]
+mesh = ExtResource("2_76mu4")

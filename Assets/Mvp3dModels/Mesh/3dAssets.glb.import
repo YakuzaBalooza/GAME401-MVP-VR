@@ -1,0 +1,235 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://f0kllleh04y0"
+path="res://.godot/imported/3dAssets.glb-ca0d3800195963ca2af1cd27a311b3f9.scn"
+
+[deps]
+
+source_file="res://Assets/Mvp3dModels/Mesh/3dAssets.glb"
+dest_files=["res://.godot/imported/3dAssets.glb-ca0d3800195963ca2af1cd27a311b3f9.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Pallete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Mvp3dModels/Tex/endsaga.tres",
+"use_external/path": "uid://djw4rw4vh7jx4"
+}
+},
+"meshes": {
+"3dAssets_Cube_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/brick.res",
+"save_to_file/path": "uid://c25v6hsox0gvj"
+},
+"3dAssets_ashtray": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/ashtray.res",
+"save_to_file/path": "uid://bf7w6yfek3gy5"
+},
+"3dAssets_baseball": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/baseball.res",
+"save_to_file/path": "uid://cc7axj1xawxt0"
+},
+"3dAssets_basket": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/basket.res",
+"save_to_file/path": "uid://da07ufw08fqif"
+},
+"3dAssets_beer_bottle": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/bottle.res",
+"save_to_file/path": "uid://bhcjuer1ryuws"
+},
+"3dAssets_bell": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/bell.res",
+"save_to_file/path": "uid://dvhj56hj62en5"
+},
+"3dAssets_bolt": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/bolt.res",
+"save_to_file/path": "uid://cwfkicsq1eaic"
+},
+"3dAssets_book": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/book.res",
+"save_to_file/path": "uid://vvioi0di50s7"
+},
+"3dAssets_boot": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/boot.res",
+"save_to_file/path": "uid://yyt2gpew0l42"
+},
+"3dAssets_bowl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/bowl.res",
+"save_to_file/path": "uid://cs4t0hyo7nxq8"
+},
+"3dAssets_button": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/button.res",
+"save_to_file/path": "uid://c2erqmav00mxo"
+},
+"3dAssets_candelabra": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/candle.res",
+"save_to_file/path": "uid://b2qh42xntm3qb"
+},
+"3dAssets_cassette": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/cassette.res",
+"save_to_file/path": "uid://brdoyf4vgnsmd"
+},
+"3dAssets_chalice_scaled": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/chalice.res",
+"save_to_file/path": "uid://cc1mkoq0xthfe"
+},
+"3dAssets_chess_piece": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/chess.res",
+"save_to_file/path": "uid://if0nir1slr46"
+},
+"3dAssets_coil": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/coil.res",
+"save_to_file/path": "uid://bd7v21g633n4g"
+},
+"3dAssets_comb_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/comb.res",
+"save_to_file/path": "uid://ckerskbqbym"
+},
+"3dAssets_crown": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/crown.res",
+"save_to_file/path": "uid://cpdk6u5sew4lx"
+},
+"3dAssets_golfball": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/golfball.res",
+"save_to_file/path": "uid://umni6w4ro6xn"
+},
+"3dAssets_hanger": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Mvp3dModels/Res/hanger.res",
+"save_to_file/path": "uid://c0xsnj23tud28"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

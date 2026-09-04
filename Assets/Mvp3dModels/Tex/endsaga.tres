@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djw4rw4vh7jx4"]
+
+[ext_resource type="Texture2D" uid="uid://bppwmxxw4p36t" path="res://Assets/Mvp3dModels/Tex/endesga-64-32x.png" id="1_rep1o"]
+
+[resource]
+albedo_texture = ExtResource("1_rep1o")

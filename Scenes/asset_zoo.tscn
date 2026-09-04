@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bxgq5og6mr3xp"]
+
+[ext_resource type="Material" uid="uid://djw4rw4vh7jx4" path="res://Assets/Mvp3dModels/Tex/endsaga.tres" id="1_kqtqg"]
+[ext_resource type="ArrayMesh" uid="uid://b42tspvtus38m" path="res://Assets/Mvp3dModels/Res/ashtray.res" id="2_sj530"]
+[ext_resource type="ArrayMesh" uid="uid://cccmsqkfrur6u" path="res://Assets/Mvp3dModels/Res/baseball.res" id="3_nps02"]
+[ext_resource type="ArrayMesh" uid="uid://c24yjjhk1nnb4" path="res://Assets/Mvp3dModels/Res/basket.res" id="4_n0q3l"]
+[ext_resource type="ArrayMesh" uid="uid://cddmctbttqh2w" path="res://Assets/Mvp3dModels/Res/bell.res" id="5_qyb2m"]
+[ext_resource type="ArrayMesh" uid="uid://bhwqfr2jhbwww" path="res://Assets/Mvp3dModels/Res/bolt.res" id="6_5dtds"]
+[ext_resource type="ArrayMesh" uid="uid://dcy354ub7i1u5" path="res://Assets/Mvp3dModels/Res/book.res" id="7_21s3t"]
+[ext_resource type="ArrayMesh" uid="uid://b6ee0ptjaj2te" path="res://Assets/Mvp3dModels/Res/boot.res" id="8_u0gvc"]
+[ext_resource type="ArrayMesh" uid="uid://diauubqak0pex" path="res://Assets/Mvp3dModels/Res/bottle.res" id="9_oodgh"]
+[ext_resource type="ArrayMesh" uid="uid://bonkvrup7atms" path="res://Assets/Mvp3dModels/Res/bowl.res" id="10_acvju"]
+[ext_resource type="ArrayMesh" uid="uid://c5f3oya3apury" path="res://Assets/Mvp3dModels/Res/brick.res" id="11_7ae8y"]
+[ext_resource type="ArrayMesh" uid="uid://b6qx1b4ml7mit" path="res://Assets/Mvp3dModels/Res/button.res" id="12_jw64w"]
+[ext_resource type="ArrayMesh" uid="uid://cxkn0f57spl2i" path="res://Assets/Mvp3dModels/Res/candle.res" id="13_7ox7e"]
+[ext_resource type="ArrayMesh" uid="uid://bemcpp36fgtl8" path="res://Assets/Mvp3dModels/Res/cassette.res" id="14_ekn3b"]
+[ext_resource type="ArrayMesh" uid="uid://dackufxokchh" path="res://Assets/Mvp3dModels/Res/chalice.res" id="15_4d1fd"]
+[ext_resource type="ArrayMesh" uid="uid://cm3xp1cryewh2" path="res://Assets/Mvp3dModels/Res/chess.res" id="16_kg5f4"]
+[ext_resource type="ArrayMesh" uid="uid://cmrehio37njm7" path="res://Assets/Mvp3dModels/Res/coil.res" id="17_uh2tc"]
+[ext_resource type="ArrayMesh" uid="uid://bsqvvqb0dwwce" path="res://Assets/Mvp3dModels/Res/comb.res" id="18_3y4kw"]
+[ext_resource type="ArrayMesh" uid="uid://dkraxjkmskwto" path="res://Assets/Mvp3dModels/Res/crown.res" id="19_uanam"]
+[ext_resource type="ArrayMesh" uid="uid://b1h2drrffulno" path="res://Assets/Mvp3dModels/Res/golfball.res" id="20_ym3m4"]
+[ext_resource type="ArrayMesh" uid="uid://x3grf5mrkwwc" path="res://Assets/Mvp3dModels/Res/hanger.res" id="21_46u7l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ivh0"]
+material = ExtResource("1_kqtqg")
+
+[node name="AssetZoo" type="Node3D" unique_id=200486135]
+
+[node name="Models" type="Node3D" parent="." unique_id=1617957553]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Models" unique_id=1864012710]
+mesh = SubResource("BoxMesh_3ivh0")
+
+[node name="Ashtray" type="MeshInstance3D" parent="Models" unique_id=1495902236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("2_sj530")
+
+[node name="Baseball" type="MeshInstance3D" parent="Models" unique_id=569915113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, 0)
+mesh = ExtResource("3_nps02")
+
+[node name="Basket" type="MeshInstance3D" parent="Models" unique_id=1230983556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -0.25)
+mesh = ExtResource("4_n0q3l")
+
+[node name="Bell" type="MeshInstance3D" parent="Models" unique_id=1992566380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, -1.25)
+mesh = ExtResource("5_qyb2m")
+
+[node name="Bolt" type="MeshInstance3D" parent="Models" unique_id=123688790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+mesh = ExtResource("6_5dtds")
+
+[node name="Book" type="MeshInstance3D" parent="Models" unique_id=1127174739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.75)
+mesh = ExtResource("7_21s3t")
+
+[node name="Boot" type="MeshInstance3D" parent="Models" unique_id=1000375571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -1.75)
+mesh = ExtResource("8_u0gvc")
+
+[node name="Bottle" type="MeshInstance3D" parent="Models" unique_id=1029771501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("9_oodgh")
+
+[node name="Bowl" type="MeshInstance3D" parent="Models" unique_id=408200741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("10_acvju")
+
+[node name="Brick" type="MeshInstance3D" parent="Models" unique_id=1642360987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("11_7ae8y")
+
+[node name="Button" type="MeshInstance3D" parent="Models" unique_id=397079216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("12_jw64w")
+
+[node name="Candle" type="MeshInstance3D" parent="Models" unique_id=1016773382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("13_7ox7e")
+
+[node name="Cassette" type="MeshInstance3D" parent="Models" unique_id=1614069441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("14_ekn3b")
+
+[node name="Chalice" type="MeshInstance3D" parent="Models" unique_id=1771971421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("15_4d1fd")
+
+[node name="Chess" type="MeshInstance3D" parent="Models" unique_id=1251706452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("16_kg5f4")
+
+[node name="Coil" type="MeshInstance3D" parent="Models" unique_id=463920837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("17_uh2tc")
+
+[node name="Comb" type="MeshInstance3D" parent="Models" unique_id=1494936691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("18_3y4kw")
+
+[node name="Crown" type="MeshInstance3D" parent="Models" unique_id=505961199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("19_uanam")
+
+[node name="Golfball" type="MeshInstance3D" parent="Models" unique_id=1374251277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("20_ym3m4")
+
+[node name="Hanger" type="MeshInstance3D" parent="Models" unique_id=1621456042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -0.25)
+mesh = ExtResource("21_46u7l")
