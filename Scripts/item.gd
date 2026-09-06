@@ -1,2 +1,61 @@
 class_name Item extends Node3D
 #Items are what pop out of the whack-a-mole holes.
+
+
+@onready var anim := $AnimationPlayer
+
+##Reference to MeshData resource for random Item meshes.
+@export var meshes : MeshData
+##The length of the MeshRes array in meshes.
+var mesh_length : int = 0
+
+##Whether or not this Item is currently risen and thus interactable.
+var risen : bool = false
+##The random range of time (in seconds) to wait before rising again.
+@export var RandomDelayTime : Vector2 = Vector2(2.0, 10.0)
+
+func _ready() -> void:
+	hide()
+	mesh_length = meshes.MeshRes.size() - 1
+
+func _process(delta: float) -> void:
+	%Mesh.rotation.y += delta * 2
+
+##Start normal gameplay loop.
+func start() -> void:
+	random_wait()
+
+##Rise up and allow to be hit.
+func do_rise() -> void:
+	show()
+	risen = true
+	%Mesh.mesh = meshes.MeshRes[randi_range(0, mesh_length)]
+	anim.play("Rise")
+	await anim.animation_finished
+	await get_tree().create_timer(2.0).timeout
+	do_fall(false)
+
+##Fall back down and hide after fall is complete.
+##Can still be hit so long as the fall is still ongoing!
+func do_fall(_fast: bool) -> void:
+	anim.play("Fall")
+	await anim.animation_finished
+	risen = false
+	hide()
+	random_wait()
+
+##Wait a random amount of time (via RandomDelayTime range) before rising again.
+func random_wait() -> void:
+	if Global.whack_active:
+		await get_tree().create_timer(randf_range(RandomDelayTime.x, RandomDelayTime.y)).timeout
+		do_rise()
+
+func _on_area_3d_body_entered(_body: Node3D) -> void:
+	try_hit()
+
+func try_hit() -> void:
+	if risen:
+		do_fall(true)
+		Global.score += 1
+	else:
+		pass
