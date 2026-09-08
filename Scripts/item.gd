@@ -15,7 +15,7 @@ var risen : bool = false
 @export var RandomDelayTime : Vector2 = Vector2(2.0, 10.0)
 
 func _ready() -> void:
-	hide()
+	$Root.hide()
 	mesh_length = meshes.MeshRes.size() - 1
 
 func _process(delta: float) -> void:
@@ -27,13 +27,15 @@ func start() -> void:
 
 ##Rise up and allow to be hit.
 func do_rise() -> void:
-	show()
+	$Root.show()
 	risen = true
-	%Mesh.mesh = meshes.MeshRes[randi_range(0, mesh_length)]
+	%Mesh.mesh = meshes.MeshRes[Global.rng.randi_range(0, mesh_length)]
 	anim.play("Rise")
 	await anim.animation_finished
-	await get_tree().create_timer(2.0).timeout
-	do_fall(false)
+	$Timer.start(2.0)
+	await $Timer.timeout
+	if risen:
+		do_fall(false)
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
@@ -41,13 +43,14 @@ func do_fall(_fast: bool) -> void:
 	anim.play("Fall")
 	await anim.animation_finished
 	risen = false
-	hide()
+	$Root.hide()
 	random_wait()
 
 ##Wait a random amount of time (via RandomDelayTime range) before rising again.
 func random_wait() -> void:
 	if Global.whack_active:
-		await get_tree().create_timer(randf_range(RandomDelayTime.x, RandomDelayTime.y)).timeout
+		$Timer.start(Global.rng.randf_range(RandomDelayTime.x, RandomDelayTime.y))
+		await $Timer.timeout
 		do_rise()
 
 func _on_area_3d_body_entered(_body: Node3D) -> void:

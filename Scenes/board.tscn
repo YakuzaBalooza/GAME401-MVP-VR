@@ -2,13 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7aci441a6gj4" path="res://Scripts/board.gd" id="1_2wvcj"]
 [ext_resource type="PackedScene" uid="uid://dcbc4we3pd0ll" path="res://Scenes/item.tscn" id="1_tnbny"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnbny"]
-albedo_color = Color(0.85646725, 0.5506951, 0.21209751, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3ivh0"]
-material = SubResource("StandardMaterial3D_tnbny")
-size = Vector3(3, 1, 3)
+[ext_resource type="ArrayMesh" uid="uid://dv8g667tccfdy" path="res://Assets/Env/Res/env_board.res" id="3_uh3b8"]
 
 [node name="Board" type="Node3D" unique_id=316085282]
 script = ExtResource("1_2wvcj")
@@ -16,33 +10,32 @@ script = ExtResource("1_2wvcj")
 [node name="Items" type="Node3D" parent="." unique_id=272172732]
 
 [node name="Item" parent="Items" unique_id=1760490061 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.75, 0, 0)
 
 [node name="Item2" parent="Items" unique_id=1538769413 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
 [node name="Item3" parent="Items" unique_id=1493845589 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.75, 0, 0)
 
 [node name="Item4" parent="Items" unique_id=287825476 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.75, 0, -0.75)
 
 [node name="Item5" parent="Items" unique_id=1108774939 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, -0.75)
 
 [node name="Item6" parent="Items" unique_id=1763004009 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.75, 0, -0.75)
 
 [node name="Item7" parent="Items" unique_id=204959076 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.75, 0, -1.5)
 
 [node name="Item8" parent="Items" unique_id=2110475964 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, -1.5)
 
 [node name="Item9" parent="Items" unique_id=1488957598 instance=ExtResource("1_tnbny")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.75, 0, -1.5)
 
-[node name="TempMesh" type="Node3D" parent="." unique_id=735845943]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TempMesh" unique_id=1353596343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1)
-mesh = SubResource("BoxMesh_3ivh0")
+[node name="EnvBoard" type="MeshInstance3D" parent="." unique_id=724755671]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -0.5)
+mesh = ExtResource("3_uh3b8")

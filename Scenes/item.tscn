@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Scripts/item.gd" id="1_ys0gr"]
 [ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
 [ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_u06aw"]
+[ext_resource type="ArrayMesh" uid="uid://0rrjl602ysdl" path="res://Assets/Env/Res/env_hole.res" id="4_btogu"]
+[ext_resource type="Texture2D" uid="uid://bdb14jlcn5kpy" path="res://Assets/Env/env_light.png" id="5_tnst4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_76mu4"]
 radius = 0.25
@@ -53,6 +55,18 @@ tracks/3/keys = {
 "points": PackedFloat32Array(0.5, 0, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 0, 1), Color(1, 1, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_btogu"]
 length = 0.001
@@ -99,6 +113,18 @@ tracks/3/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_u06aw"]
@@ -147,6 +173,18 @@ tracks/3/keys = {
 "points": PackedFloat32Array(-0.001007081, -0.25, 0, 0.25, 0.25, 0.5, -0.33333334, 0, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 0, 0), Color(1, 1, 0, 1), Color(1, 1, 0, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_btogu"]
 _data = {
@@ -176,6 +214,17 @@ shape = SubResource("SphereShape3D_76mu4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=413489501]
 libraries/ = SubResource("AnimationLibrary_btogu")
-speed_scale = 2.0
+speed_scale = 4.0
+
+[node name="EnvHole" type="MeshInstance3D" parent="." unique_id=1498673027]
+mesh = ExtResource("4_btogu")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1180637998]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.05, 0)
+modulate = Color(1, 1, 0, 0)
+axis = 1
+texture = ExtResource("5_tnst4")
+
+[node name="Timer" type="Timer" parent="." unique_id=398473884]
 
 [connection signal="body_entered" from="Root/Area3D" to="." method="_on_area_3d_body_entered"]

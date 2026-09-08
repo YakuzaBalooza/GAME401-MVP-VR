@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1df3p23agwye"]
+
+[ext_resource type="ArrayMesh" uid="uid://c22fjnymc44v1" path="res://Assets/Env/Res/env_wall.res" id="1_2cd81"]
+
+[node name="EnvRoom" type="Node3D" unique_id=778616997]
+
+[node name="EnvWall" type="MeshInstance3D" parent="." unique_id=384360073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 8, -4, 0, 4)
+mesh = ExtResource("1_2cd81")
+
+[node name="EnvWall2" type="MeshInstance3D" parent="." unique_id=1439972755]
+transform = Transform3D(-4.371139e-08, 0, 8, 0, 1, 0, -1, 0, -3.496911e-07, 4, 0, 4)
+mesh = ExtResource("1_2cd81")
+
+[node name="EnvWall3" type="MeshInstance3D" parent="." unique_id=2013070288]
+transform = Transform3D(-1, 0, -1.2079664e-06, 0, 1, 0, 1.509958e-07, 0, -8, 4, 0, -4)
+mesh = ExtResource("1_2cd81")
+
+[node name="EnvWall4" type="MeshInstance3D" parent="." unique_id=1218459764]
+transform = Transform3D(7.54979e-08, 0, -8, 0, 1, 0, 1, 0, 6.039832e-07, -4, 0, -4)
+mesh = ExtResource("1_2cd81")
