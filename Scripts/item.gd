@@ -1,7 +1,6 @@
 class_name Item extends Node3D
 #Items are what pop out of the whack-a-mole holes.
 
-
 @onready var anim := $AnimationPlayer
 
 ##Reference to MeshData resource for random Item meshes.
@@ -13,6 +12,9 @@ var mesh_length : int = 0
 var risen : bool = false
 ##The random range of time (in seconds) to wait before rising again.
 @export var RandomDelayTime : Vector2 = Vector2(2.0, 10.0)
+
+@export var SfxRise : AudioStream
+@export var SfxHit : AudioStream
 
 func _ready() -> void:
 	$Root.hide()
@@ -27,15 +29,17 @@ func start() -> void:
 
 ##Rise up and allow to be hit.
 func do_rise() -> void:
-	$Root.show()
-	risen = true
-	%Mesh.mesh = meshes.MeshRes[Global.rng.randi_range(0, mesh_length)]
-	anim.play("Rise")
-	await anim.animation_finished
-	$Timer.start(2.0)
-	await $Timer.timeout
-	if risen:
-		do_fall(false)
+	if Global.whack_active:
+		$Root.show()
+		risen = true
+		%Mesh.mesh = meshes.MeshRes[Global.rng.randi_range(0, mesh_length)]
+		$Sfx.play_sound(SfxRise, 0.2)
+		anim.play("Rise")
+		await anim.animation_finished
+		$Timer.start(2.0)
+		await $Timer.timeout
+		if risen:
+			do_fall(false)
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
@@ -60,5 +64,10 @@ func try_hit() -> void:
 	if risen:
 		do_fall(true)
 		Global.score += 1
+		$Sfx.play_sound(SfxHit, 0.9)
+		#EnvHole tween anim
+		$EnvHole.scale = Vector3(1.2,0.5,1.2)
+		var tween := create_tween()
+		tween.tween_property($EnvHole, "scale", Vector3(.8,.8,.8), 0.5)
 	else:
 		pass

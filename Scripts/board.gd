@@ -1,10 +1,24 @@
 extends Node3D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	Global.whack_active = true
-	for c in $Items.get_children():
-		c.start()
-
 func test_hit(i: int) -> void:
 	$Items.get_child(i).try_hit()
+
+func start_game() -> void:
+	if !Global.whack_active:
+		Global.whack_active = true
+		Global.score = 0
+		$WhackTimer.start()
+		for c in $Items.get_children():
+			c.start()
+
+func _process(_delta: float) -> void:
+	if Global.whack_active:
+		Global.whack_time_left = $WhackTimer.time_left
+	%Score.text = str(Global.score)
+	%Time.text = str(int(Global.whack_time_left))
+
+func _on_whack_timer_timeout() -> void:
+	stop_game()
+
+func stop_game() -> void:
+	Global.whack_active = false

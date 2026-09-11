@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c7aci441a6gj4" path="res://Scripts/board.gd" id="1_2wvcj"]
 [ext_resource type="PackedScene" uid="uid://dcbc4we3pd0ll" path="res://Scenes/item.tscn" id="1_tnbny"]
 [ext_resource type="ArrayMesh" uid="uid://dv8g667tccfdy" path="res://Assets/Env/Res/env_board.res" id="3_uh3b8"]
+[ext_resource type="FontFile" uid="uid://dye4lnjkxt5p8" path="res://Assets/Font/ChivoMono-Bold.ttf" id="4_shhme"]
 
 [node name="Board" type="Node3D" unique_id=316085282]
 script = ExtResource("1_2wvcj")
@@ -39,3 +40,36 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.75, 0, -1.5)
 [node name="EnvBoard" type="MeshInstance3D" parent="." unique_id=724755671]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -0.5)
 mesh = ExtResource("3_uh3b8")
+
+[node name="WhackTimer" type="Timer" parent="." unique_id=512314075]
+wait_time = 30.0
+
+[node name="Text" type="Node3D" parent="." unique_id=1300502818]
+
+[node name="Score" type="Label3D" parent="Text" unique_id=805207454]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.375, -2.25)
+text = "0"
+font = ExtResource("4_shhme")
+font_size = 48
+
+[node name="Label" type="Label3D" parent="Text" unique_id=254649883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.625, -2.25)
+text = "SCORE"
+font = ExtResource("4_shhme")
+outline_size = 8
+
+[node name="Time" type="Label3D" parent="Text" unique_id=1337789424]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.375, -2.25)
+text = "0"
+font = ExtResource("4_shhme")
+font_size = 48
+
+[node name="Label2" type="Label3D" parent="Text" unique_id=1910711936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.625, -2.25)
+text = "TIME"
+font = ExtResource("4_shhme")
+outline_size = 8
+
+[connection signal="timeout" from="WhackTimer" to="." method="_on_whack_timer_timeout"]

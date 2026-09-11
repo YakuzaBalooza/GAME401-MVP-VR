@@ -15,3 +15,5 @@ var score : int = 0
 
 ##Whether the whack-a-mole game is active or not.
 var whack_active : bool = false
+##The current time left for whack-a-mole.
+var whack_time_left : float = 0.0

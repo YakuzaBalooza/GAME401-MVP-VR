@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Scripts/item.gd" id="1_ys0gr"]
 [ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
 [ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_u06aw"]
+[ext_resource type="AudioStream" uid="uid://cn41jlwuujtlb" path="res://Assets/Audio/itemRise.ogg" id="3_jmixh"]
 [ext_resource type="ArrayMesh" uid="uid://0rrjl602ysdl" path="res://Assets/Env/Res/env_hole.res" id="4_btogu"]
 [ext_resource type="Texture2D" uid="uid://bdb14jlcn5kpy" path="res://Assets/Env/env_light.png" id="5_tnst4"]
+[ext_resource type="AudioStream" uid="uid://ctm1bmmd7wxbb" path="res://Assets/Audio/itemHit.ogg" id="6_renmp"]
+[ext_resource type="Script" uid="uid://jef2g6m278yl" path="res://Scripts/sfx_mgr.gd" id="7_66iod"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_76mu4"]
 radius = 0.25
@@ -196,6 +199,8 @@ _data = {
 [node name="Item" type="Node3D" unique_id=1760490061]
 script = ExtResource("1_ys0gr")
 meshes = ExtResource("2_u06aw")
+SfxRise = ExtResource("3_jmixh")
+SfxHit = ExtResource("6_renmp")
 
 [node name="Root" type="Node3D" parent="." unique_id=206326401]
 
@@ -217,6 +222,7 @@ libraries/ = SubResource("AnimationLibrary_btogu")
 speed_scale = 4.0
 
 [node name="EnvHole" type="MeshInstance3D" parent="." unique_id=1498673027]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = ExtResource("4_btogu")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1180637998]
@@ -226,5 +232,9 @@ axis = 1
 texture = ExtResource("5_tnst4")
 
 [node name="Timer" type="Timer" parent="." unique_id=398473884]
+
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=917317096]
+stream = ExtResource("6_renmp")
+script = ExtResource("7_66iod")
 
 [connection signal="body_entered" from="Root/Area3D" to="." method="_on_area_3d_body_entered"]
