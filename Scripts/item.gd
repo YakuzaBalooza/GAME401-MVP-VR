@@ -20,7 +20,7 @@ func _ready() -> void:
 	$Root.hide()
 	mesh_length = meshes.MeshRes.size() - 1
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	%Mesh.rotation.y += delta * 2
 
 ##Start normal gameplay loop.
