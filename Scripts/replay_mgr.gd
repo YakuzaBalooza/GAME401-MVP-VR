@@ -1,0 +1,42 @@
+extends Node3D
+
+var replay_running : bool = false
+var cur_data : ReplayData
+
+func _ready() -> void:
+	replay_start()
+
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		replay_stop()
+		get_tree().quit() # default behavior
+
+func replay_start() -> void:
+	if !replay_running:
+		cur_data = ReplayData.new()
+		cur_data.rng_seed = Global.rng.seed
+		replay_running = true
+
+func replay_stop() -> void:
+	if replay_running:
+		replay_running = false
+		var t := Time.get_date_string_from_system()
+		var s := "user://replayData/replay_" + t + "_" + str(Global.rng.seed) + ".tres"
+		cur_data.date = t
+		cur_data.frames = cur_data.input_test1.size()
+		ResourceSaver.save(cur_data, s)
+
+func _physics_process(_delta: float) -> void:
+	#Process test numpad.
+	for i in range(1, 10):
+		var input : bool = Input.is_action_just_pressed("test" + str(i))
+		if input:
+			$Objects/Board.test_hit(i-1)
+		if replay_running:
+			cur_data.get("input_test" + str(i)).append(input)
+	
+	#Process test start.
+	if Input.is_action_just_pressed("testStart"):
+		$Objects/Board.start_game()
+	if replay_running:
+		cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))

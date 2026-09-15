@@ -1,0 +1,14 @@
+[gd_resource type="Theme" format=3 uid="uid://be5mjra2qj4tu"]
+
+[ext_resource type="FontFile" uid="uid://dye4lnjkxt5p8" path="res://Assets/Font/ChivoMono-Bold.ttf" id="1_ct44f"]
+
+[resource]
+default_font = ExtResource("1_ct44f")
+default_font_size = 16
+Label/colors/font_color = Color(0.9, 0.9, 0.9, 1)
+Label/colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+Label/colors/font_shadow_color = Color(0.1, 0.1, 0.1, 0.5019608)
+Label/constants/outline_size = 2
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 1

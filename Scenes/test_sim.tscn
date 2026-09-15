@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/env_room.tscn" id="2_ldthy"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="3_25ek4"]
-[ext_resource type="PackedScene" uid="uid://fi0n7ru0hkqw" path="res://Scenes/hud.tscn" id="4_bpn5q"]
 [ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="5_ldthy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
@@ -47,8 +46,6 @@ mesh = SubResource("BoxMesh_bo1nx")
 
 [node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("3_25ek4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
-
-[node name="HUD" parent="." unique_id=1271272226 instance=ExtResource("4_bpn5q")]
 
 [node name="SimHud" parent="." unique_id=1165174211 node_paths=PackedStringArray("BoardRef") instance=ExtResource("5_ldthy")]
 BoardRef = NodePath("../Objects/Board")

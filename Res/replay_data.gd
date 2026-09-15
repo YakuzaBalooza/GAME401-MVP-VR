@@ -2,6 +2,10 @@ class_name ReplayData extends Resource
 
 ##The RNG seed used in this replay.
 @export var rng_seed : int
+##The date this replay was saved. Used only in UI.
+@export var date : String
+##The length of this replay, in frames.
+@export var frames : int
 
 ##The inputs made this session; each index is a different physics frame.
 @export var input_test1 : Array[bool]

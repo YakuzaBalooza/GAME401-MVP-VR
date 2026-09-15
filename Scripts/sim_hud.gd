@@ -1,10 +1,22 @@
 extends Control
 
 @export var BoardRef : Node3D
+@export var Descriptions : Array[String]
+@export var Warnings : Array[String]
 
 var cur_data : ReplayData
 var frame : int = 0
 var sim_active : bool = false
+
+func _ready() -> void:
+	btn_desc(3)
+
+func btn_desc(i: int) -> void:
+	%Desc.text = Descriptions[i]
+
+func btn_warn(i: int) -> void:
+	%Warn.text = Warnings[i]
+	%WarnAnim.play("Warn")
 
 func _on_load_pressed() -> void:
 	var dialog = FileDialog.new()
@@ -17,12 +29,29 @@ func _on_load_pressed() -> void:
 	dialog.popup_centered_ratio()
 
 func setup(s: String) -> void:
-	if s.contains("replay"):
-		cur_data = ResourceLoader.load(s)
+	if !sim_active:
+		if s.contains("replay") and s.contains(".tres"):
+			cur_data = ResourceLoader.load(s)
+			Global.rng.seed = cur_data.rng_seed
+			update()
+		else:
+			btn_warn(3)
+	else:
+		btn_warn(2)
+
+func update() -> void:
+	%Date.text = cur_data.date
+	%Seed.text = str(cur_data.rng_seed)
+	%Frame.text = str(cur_data.frames)
 
 func _on_start_pressed() -> void:
 	if cur_data:
-		sim_active = true
+		if !sim_active:
+			sim_active = true
+		else:
+			btn_warn(1)
+	else:
+		btn_warn(0)
 
 func _physics_process(_delta: float) -> void:
 	if sim_active:
@@ -42,4 +71,21 @@ func process_frame(f: int) -> void:
 		BoardRef.start_game()
 
 func _on_reset_pressed() -> void:
+	Global.whack_active = false
+	Global.score = 0
+	Global.whack_time_left = 0
 	get_tree().reload_current_scene()
+
+func _on_load_mouse_entered() -> void:
+	btn_desc(0)
+func _on_start_mouse_entered() -> void:
+	btn_desc(1)
+func _on_reset_mouse_entered() -> void:
+	btn_desc(2)
+
+func _on_load_mouse_exited() -> void:
+	btn_desc(3)
+func _on_start_mouse_exited() -> void:
+	btn_desc(3)
+func _on_reset_mouse_exited() -> void:
+	btn_desc(3)

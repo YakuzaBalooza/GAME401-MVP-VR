@@ -3,7 +3,7 @@ extends Node
 var rng : RandomNumberGenerator
 func _ready() -> void:
 	rng = RandomNumberGenerator.new()
-	rng.seed = hash("test")
+	rng.seed = randi()
 	print(str(rng.seed))
 
 var time_elapsed : float = 0.0

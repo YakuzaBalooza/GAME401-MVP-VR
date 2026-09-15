@@ -1,6 +1,42 @@
 [gd_scene format=3 uid="uid://b66vak6k3b42a"]
 
 [ext_resource type="Script" uid="uid://e8tug8eaw52e" path="res://Scripts/sim_hud.gd" id="1_75wy6"]
+[ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="2_8liaa"]
+
+[sub_resource type="Animation" id="Animation_uqihl"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_8liaa"]
+resource_name = "Warn"
+length = 3.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.6666667, 0, 1, -0.6666667, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2, 3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uqihl"]
+_data = {
+&"RESET": SubResource("Animation_uqihl"),
+&"Warn": SubResource("Animation_8liaa")
+}
 
 [node name="SimHud" type="Control" unique_id=1165174211]
 layout_mode = 3
@@ -10,30 +46,148 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_75wy6")
+Descriptions = Array[String](["Load a ReplayData .tres file.", "Start playing back the selected ReplayData.", "Reload and reset this simulator scene.", "..."])
+Warnings = Array[String](["Cannot start without ReplayData! Load data first.", "Cannot start a replay that's already running! Reset the scene first.", "Cannot load new ReplayData while a replay is active! Reset the scene first.", "Selected file is not ReplayData! ReplayData starts with \"replay\"."])
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1586095153]
+[node name="Desc" type="Label" parent="." unique_id=1439727794]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 32.0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 285.0
+offset_bottom = 60.0
+theme = ExtResource("2_8liaa")
+text = "Load a ReplayData .tres file."
+
+[node name="Warn" type="Label" parent="." unique_id=501564311]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0.19999999, 0.19999999, 1)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 285.0
+offset_bottom = 36.0
+theme = ExtResource("2_8liaa")
+text = "Load a ReplayData .tres file."
+
+[node name="WarnAnim" type="AnimationPlayer" parent="Warn" unique_id=1860324762]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_uqihl")
+speed_scale = 0.75
+
+[node name="Btns" type="VBoxContainer" parent="." unique_id=1586095153]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
 offset_top = 64.0
-offset_right = 256.0
+offset_right = 240.0
 offset_bottom = 256.0
 theme_override_constants/separation = 8
 
-[node name="Load" type="Button" parent="VBoxContainer" unique_id=1881814911]
+[node name="Load" type="Button" parent="Btns" unique_id=1881814911]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Load Replay Data"
 
-[node name="Start" type="Button" parent="VBoxContainer" unique_id=1476771377]
+[node name="Start" type="Button" parent="Btns" unique_id=1476771377]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Start Replay"
 
-[node name="Reset" type="Button" parent="VBoxContainer" unique_id=80833702]
+[node name="Reset" type="Button" parent="Btns" unique_id=80833702]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Reset Scene"
 
-[connection signal="pressed" from="VBoxContainer/Load" to="." method="_on_load_pressed"]
-[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/Reset" to="." method="_on_reset_pressed"]
+[node name="GridContainer" type="Panel" parent="." unique_id=1392503992]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -152.0
+offset_right = 256.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="GridContainer" unique_id=112046843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/MarginContainer" unique_id=302248016]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="GridContainer/MarginContainer/VBoxContainer" unique_id=1837757187]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Replay Information"
+
+[node name="GridContainer" type="GridContainer" parent="GridContainer/MarginContainer/VBoxContainer" unique_id=4253065]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="txtDate" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=227549880]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Date:"
+
+[node name="Date" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2019129701]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "x"
+horizontal_alignment = 2
+
+[node name="txtSeed" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1533258520]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Seed:"
+
+[node name="Seed" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1613440002]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "x"
+horizontal_alignment = 2
+
+[node name="txtFrame" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=748782295]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "# Frames:"
+
+[node name="Frame" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1797733470]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "x"
+horizontal_alignment = 2
+
+[connection signal="mouse_entered" from="Btns/Load" to="." method="_on_load_mouse_entered"]
+[connection signal="mouse_exited" from="Btns/Load" to="." method="_on_load_mouse_exited"]
+[connection signal="pressed" from="Btns/Load" to="." method="_on_load_pressed"]
+[connection signal="mouse_entered" from="Btns/Start" to="." method="_on_start_mouse_entered"]
+[connection signal="mouse_exited" from="Btns/Start" to="." method="_on_start_mouse_exited"]
+[connection signal="pressed" from="Btns/Start" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="Btns/Reset" to="." method="_on_reset_mouse_entered"]
+[connection signal="mouse_exited" from="Btns/Reset" to="." method="_on_reset_mouse_exited"]
+[connection signal="pressed" from="Btns/Reset" to="." method="_on_reset_pressed"]

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bqq0g2debr71y" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://fi0n7ru0hkqw" path="res://Scenes/hud.tscn" id="3_8gbba"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjgbg"]
 
@@ -71,5 +70,3 @@ mesh = SubResource("BoxMesh_bo1nx")
 
 [node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
-
-[node name="HUD" parent="." unique_id=1271272226 instance=ExtResource("3_8gbba")]
