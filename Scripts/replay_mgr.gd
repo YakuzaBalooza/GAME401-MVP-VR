@@ -1,9 +1,11 @@
-extends Node3D
+class_name ReplayMgr extends Node3D
 
 var replay_running : bool = false
 var cur_data : ReplayData
+var frame : int = 0
 
 func _ready() -> void:
+	Global.replay_mgr = self
 	replay_start()
 
 func _notification(what):
@@ -16,9 +18,11 @@ func replay_start() -> void:
 		cur_data = ReplayData.new()
 		cur_data.rng_seed = Global.rng.seed
 		replay_running = true
+		add_replay_event("Replay recording start.")
 
 func replay_stop() -> void:
 	if replay_running:
+		add_replay_event("Stopping replay recording.")
 		replay_running = false
 		var t := Time.get_date_string_from_system()
 		var s := "user://replayData/replay_" + t + "_" + str(Global.rng.seed) + ".tres"
@@ -32,11 +36,23 @@ func _physics_process(_delta: float) -> void:
 		var input : bool = Input.is_action_just_pressed("test" + str(i))
 		if input:
 			$Objects/Board.test_hit(i-1)
+			if replay_running:
+				add_replay_event("Input "+'test'+str(i)+" made.")
 		if replay_running:
 			cur_data.get("input_test" + str(i)).append(input)
 	
 	#Process test start.
 	if Input.is_action_just_pressed("testStart"):
 		$Objects/Board.start_game()
+		if replay_running:
+			add_replay_event("Input 'testStart' made.")
 	if replay_running:
 		cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))
+		frame += 1
+
+func add_replay_event(s: String) -> void:
+	if replay_running:
+		var e : String = str(frame)
+		e += ";"
+		e += s
+		cur_data.events.append(e)

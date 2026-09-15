@@ -17,3 +17,6 @@ var score : int = 0
 var whack_active : bool = false
 ##The current time left for whack-a-mole.
 var whack_time_left : float = 0.0
+
+##The current ref to ReplayMgr.
+var replay_mgr : ReplayMgr

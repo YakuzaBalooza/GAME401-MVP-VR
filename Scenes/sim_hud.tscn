@@ -103,14 +103,14 @@ text = "Reset Scene"
 [node name="GridContainer" type="Panel" parent="." unique_id=1392503992]
 self_modulate = Color(0.5, 0.5, 0.5, 1)
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -152.0
-offset_right = 256.0
-offset_bottom = -16.0
-grow_vertical = 0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -256.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 152.0
+grow_horizontal = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="GridContainer" unique_id=112046843]
 layout_mode = 1
@@ -181,6 +181,38 @@ size_flags_horizontal = 3
 theme = ExtResource("2_8liaa")
 text = "x"
 horizontal_alignment = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1729331703]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -200.0
+offset_right = 576.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=744297487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer" unique_id=547075058]
+layout_mode = 2
+
+[node name="Events" type="VBoxContainer" parent="Panel/MarginContainer/ScrollContainer" unique_id=2024695274]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [connection signal="mouse_entered" from="Btns/Load" to="." method="_on_load_mouse_entered"]
 [connection signal="mouse_exited" from="Btns/Load" to="." method="_on_load_mouse_exited"]

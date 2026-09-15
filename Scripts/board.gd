@@ -10,6 +10,8 @@ func start_game() -> void:
 		$WhackTimer.start()
 		for c in $Items.get_children():
 			c.start()
+		if Global.replay_mgr:
+			Global.replay_mgr.add_replay_event("Starting whack-a-mole.")
 
 func _process(_delta: float) -> void:
 	if Global.whack_active:
@@ -22,3 +24,5 @@ func _on_whack_timer_timeout() -> void:
 
 func stop_game() -> void:
 	Global.whack_active = false
+	if Global.replay_mgr:
+			Global.replay_mgr.add_replay_event("Ending whack-a-mole.")

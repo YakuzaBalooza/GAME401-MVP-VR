@@ -16,6 +16,8 @@ var risen : bool = false
 @export var SfxRise : AudioStream
 @export var SfxHit : AudioStream
 
+var index : int = 0
+
 func _ready() -> void:
 	$Root.hide()
 	mesh_length = meshes.MeshRes.size() - 1
@@ -30,6 +32,8 @@ func start() -> void:
 ##Rise up and allow to be hit.
 func do_rise() -> void:
 	if Global.whack_active:
+		if Global.replay_mgr:
+			Global.replay_mgr.add_replay_event("Item #"+str(index)+" is rising.")
 		$Root.show()
 		risen = true
 		%Mesh.mesh = meshes.MeshRes[Global.rng.randi_range(0, mesh_length)]
@@ -45,6 +49,8 @@ func do_rise() -> void:
 ##Can still be hit so long as the fall is still ongoing!
 func do_fall(_fast: bool) -> void:
 	anim.play("Fall")
+	if Global.replay_mgr:
+		Global.replay_mgr.add_replay_event("Item #"+str(index)+" is falling.")
 	await anim.animation_finished
 	risen = false
 	$Root.hide()
@@ -62,6 +68,8 @@ func _on_area_3d_body_entered(_body: Node3D) -> void:
 
 func try_hit() -> void:
 	if risen:
+		if Global.replay_mgr:
+			Global.replay_mgr.add_replay_event("Item #"+str(index)+" was hit!.")
 		do_fall(true)
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)
@@ -69,5 +77,3 @@ func try_hit() -> void:
 		$EnvHole.scale = Vector3(1.2,0.5,1.2)
 		var tween := create_tween()
 		tween.tween_property($EnvHole, "scale", Vector3(.8,.8,.8), 0.5)
-	else:
-		pass

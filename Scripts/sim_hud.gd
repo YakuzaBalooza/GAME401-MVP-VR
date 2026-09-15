@@ -1,4 +1,4 @@
-extends Control
+class_name SimHud extends Control
 
 @export var BoardRef : Node3D
 @export var Descriptions : Array[String]
@@ -7,6 +7,7 @@ extends Control
 var cur_data : ReplayData
 var frame : int = 0
 var sim_active : bool = false
+var event_id : int = 0
 
 func _ready() -> void:
 	btn_desc(3)
@@ -60,6 +61,9 @@ func _physics_process(_delta: float) -> void:
 			print("Replay finished on frame " + str(frame) + ".")
 		else:
 			process_frame(frame)
+			if does_event_exist_on_this_frame():
+				add_event_to_ui(cur_data.events[event_id])
+				event_id += 1
 			frame += 1
 
 func process_frame(f: int) -> void:
@@ -89,3 +93,15 @@ func _on_start_mouse_exited() -> void:
 	btn_desc(3)
 func _on_reset_mouse_exited() -> void:
 	btn_desc(3)
+
+func does_event_exist_on_this_frame() -> bool:
+	for e in cur_data.events:
+		var i := int(e.left(e.find(";")))
+		if frame == i:
+			return true
+	return false
+
+func add_event_to_ui(s: String) -> void:
+	var txt : EventTxt = EventTxt.new()
+	txt.setup(s)
+	%Events.add_child(txt)
