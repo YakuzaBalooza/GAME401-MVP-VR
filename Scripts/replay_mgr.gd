@@ -18,11 +18,9 @@ func replay_start() -> void:
 		cur_data = ReplayData.new()
 		cur_data.rng_seed = Global.rng.seed
 		replay_running = true
-		add_replay_event("Replay recording start.")
 
 func replay_stop() -> void:
 	if replay_running:
-		add_replay_event("Stopping replay recording.")
 		replay_running = false
 		var t := Time.get_date_string_from_system()
 		var s := "user://replayData/replay_" + t + "_" + str(Global.rng.seed) + ".tres"

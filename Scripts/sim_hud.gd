@@ -8,6 +8,7 @@ var cur_data : ReplayData
 var frame : int = 0
 var sim_active : bool = false
 var event_id : int = 0
+var event_queue : Array[String]
 
 func _ready() -> void:
 	btn_desc(3)
@@ -35,6 +36,7 @@ func setup(s: String) -> void:
 			cur_data = ResourceLoader.load(s)
 			Global.rng.seed = cur_data.rng_seed
 			update()
+			event_queue = cur_data.events
 		else:
 			btn_warn(3)
 	else:
@@ -49,6 +51,7 @@ func _on_start_pressed() -> void:
 	if cur_data:
 		if !sim_active:
 			sim_active = true
+			add_event_to_ui("0;Starting replay playback.")
 		else:
 			btn_warn(1)
 	else:
@@ -58,7 +61,8 @@ func _physics_process(_delta: float) -> void:
 	if sim_active:
 		if frame >= cur_data.input_test1.size():
 			sim_active = false
-			print("Replay finished on frame " + str(frame) + ".")
+			add_event_to_ui(str(frame) + ";" + "Replay finished.")
+			%Scroll.vertical_scroll_mode = %Scroll.SCROLL_MODE_AUTO
 		else:
 			process_frame(frame)
 			if does_event_exist_on_this_frame():
@@ -67,7 +71,6 @@ func _physics_process(_delta: float) -> void:
 			frame += 1
 
 func process_frame(f: int) -> void:
-	print("Processing frame " + str(f) + ".")
 	for i in range(1, 10):
 		if cur_data.get("input_test" + str(i))[f]:
 			BoardRef.test_hit(i-1)
@@ -95,7 +98,7 @@ func _on_reset_mouse_exited() -> void:
 	btn_desc(3)
 
 func does_event_exist_on_this_frame() -> bool:
-	for e in cur_data.events:
+	for e in event_queue:
 		var i := int(e.left(e.find(";")))
 		if frame == i:
 			return true
@@ -105,3 +108,4 @@ func add_event_to_ui(s: String) -> void:
 	var txt : EventTxt = EventTxt.new()
 	txt.setup(s)
 	%Events.add_child(txt)
+	%Scroll.set_deferred("scroll_vertical", %Scroll.get_v_scroll_bar().max_value)

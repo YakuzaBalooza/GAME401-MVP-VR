@@ -1,5 +1,11 @@
 extends Node3D
 
+func _ready() -> void:
+	var i : int = 0
+	for c in $Items.get_children():
+		c.index = i
+		i += 1
+
 func test_hit(i: int) -> void:
 	$Items.get_child(i).try_hit()
 
