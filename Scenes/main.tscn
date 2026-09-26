@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bqq0g2debr71y" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_8gbba"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjgbg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3ivh0"]
 material = SubResource("StandardMaterial3D_jjgbg")
-size = Vector3(0.2, 0.2, 0.2)
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ivh0"]
+radius = 0.1
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -42,12 +46,22 @@ tracker = &"left_hand"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=661440859]
 mesh = SubResource("BoxMesh_3ivh0")
 
+[node name="Area3D" type="Area3D" parent="XROrigin3D/LeftHand" unique_id=32618538]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/Area3D" unique_id=1751020160]
+shape = SubResource("SphereShape3D_3ivh0")
+
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1138320486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=1791488301]
 mesh = SubResource("BoxMesh_3ivh0")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/RightHand" unique_id=1862160022]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/Area3D" unique_id=199392766]
+shape = SubResource("SphereShape3D_3ivh0")
 
 [node name="Environment" type="Node3D" parent="." unique_id=1217847796]
 
@@ -65,4 +79,8 @@ mesh = SubResource("BoxMesh_bo1nx")
 [node name="Objects" type="Node3D" parent="." unique_id=880624636]
 
 [node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_bo1nx")]
-transform = Transform3D(0.35, 0, 0, 0, -1.5298985e-08, -0.35, 0, 0.35, -1.5298985e-08, 0, 0.5, -0.75)
+transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0.09058665, 0, 0.5, -0.75)
+
+[node name="ReplayMgr" type="Node3D" parent="." unique_id=1366493940]
+script = ExtResource("3_8gbba")
+metadata/_custom_type_script = "uid://c66g6ruwr6j8d"

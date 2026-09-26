@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
 [ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_u06aw"]
 [ext_resource type="AudioStream" uid="uid://cn41jlwuujtlb" path="res://Assets/Audio/itemRise.ogg" id="3_jmixh"]
-[ext_resource type="ArrayMesh" uid="uid://0rrjl602ysdl" path="res://Assets/Env/Res/env_hole.res" id="4_btogu"]
+[ext_resource type="ArrayMesh" uid="uid://cdjmqhnun80a1" path="res://Assets/Env/Res/env_hole.res" id="4_btogu"]
 [ext_resource type="Texture2D" uid="uid://bdb14jlcn5kpy" path="res://Assets/Env/env_light.png" id="5_tnst4"]
 [ext_resource type="AudioStream" uid="uid://ctm1bmmd7wxbb" path="res://Assets/Audio/itemHit.ogg" id="6_renmp"]
 [ext_resource type="Script" uid="uid://jef2g6m278yl" path="res://Scripts/sfx_mgr.gd" id="7_66iod"]
@@ -209,7 +209,7 @@ transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Root/MeshRoot" unique_id=239756563]
 unique_name_in_owner = true
-transform = Transform3D(0.4829629, 0.12940954, 0, -0.12940954, 0.4829629, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.4829629, -0.1294095, 0, -5.65667e-09, -2.1110978e-08, -0.49999997, 0.12940952, 0.48296288, -2.1855692e-08, 0, 0, 0)
 mesh = ExtResource("2_76mu4")
 
 [node name="Area3D" type="Area3D" parent="Root" unique_id=1133645597]

@@ -23,7 +23,7 @@ func _ready() -> void:
 	mesh_length = meshes.MeshRes.size() - 1
 
 func _physics_process(delta: float) -> void:
-	%Mesh.rotation.y += delta * 2
+	%Mesh.rotation.z += delta * 2
 
 ##Start normal gameplay loop.
 func start() -> void:

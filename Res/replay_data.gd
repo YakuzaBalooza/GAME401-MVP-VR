@@ -22,3 +22,7 @@ class_name ReplayData extends Resource
 @export var input_test8 : Array[bool]
 @export var input_test9 : Array[bool]
 @export var input_testStart : Array[bool]
+
+@export var controller_transform_left : Array[Vector3]
+@export var controller_transform_right : Array[Vector3]
+@export var camera_transform : Array[Vector3]

@@ -46,4 +46,4 @@ mesh = SubResource("BoxMesh_bo1nx")
 [node name="Objects" type="Node3D" parent="." unique_id=880624636]
 
 [node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_qc4db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+transform = Transform3D(1, 0, 0, 0, 0.25881907, -0.9659258, 0, 0.9659258, 0.25881907, 0, 0.5, -1.5)
