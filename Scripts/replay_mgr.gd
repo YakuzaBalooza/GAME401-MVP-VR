@@ -23,30 +23,35 @@ func replay_stop() -> void:
 	if replay_running:
 		replay_running = false
 		var t := Time.get_date_string_from_system()
-		var s := "user://replayData/replay_" + t + "_" + str(Global.rng.seed) + ".tres"
+		var s := "user://replay_" + t + "_" + str(Global.rng.seed) + ".tres"
 		cur_data.date = t
-		cur_data.frames = cur_data.input_test1.size()
+		cur_data.frames = cur_data.camera_transform.size()
 		ResourceSaver.save(cur_data, s)
 
 func _physics_process(_delta: float) -> void:
-	#Process test numpad.
-	for i in range(1, 10):
-		var input : bool = Input.is_action_just_pressed("test" + str(i))
-		if input:
-			$Objects/Board.test_hit(i-1)
-			if replay_running:
-				add_replay_event("Input "+'test'+str(i)+" made.")
-		if replay_running:
-			cur_data.get("input_test" + str(i)).append(input)
+	##Process test numpad.
+	#for i in range(1, 10):
+		#var input : bool = Input.is_action_just_pressed("test" + str(i))
+		#if input:
+			#$Objects/Board.test_hit(i-1)
+			#if replay_running:
+				#add_replay_event("Input "+'test'+str(i)+" made.")
+		#if replay_running:
+			#cur_data.get("input_test" + str(i)).append(input)
+	#
+	##Process test start.
+	#if Input.is_action_just_pressed("testStart"):
+		#$Objects/Board.start_game()
+		#if replay_running:
+			#add_replay_event("Input 'testStart' made.")
+	#if replay_running:
+		#cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))
+		#frame += 1
 	
-	#Process test start.
-	if Input.is_action_just_pressed("testStart"):
-		$Objects/Board.start_game()
-		if replay_running:
-			add_replay_event("Input 'testStart' made.")
-	if replay_running:
-		cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))
-		frame += 1
+	#Process controller and camera transforms
+	cur_data.controller_transform_left.append(%LeftHand.transform)
+	cur_data.controller_transform_right.append(%RightHand.transform)
+	cur_data.camera_transform.append(%XRCamera3D.transform)
 
 func add_replay_event(s: String) -> void:
 	if replay_running:

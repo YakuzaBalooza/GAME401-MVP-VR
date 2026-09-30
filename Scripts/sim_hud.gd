@@ -59,7 +59,7 @@ func _on_start_pressed() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if sim_active:
-		if frame >= cur_data.input_test1.size():
+		if frame >= cur_data.camera_transform.size():
 			sim_active = false
 			add_event_to_ui(str(frame) + ";" + "Replay finished.")
 			%Scroll.vertical_scroll_mode = %Scroll.SCROLL_MODE_AUTO
@@ -71,11 +71,17 @@ func _physics_process(_delta: float) -> void:
 			frame += 1
 
 func process_frame(f: int) -> void:
-	for i in range(1, 10):
-		if cur_data.get("input_test" + str(i))[f]:
-			BoardRef.test_hit(i-1)
-	if cur_data.input_testStart[f]:
-		BoardRef.start_game()
+	##Process test input
+	#for i in range(1, 10):
+		#if cur_data.get("input_test" + str(i))[f]:
+			#BoardRef.test_hit(i-1)
+	#if cur_data.input_testStart[f]:
+		#BoardRef.start_game()
+	
+	#Process controller and camera transforms
+	%XRCamera3D.transform = cur_data.camera_transform[f]
+	%LeftHand.transform = cur_data.controller_transform_left[f]
+	%RightHand.transform = cur_data.controller_transform_right[f]
 
 func _on_reset_pressed() -> void:
 	Global.whack_active = false

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cb2tvpyfgxl2f"]
+
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_p2uld"]
+[ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_qedjf"]
+[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="4_p2uld"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_jmixh"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ivh0"]
+radius = 0.06
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_bo1nx"]
+sky_material = SubResource("ProceduralSkyMaterial_jjgbg")
+
+[sub_resource type="Environment" id="Environment_8gbba"]
+background_mode = 2
+sky = SubResource("Sky_bo1nx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+material = SubResource("StandardMaterial3D_bo1nx")
+size = Vector3(10, 0.5, 10)
+
+[node name="Main" type="Node3D" unique_id=1528990105]
+
+[node name="XROrigin3D" type="Marker3D" parent="." unique_id=163862263]
+
+[node name="XRCamera3D" type="Camera3D" parent="XROrigin3D" unique_id=1466594847]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="LeftHand" type="MeshInstance3D" parent="XROrigin3D" unique_id=661440859]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+mesh = SubResource("SphereMesh_jmixh")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/LeftHand" unique_id=32618538]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/Area3D" unique_id=1751020160]
+shape = SubResource("SphereShape3D_3ivh0")
+
+[node name="RightHand" type="MeshInstance3D" parent="XROrigin3D" unique_id=1791488301]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+mesh = SubResource("SphereMesh_jmixh")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/RightHand" unique_id=1862160022]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/Area3D" unique_id=199392766]
+shape = SubResource("SphereShape3D_3ivh0")
+
+[node name="Environment" type="Node3D" parent="." unique_id=1217847796]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=3928356]
+environment = SubResource("Environment_8gbba")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1371714511]
+transform = Transform3D(1, 6.352574e-08, -6.8784125e-08, 3.8154546e-09, 0.7071067, 0.7071068, 9.174907e-08, -0.7071068, 0.7071067, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=377314717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_bo1nx")
+
+[node name="Objects" type="Node3D" parent="." unique_id=880624636]
+
+[node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_p2uld")]
+transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0.09058665, 0, 0.5, -0.5)
+
+[node name="ReplayMgr" type="Node3D" parent="." unique_id=1366493940]
+script = ExtResource("3_qedjf")
+metadata/_custom_type_script = "uid://c66g6ruwr6j8d"
+
+[node name="SimHud" parent="." unique_id=1165174211 instance=ExtResource("4_p2uld")]

@@ -213,6 +213,7 @@ transform = Transform3D(0.4829629, -0.1294095, 0, -5.65667e-09, -2.1110978e-08, 
 mesh = ExtResource("2_76mu4")
 
 [node name="Area3D" type="Area3D" parent="Root" unique_id=1133645597]
+unique_name_in_owner = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Area3D" unique_id=793379951]
 shape = SubResource("SphereShape3D_76mu4")
@@ -237,4 +238,5 @@ texture = ExtResource("5_tnst4")
 stream = ExtResource("6_renmp")
 script = ExtResource("7_66iod")
 
+[connection signal="area_entered" from="Root/Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Root/Area3D" to="." method="_on_area_3d_body_entered"]

@@ -24,6 +24,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	%Mesh.rotation.z += delta * 2
+	if %Area3D.get_overlapping_areas().size() > 0:
+		try_hit()
 
 ##Start normal gameplay loop.
 func start() -> void:
@@ -68,6 +70,7 @@ func _on_area_3d_body_entered(_body: Node3D) -> void:
 
 func try_hit() -> void:
 	if risen:
+		risen = false
 		if Global.replay_mgr:
 			Global.replay_mgr.add_replay_event("Item #"+str(index)+" was hit!.")
 		do_fall(true)
@@ -77,3 +80,6 @@ func try_hit() -> void:
 		$EnvHole.scale = Vector3(1.2,0.5,1.2)
 		var tween := create_tween()
 		tween.tween_property($EnvHole, "scale", Vector3(.8,.8,.8), 0.5)
+
+func _on_area_3d_area_entered(_area: Area3D) -> void:
+	try_hit()
