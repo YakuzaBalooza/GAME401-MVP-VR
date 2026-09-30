@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cb2tvpyfgxl2f"]
 
+[ext_resource type="ArrayMesh" uid="uid://bqqpwmpnj8yi" path="res://Assets/Debug/DebugArrow.res" id="1_p2uld"]
+[ext_resource type="Script" uid="uid://bjynulv0x1s7h" path="res://Scripts/main_sim.gd" id="1_qedjf"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_p2uld"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_qedjf"]
 [ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="4_p2uld"]
@@ -30,12 +32,19 @@ material = SubResource("StandardMaterial3D_bo1nx")
 size = Vector3(10, 0.5, 10)
 
 [node name="Main" type="Node3D" unique_id=1528990105]
+script = ExtResource("1_qedjf")
 
 [node name="XROrigin3D" type="Marker3D" parent="." unique_id=163862263]
 
 [node name="XRCamera3D" type="Camera3D" parent="XROrigin3D" unique_id=1466594847]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="CamArrow" type="MeshInstance3D" parent="XROrigin3D/XRCamera3D" unique_id=1752479578]
+unique_name_in_owner = true
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("1_p2uld")
 
 [node name="LeftHand" type="MeshInstance3D" parent="XROrigin3D" unique_id=661440859]
 unique_name_in_owner = true
@@ -80,3 +89,9 @@ script = ExtResource("3_qedjf")
 metadata/_custom_type_script = "uid://c66g6ruwr6j8d"
 
 [node name="SimHud" parent="." unique_id=1165174211 instance=ExtResource("4_p2uld")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=540638094]
+unique_name_in_owner = true
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, -0.75, 1, 0.5)
+
+[connection signal="try_cam_change" from="SimHud" to="." method="_on_sim_hud_try_cam_change"]

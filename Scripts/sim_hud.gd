@@ -1,5 +1,7 @@
 class_name SimHud extends Control
 
+signal try_cam_change
+
 @export var BoardRef : Node3D
 @export var Descriptions : Array[String]
 @export var Warnings : Array[String]
@@ -95,12 +97,16 @@ func _on_start_mouse_entered() -> void:
 	btn_desc(1)
 func _on_reset_mouse_entered() -> void:
 	btn_desc(2)
+func _on_camera_mouse_entered() -> void:
+	btn_desc(4)
 
 func _on_load_mouse_exited() -> void:
 	btn_desc(3)
 func _on_start_mouse_exited() -> void:
 	btn_desc(3)
 func _on_reset_mouse_exited() -> void:
+	btn_desc(3)
+func _on_camera_mouse_exited() -> void:
 	btn_desc(3)
 
 func does_event_exist_on_this_frame() -> bool:
@@ -115,3 +121,6 @@ func add_event_to_ui(s: String) -> void:
 	txt.setup(s)
 	%Events.add_child(txt)
 	%Scroll.set_deferred("scroll_vertical", %Scroll.get_v_scroll_bar().max_value)
+
+func _on_camera_pressed() -> void:
+	try_cam_change.emit()

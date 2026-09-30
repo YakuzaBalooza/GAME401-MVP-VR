@@ -46,7 +46,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_75wy6")
-Descriptions = Array[String](["Load a ReplayData .tres file.", "Start playing back the selected ReplayData.", "Reload and reset this simulator scene.", "..."])
+Descriptions = Array[String](["Load a ReplayData .tres file.", "Start playing back the selected ReplayData.", "Reload and reset this simulator scene.", "...", "Change between third-person and player camera views."])
 Warnings = Array[String](["Cannot start without ReplayData! Load data first.", "Cannot start a replay that's already running! Reset the scene first.", "Cannot load new ReplayData while a replay is active! Reset the scene first.", "Selected file is not ReplayData! ReplayData starts with \"replay\"."])
 
 [node name="Desc" type="Label" parent="." unique_id=1439727794]
@@ -81,24 +81,33 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
 offset_top = 64.0
-offset_right = 240.0
-offset_bottom = 256.0
+offset_right = 256.0
+offset_bottom = 320.0
 theme_override_constants/separation = 8
 
 [node name="Load" type="Button" parent="Btns" unique_id=1881814911]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("2_8liaa")
 text = "Load Replay Data"
 
 [node name="Start" type="Button" parent="Btns" unique_id=1476771377]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("2_8liaa")
 text = "Start Replay"
 
 [node name="Reset" type="Button" parent="Btns" unique_id=80833702]
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("2_8liaa")
 text = "Reset Scene"
+
+[node name="Camera" type="Button" parent="Btns" unique_id=1965377511]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_8liaa")
+text = "Change Camera View"
 
 [node name="GridContainer" type="Panel" parent="." unique_id=1392503992]
 self_modulate = Color(0.5, 0.5, 0.5, 1)
@@ -229,3 +238,6 @@ alignment = 2
 [connection signal="mouse_entered" from="Btns/Reset" to="." method="_on_reset_mouse_entered"]
 [connection signal="mouse_exited" from="Btns/Reset" to="." method="_on_reset_mouse_exited"]
 [connection signal="pressed" from="Btns/Reset" to="." method="_on_reset_pressed"]
+[connection signal="mouse_entered" from="Btns/Camera" to="." method="_on_camera_mouse_entered"]
+[connection signal="mouse_exited" from="Btns/Camera" to="." method="_on_camera_mouse_exited"]
+[connection signal="pressed" from="Btns/Camera" to="." method="_on_camera_pressed"]

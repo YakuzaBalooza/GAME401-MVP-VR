@@ -25,7 +25,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	%Mesh.rotation.z += delta * 2
 	if %Area3D.get_overlapping_areas().size() > 0:
-		try_hit()
+		try_hit(%Area3D.get_overlapping_areas()[0].position)
 
 ##Start normal gameplay loop.
 func start() -> void:
@@ -51,8 +51,6 @@ func do_rise() -> void:
 ##Can still be hit so long as the fall is still ongoing!
 func do_fall(_fast: bool) -> void:
 	anim.play("Fall")
-	if Global.replay_mgr:
-		Global.replay_mgr.add_replay_event("Item #"+str(index)+" is falling.")
 	await anim.animation_finished
 	risen = false
 	$Root.hide()
@@ -65,14 +63,14 @@ func random_wait() -> void:
 		await $Timer.timeout
 		do_rise()
 
-func _on_area_3d_body_entered(_body: Node3D) -> void:
-	try_hit()
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	try_hit(body.position)
 
-func try_hit() -> void:
+func try_hit(p: Vector3) -> void:
 	if risen:
 		risen = false
 		if Global.replay_mgr:
-			Global.replay_mgr.add_replay_event("Item #"+str(index)+" was hit!.")
+			Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p))
 		do_fall(true)
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)
@@ -81,5 +79,5 @@ func try_hit() -> void:
 		var tween := create_tween()
 		tween.tween_property($EnvHole, "scale", Vector3(.8,.8,.8), 0.5)
 
-func _on_area_3d_area_entered(_area: Area3D) -> void:
-	try_hit()
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	try_hit(area.position)
