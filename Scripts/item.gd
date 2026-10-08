@@ -70,7 +70,8 @@ func try_hit(p: Vector3) -> void:
 	if risen:
 		risen = false
 		if Global.replay_mgr:
-			Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p))
+			Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p) +
+			", " + str(2.0 - $Timer.time_left) + "sec since rise.")
 		do_fall(true)
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)

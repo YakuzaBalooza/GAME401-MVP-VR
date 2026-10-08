@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dc1hj4bw7o6mv"]
+
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/env_room.tscn" id="3_uveuy"]
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="4_erwqo"]
+[ext_resource type="Script" uid="uid://cq53gisi77ys7" path="res://Scripts/main_sim_altcam.gd" id="7_wb62m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_bo1nx"]
+sky_material = SubResource("ProceduralSkyMaterial_jjgbg")
+
+[sub_resource type="Environment" id="Environment_8gbba"]
+background_mode = 2
+sky = SubResource("Sky_bo1nx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+material = SubResource("StandardMaterial3D_bo1nx")
+size = Vector3(10, 0.5, 10)
+
+[node name="Main" type="Node3D" unique_id=1528990105]
+
+[node name="Environment" type="Node3D" parent="." unique_id=1217847796]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=3928356]
+environment = SubResource("Environment_8gbba")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1371714511]
+transform = Transform3D(1, 6.352574e-08, -6.8784125e-08, 3.8154546e-09, 0.7071067, 0.7071068, 9.174907e-08, -0.7071068, 0.7071067, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=377314717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_bo1nx")
+
+[node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("3_uveuy")]
+
+[node name="Objects" type="Node3D" parent="." unique_id=880624636]
+
+[node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("4_erwqo")]
+transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0.09058665, 0, 0.5, -0.5)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=540638094]
+unique_name_in_owner = true
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.75, 1, 0.5)
+script = ExtResource("7_wb62m")

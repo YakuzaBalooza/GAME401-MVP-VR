@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b8vj7h714puhd"]
+
+[ext_resource type="Script" uid="uid://d4bb7pkfsay5g" path="res://Scripts/opening.gd" id="1_c8s8l"]
+[ext_resource type="Theme" uid="uid://bmxfq4y0fpyvs" path="res://Assets/Font/TxtBig.tres" id="2_c8s8l"]
+[ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="3_r0fqe"]
+
+[node name="Opening" type="Control" unique_id=1739453258]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c8s8l")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1791574606]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -220.0
+offset_right = 512.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+
+[node name="Main" type="Button" parent="VBoxContainer" unique_id=1964772633]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_c8s8l")
+text = "Start Game"
+
+[node name="Simulator" type="Button" parent="VBoxContainer" unique_id=141850620]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_c8s8l")
+text = "Open Simulator"
+
+[node name="MainTxt" type="Label" parent="." unique_id=413921795]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 320.0
+offset_top = 208.0
+offset_right = 1607.0
+offset_bottom = 289.0
+pivot_offset_ratio = Vector2(0.5, 1)
+theme = ExtResource("3_r0fqe")
+text = "A whack-a-mole game where theparticipant reaches out to hit items.
+Aim for a high score!"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="SimTxt" type="Label" parent="." unique_id=693312186]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 320.0
+offset_top = 800.0
+offset_right = 1607.0
+offset_bottom = 881.0
+pivot_offset_ratio = Vector2(0.5, 0)
+theme = ExtResource("3_r0fqe")
+text = "A simulator for reviewing participant play sessions."
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="VBoxContainer/Main" to="." method="_on_main_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Main" to="." method="_on_main_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Main" to="." method="_on_main_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Simulator" to="." method="_on_simulator_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Simulator" to="." method="_on_simulator_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Simulator" to="." method="_on_simulator_pressed"]

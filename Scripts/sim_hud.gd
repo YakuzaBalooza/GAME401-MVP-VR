@@ -9,7 +9,7 @@ signal try_cam_change
 var cur_data : ReplayData
 var frame : int = 0
 var sim_active : bool = false
-var event_id : int = 0
+#var event_id : int = 0  //goes unused
 var event_queue : Array[String]
 
 func _ready() -> void:
@@ -67,9 +67,7 @@ func _physics_process(_delta: float) -> void:
 			%Scroll.vertical_scroll_mode = %Scroll.SCROLL_MODE_AUTO
 		else:
 			process_frame(frame)
-			if does_event_exist_on_this_frame():
-				add_event_to_ui(cur_data.events[event_id])
-				event_id += 1
+			try_events_on_this_frame()
 			frame += 1
 
 func process_frame(f: int) -> void:
@@ -109,12 +107,19 @@ func _on_reset_mouse_exited() -> void:
 func _on_camera_mouse_exited() -> void:
 	btn_desc(3)
 
-func does_event_exist_on_this_frame() -> bool:
+func try_events_on_this_frame() -> void:
+	var a : Array[String] #String array for possible events this frame.
+	
+	#Loop through all events, append to a if frame matches current frame.
 	for e in event_queue:
 		var i := int(e.left(e.find(";")))
 		if frame == i:
-			return true
-	return false
+			a.append(e)
+	
+	#Loop through all queued events for this frame and add to UI.
+	if a.size() > 0: #Only try to do so though if array is populated!
+		for s in a:
+			add_event_to_ui(s)
 
 func add_event_to_ui(s: String) -> void:
 	var txt : EventTxt = EventTxt.new()

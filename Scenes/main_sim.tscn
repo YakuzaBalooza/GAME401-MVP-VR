@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cb2tvpyfgxl2f"]
 
-[ext_resource type="ArrayMesh" uid="uid://bqqpwmpnj8yi" path="res://Assets/Debug/DebugArrow.res" id="1_p2uld"]
+[ext_resource type="ArrayMesh" uid="uid://boytthu77tt07" path="res://Assets/Debug/DebugArrow.res" id="1_p2uld"]
 [ext_resource type="Script" uid="uid://bjynulv0x1s7h" path="res://Scripts/main_sim.gd" id="1_qedjf"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_p2uld"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/env_room.tscn" id="3_pwbqi"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_qedjf"]
 [ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="4_p2uld"]
+[ext_resource type="Script" uid="uid://cq53gisi77ys7" path="res://Scripts/main_sim_altcam.gd" id="7_uqcyf"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_jmixh"]
 radius = 0.05
@@ -79,10 +81,12 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
+[node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("3_pwbqi")]
+
 [node name="Objects" type="Node3D" parent="." unique_id=880624636]
 
 [node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_p2uld")]
-transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0.09058665, 0, 0.5, -0.5)
+transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0.09058665, 0, 0.75, -0.5)
 
 [node name="ReplayMgr" type="Node3D" parent="." unique_id=1366493940]
 script = ExtResource("3_qedjf")
@@ -93,5 +97,6 @@ metadata/_custom_type_script = "uid://c66g6ruwr6j8d"
 [node name="Camera3D" type="Camera3D" parent="." unique_id=540638094]
 unique_name_in_owner = true
 transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, -0.75, 1, 0.5)
+script = ExtResource("7_uqcyf")
 
 [connection signal="try_cam_change" from="SimHud" to="." method="_on_sim_hud_try_cam_change"]

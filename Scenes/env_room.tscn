@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1df3p23agwye"]
 
-[ext_resource type="ArrayMesh" uid="uid://c22fjnymc44v1" path="res://Assets/Env/Res/env_wall.res" id="1_2cd81"]
+[ext_resource type="ArrayMesh" uid="uid://c3pi71avv53i7" path="res://Assets/Env/Res/env_wall.res" id="1_2cd81"]
 
 [node name="EnvRoom" type="Node3D" unique_id=778616997]
 
