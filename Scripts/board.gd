@@ -50,3 +50,7 @@ func _on_area_3d_body_entered(_body: Node3D) -> void:
 
 func _on_area_3d_area_entered(_area: Area3D) -> void:
 	start_game()
+
+func init_event_data(data: EventData) -> void:
+	for d in data.events:
+		$Items.get_child(d.item_id).events.append(d)

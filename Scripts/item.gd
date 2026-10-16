@@ -18,6 +18,9 @@ var risen : bool = false
 
 var index : int = 0
 
+var events : Array[ItemEvent]
+var ev_id : int = 0
+
 func _ready() -> void:
 	$Root.hide()
 	mesh_length = meshes.MeshRes.size() - 1
@@ -29,7 +32,27 @@ func _physics_process(delta: float) -> void:
 
 ##Start normal gameplay loop.
 func start() -> void:
-	random_wait()
+	process_event()
+
+func _on_timer_timeout() -> void:
+	if Global.whack_active:
+		process_event()
+
+func process_event() -> void:
+	$Timer.wait_time = events[ev_id].time
+	var action : String = events[ev_id].action
+	match action:
+		"rise":
+			%Mesh.rotation = events[ev_id].rotation
+			%Mesh.mesh = meshes.MeshRes[events[ev_id].mesh_id]
+			do_rise()
+		"fall":
+			do_fall()
+		"wait":
+			$Timer.start()
+			return
+	$Timer.start()
+	ev_id += 1
 
 ##Rise up and allow to be hit.
 func do_rise() -> void:
@@ -38,30 +61,16 @@ func do_rise() -> void:
 			Global.replay_mgr.add_replay_event("Item #"+str(index)+" is rising.")
 		$Root.show()
 		risen = true
-		%Mesh.mesh = meshes.MeshRes[Global.rng.randi_range(0, mesh_length)]
 		$Sfx.play_sound(SfxRise, 0.2)
-		anim.play("Rise")
-		await anim.animation_finished
-		$Timer.start(2.0)
-		await $Timer.timeout
-		if risen:
-			do_fall(false)
+		anim.play("Rise", -1, 1.0/$Timer.wait_time)
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
-func do_fall(_fast: bool) -> void:
-	anim.play("Fall")
+func do_fall() -> void:
+	anim.play("Fall", -1, 1.0/$Timer.wait_time)
 	await anim.animation_finished
 	risen = false
 	$Root.hide()
-	random_wait()
-
-##Wait a random amount of time (via RandomDelayTime range) before rising again.
-func random_wait() -> void:
-	if Global.whack_active:
-		$Timer.start(Global.rng.randf_range(RandomDelayTime.x, RandomDelayTime.y))
-		await $Timer.timeout
-		do_rise()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	try_hit(body.position)
@@ -72,7 +81,7 @@ func try_hit(p: Vector3) -> void:
 		if Global.replay_mgr:
 			Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p) +
 			", " + str(2.0 - $Timer.time_left) + "sec since rise.")
-		do_fall(true)
+		do_fall()
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)
 		#EnvHole tween anim
