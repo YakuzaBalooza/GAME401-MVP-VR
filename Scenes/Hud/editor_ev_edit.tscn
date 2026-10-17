@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://o0q7mkeu67ei"]
+
+[ext_resource type="Script" uid="uid://nlm3jojjqfxp" path="res://Scripts/editor_ev_edit.gd" id="1_tffn6"]
+[ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="2_qiv8v"]
+[ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="3_dg2ha"]
+
+[node name="EditorEvEdit" type="Panel" unique_id=1669572999]
+custom_minimum_size = Vector2(320, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1600.0
+offset_bottom = -888.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tffn6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=448075723]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1828353178]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Action" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=1339223417]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qiv8v")
+selected = 0
+item_count = 3
+popup/item_0/text = "Wait"
+popup/item_0/id = 0
+popup/item_1/text = "Rise"
+popup/item_1/id = 1
+popup/item_2/text = "Fall"
+popup/item_2/id = 2
+
+[node name="Time" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=1666672191]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_dg2ha")
+placeholder_text = "Type a number (1, 5.2, etc.)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2025540755]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Rotation" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=937683865]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_dg2ha")
+text = "0.0 ; 0.0 ; 0.0"
+
+[node name="RotationEdit" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1083512248]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("3_dg2ha")
+text = "Edit"
+
+[node name="Mesh" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=1833982740]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_dg2ha")
+selected = 0
+item_count = 12
+popup/item_0/text = "Ashtray"
+popup/item_0/id = 0
+popup/item_1/text = "Baseball"
+popup/item_1/id = 1
+popup/item_2/text = "Bell"
+popup/item_2/id = 2
+popup/item_3/text = "Screw"
+popup/item_3/id = 3
+popup/item_4/text = "Bottle"
+popup/item_4/id = 4
+popup/item_5/text = "Lego"
+popup/item_5/id = 5
+popup/item_6/text = "Button"
+popup/item_6/id = 6
+popup/item_7/text = "Chalice"
+popup/item_7/id = 7
+popup/item_8/text = "Chess Piece"
+popup/item_8/id = 8
+popup/item_9/text = "Coil"
+popup/item_9/id = 9
+popup/item_10/text = "Comb"
+popup/item_10/id = 10
+popup/item_11/text = "Golf Ball"
+popup/item_11/id = 11
+
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/Action" to="." method="_on_action_item_selected"]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/Time" to="." method="_on_time_text_submitted"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/RotationEdit" to="." method="_on_rotation_edit_pressed"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/Mesh" to="." method="_on_mesh_item_selected"]

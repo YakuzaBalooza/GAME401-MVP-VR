@@ -45,3 +45,7 @@ func _on_new_pressed() -> void:
 	new.description = "A new, blank event resource."
 	ResourceSaver.save(new, "user://event_" + new.date + ".tres")
 	make_buttons()
+
+func _on_edit_pressed() -> void:
+	Global.cur_data = cur_data
+	get_tree().change_scene_to_file("res://Scenes/Hud/editor.tscn")

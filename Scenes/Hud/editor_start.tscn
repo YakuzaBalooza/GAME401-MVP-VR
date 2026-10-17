@@ -119,3 +119,4 @@ theme = ExtResource("1_nuubi")
 text = "Edit"
 
 [connection signal="pressed" from="Panel/MarginContainer/ScrollContainer/Buttons/New" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="Panel2/MarginContainer/VBoxContainer/Edit" to="." method="_on_edit_pressed"]

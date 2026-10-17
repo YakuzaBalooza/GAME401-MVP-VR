@@ -20,3 +20,7 @@ var whack_time_left : float = 0.0
 
 ##The current ref to ReplayMgr.
 var replay_mgr : ReplayMgr
+
+
+##Current data to edit in Event Editor.
+var cur_data : EventData
