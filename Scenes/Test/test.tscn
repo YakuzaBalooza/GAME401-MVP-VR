@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://3gvsytp52kwp"]
+[gd_scene format=3 uid="uid://cy5wgqqll6c06"]
 
-[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/env_room.tscn" id="2_ldthy"]
-[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="3_25ek4"]
-[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="5_ldthy"]
+[ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="1_qc4db"]
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="2_qc4db"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/Asset/env_room.tscn" id="2_ys1qc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,7 +22,8 @@ albedo_color = Color(0.2, 0.2, 0.2, 1)
 material = SubResource("StandardMaterial3D_bo1nx")
 size = Vector3(10, 0.5, 10)
 
-[node name="TestSim" type="Node3D" unique_id=1528990105]
+[node name="Test" type="Node3D" unique_id=1528990105]
+script = ExtResource("1_qc4db")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=590850870]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2, 0)
@@ -40,12 +41,9 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
-[node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("2_ldthy")]
+[node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("2_ys1qc")]
 
 [node name="Objects" type="Node3D" parent="." unique_id=880624636]
 
-[node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("3_25ek4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
-
-[node name="SimHud" parent="." unique_id=1165174211 node_paths=PackedStringArray("BoardRef") instance=ExtResource("5_ldthy")]
-BoardRef = NodePath("../Objects/Board")
+[node name="Board" parent="Objects" unique_id=316085282 instance=ExtResource("2_qc4db")]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, -0.9659258, 0, 0.9659258, 0.25881907, 0, 0.5, -1.5)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ddfikoj2h4xmr"]
 
 [ext_resource type="Script" uid="uid://c7aci441a6gj4" path="res://Scripts/board.gd" id="1_2wvcj"]
-[ext_resource type="PackedScene" uid="uid://dcbc4we3pd0ll" path="res://Scenes/item.tscn" id="1_tnbny"]
+[ext_resource type="PackedScene" uid="uid://dcbc4we3pd0ll" path="res://Scenes/Object/item.tscn" id="1_tnbny"]
 [ext_resource type="ArrayMesh" uid="uid://bi5hid1ogiqo3" path="res://Assets/Env/Res/env_board.res" id="3_uh3b8"]
 [ext_resource type="FontFile" uid="uid://dye4lnjkxt5p8" path="res://Assets/Font/ChivoMono-Bold.ttf" id="4_shhme"]
 

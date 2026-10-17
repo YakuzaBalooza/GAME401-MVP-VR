@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://s6tf5ev4xxc0"]
+
+[ext_resource type="Script" uid="uid://b2p68yxtmepd2" path="res://Scripts/editor_start.gd" id="1_0d24k"]
+[ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="1_nuubi"]
+
+[node name="EditorStart" type="Control" unique_id=992082882]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0d24k")
+
+[node name="Label" type="Label" parent="." unique_id=308028064]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 1237.0
+offset_bottom = 155.0
+theme = ExtResource("1_nuubi")
+text = "Welcome to the Event Editor!
+This is where you can set up game events for research trials.
+Select a trial or create a new one to get started."
+
+[node name="Panel" type="Panel" parent="." unique_id=1230851557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 192.0
+offset_right = -960.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1779230350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer" unique_id=1180338963]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Panel/MarginContainer/ScrollContainer" unique_id=1189540005]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="New" type="Button" parent="Panel/MarginContainer/ScrollContainer/Buttons" unique_id=1702654478]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme = ExtResource("1_nuubi")
+text = "New"
+
+[node name="Panel2" type="Panel" parent="." unique_id=1116276303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1024.0
+offset_top = 192.0
+offset_right = -64.0
+offset_bottom = -376.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel2" unique_id=903213139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel2/MarginContainer" unique_id=339122343]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Name" type="Label" parent="Panel2/MarginContainer/VBoxContainer" unique_id=2111735923]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_nuubi")
+theme_override_font_sizes/font_size = 48
+text = "..."
+
+[node name="Date" type="Label" parent="Panel2/MarginContainer/VBoxContainer" unique_id=519755732]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_nuubi")
+text = "..."
+
+[node name="Desc" type="Label" parent="Panel2/MarginContainer/VBoxContainer" unique_id=1513332520]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("1_nuubi")
+text = "..."
+
+[node name="Edit" type="Button" parent="Panel2/MarginContainer/VBoxContainer" unique_id=400602289]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme = ExtResource("1_nuubi")
+text = "Edit"
+
+[connection signal="pressed" from="Panel/MarginContainer/ScrollContainer/Buttons/New" to="." method="_on_new_pressed"]

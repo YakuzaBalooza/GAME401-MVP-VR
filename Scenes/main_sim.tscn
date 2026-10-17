@@ -2,10 +2,10 @@
 
 [ext_resource type="ArrayMesh" uid="uid://boytthu77tt07" path="res://Assets/Debug/DebugArrow.res" id="1_p2uld"]
 [ext_resource type="Script" uid="uid://bjynulv0x1s7h" path="res://Scripts/main_sim.gd" id="1_qedjf"]
-[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/board.tscn" id="2_p2uld"]
-[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/env_room.tscn" id="3_pwbqi"]
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="2_p2uld"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/Asset/env_room.tscn" id="3_pwbqi"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_qedjf"]
-[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/sim_hud.tscn" id="4_p2uld"]
+[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/Hud/sim_hud.tscn" id="4_p2uld"]
 [ext_resource type="Script" uid="uid://cq53gisi77ys7" path="res://Scripts/main_sim_altcam.gd" id="7_uqcyf"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_jmixh"]
