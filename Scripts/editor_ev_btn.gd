@@ -19,9 +19,13 @@ func update(event: ItemEvent) -> void:
 		"wait":
 			modulate = Color.WHITE
 		"rise":
-			modulate = Color.PALE_GREEN
+			modulate = Color.SPRING_GREEN
 		"fall":
-			modulate = Color.PALE_VIOLET_RED
+			modulate = Color.RED
 	
 	#1 second equals 64 pixels on the screen for displaying this button
 	custom_minimum_size.x = event.time * 64.0
+
+func set_highlighted(highlight: bool) -> void:
+	if highlight: self_modulate = Color.CYAN
+	else: self_modulate = Color.WHITE

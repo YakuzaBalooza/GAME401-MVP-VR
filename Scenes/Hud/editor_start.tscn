@@ -13,15 +13,24 @@ grow_vertical = 2
 script = ExtResource("1_0d24k")
 
 [node name="Label" type="Label" parent="." unique_id=308028064]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 32.0
-offset_right = 1237.0
-offset_bottom = 155.0
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1024.0
+offset_top = -312.0
+offset_right = -64.0
+offset_bottom = -56.0
+grow_horizontal = 0
+grow_vertical = 0
 theme = ExtResource("1_nuubi")
 text = "Welcome to the Event Editor!
-This is where you can set up game events for research trials.
+Set up game events for trials here.
 Select a trial or create a new one to get started."
+autowrap_mode = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=1230851557]
 layout_mode = 1
@@ -30,7 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
 offset_top = 192.0
-offset_right = -960.0
+offset_right = -1088.0
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -60,6 +69,7 @@ theme_override_constants/separation = 16
 [node name="New" type="Button" parent="Panel/MarginContainer/ScrollContainer/Buttons" unique_id=1702654478]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+tooltip_text = "Left Click this button to create a new game event file."
 theme = ExtResource("1_nuubi")
 text = "New"
 
@@ -68,7 +78,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1024.0
+offset_left = 896.0
 offset_top = 192.0
 offset_right = -64.0
 offset_bottom = -376.0
@@ -115,8 +125,21 @@ text = "..."
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+tooltip_text = "Left Click this button to start editing the selected game event file."
 theme = ExtResource("1_nuubi")
 text = "Edit"
 
+[node name="Back" type="Button" parent="." unique_id=1889774926]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 448.0
+offset_bottom = 128.0
+tooltip_text = "Left Click this button to return to the main meu."
+theme = ExtResource("1_nuubi")
+text = "Back to Main Menu"
+
 [connection signal="pressed" from="Panel/MarginContainer/ScrollContainer/Buttons/New" to="." method="_on_new_pressed"]
 [connection signal="pressed" from="Panel2/MarginContainer/VBoxContainer/Edit" to="." method="_on_edit_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

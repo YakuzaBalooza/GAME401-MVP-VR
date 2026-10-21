@@ -10,6 +10,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Left Click this event to edit it.
+Right Click to delete it from the list."
 button_mask = 3
 script = ExtResource("1_g2kg6")
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8vj7h714puhd"]
 
 [ext_resource type="Script" uid="uid://d4bb7pkfsay5g" path="res://Scripts/opening.gd" id="1_c8s8l"]
-[ext_resource type="Theme" uid="uid://bmxfq4y0fpyvs" path="res://Assets/Font/TxtBig.tres" id="2_c8s8l"]
+[ext_resource type="PackedScene" uid="uid://bn8ljrrkpvm5a" path="res://Scenes/Hud/opening_btn.tscn" id="2_1n4kf"]
 [ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="3_r0fqe"]
 
 [node name="Opening" type="Control" unique_id=1739453258]
@@ -13,64 +13,88 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_c8s8l")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1791574606]
+[node name="Btns" type="VBoxContainer" parent="." unique_id=1791574606]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -512.0
-offset_top = -220.0
-offset_right = 512.0
-offset_bottom = 228.0
-grow_horizontal = 2
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 640.0
+offset_bottom = -56.0
 grow_vertical = 2
-theme_override_constants/separation = 64
+theme_override_constants/separation = 32
 
-[node name="Main" type="Button" parent="VBoxContainer" unique_id=1964772633]
+[node name="Main" parent="Btns" unique_id=1520854275 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme = ExtResource("2_c8s8l")
-text = "Start Game"
+tooltip_text = "Select an EventData to the right first!"
+Subtitle = "Open the main game scene, which has the whack-a-mole game."
 
-[node name="Simulator" type="Button" parent="VBoxContainer" unique_id=141850620]
+[node name="Editor" parent="Btns" unique_id=1719521302 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme = ExtResource("2_c8s8l")
+text = "Event Editor"
+Subtitle = "Open the Event Editor, where game events for trials can be created and edited."
+
+[node name="Simulator" parent="Btns" unique_id=1003227574 instance=ExtResource("2_1n4kf")]
+unique_name_in_owner = true
+layout_mode = 2
 text = "Open Simulator"
+Subtitle = "Open the Simulator, which shows a replay of past play sessions."
 
-[node name="MainTxt" type="Label" parent="." unique_id=413921795]
+[node name="Label" type="Label" parent="." unique_id=857103877]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 320.0
-offset_top = 208.0
-offset_right = 1607.0
-offset_bottom = 289.0
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -136.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 1)
 theme = ExtResource("3_r0fqe")
-text = "A whack-a-mole game where theparticipant reaches out to hit items.
-Aim for a high score!"
-horizontal_alignment = 1
+text = "Button Subtitle"
 vertical_alignment = 2
 
-[node name="SimTxt" type="Label" parent="." unique_id=693312186]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 320.0
-offset_top = 800.0
-offset_right = 1607.0
-offset_bottom = 881.0
-pivot_offset_ratio = Vector2(0.5, 0)
-theme = ExtResource("3_r0fqe")
-text = "A simulator for reviewing participant play sessions."
-horizontal_alignment = 1
+[node name="Panel" type="Panel" parent="." unique_id=174724655]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = 64.0
+offset_right = -64.0
+offset_bottom = -120.0
+grow_horizontal = 0
+grow_vertical = 2
 
-[connection signal="mouse_entered" from="VBoxContainer/Main" to="." method="_on_main_mouse_entered"]
-[connection signal="mouse_exited" from="VBoxContainer/Main" to="." method="_on_main_mouse_exited"]
-[connection signal="pressed" from="VBoxContainer/Main" to="." method="_on_main_pressed"]
-[connection signal="mouse_entered" from="VBoxContainer/Simulator" to="." method="_on_simulator_mouse_entered"]
-[connection signal="mouse_exited" from="VBoxContainer/Simulator" to="." method="_on_simulator_mouse_exited"]
-[connection signal="pressed" from="VBoxContainer/Simulator" to="." method="_on_simulator_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1854686958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer" unique_id=22171170]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Panel/MarginContainer/ScrollContainer" unique_id=519830952]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[connection signal="pressed" from="Btns/Main" to="." method="_on_main_pressed"]
+[connection signal="pressed" from="Btns/Editor" to="." method="_on_editor_pressed"]
+[connection signal="pressed" from="Btns/Simulator" to="." method="_on_simulator_pressed"]

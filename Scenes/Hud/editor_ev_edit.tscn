@@ -36,6 +36,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+tooltip_text = "The action this Item should perform at this time.
+
+WAIT: Don't do anything for the given time.
+RISE: Rise up from the hole.
+FALL: Fall back into the hole."
 theme = ExtResource("2_qiv8v")
 selected = 0
 item_count = 3
@@ -50,6 +55,8 @@ popup/item_2/id = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "The time (in seconds) to perform the given Action for.
+Only type in whole numbers or decimals!"
 theme = ExtResource("3_dg2ha")
 placeholder_text = "Type a number (1, 5.2, etc.)"
 
@@ -60,12 +67,18 @@ size_flags_vertical = 3
 [node name="Rotation" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=937683865]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 1
+tooltip_text = "The new rotation of this Item.
+This will only be applied if Action is Rise."
+mouse_filter = 1
 theme = ExtResource("3_dg2ha")
 text = "0.0 ; 0.0 ; 0.0"
+vertical_alignment = 1
 
 [node name="RotationEdit" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1083512248]
 layout_mode = 2
 size_flags_horizontal = 10
+tooltip_text = "Edit the new rotation of this Item, applied if Action is Rise."
 theme = ExtResource("3_dg2ha")
 text = "Edit"
 
@@ -73,6 +86,7 @@ text = "Edit"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "The model this Item should use."
 theme = ExtResource("3_dg2ha")
 selected = 0
 item_count = 12

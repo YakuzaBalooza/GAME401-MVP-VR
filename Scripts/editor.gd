@@ -14,8 +14,13 @@ func init_data() -> void:
 		%Name.text = cur_data.name
 		%Desc.text = cur_data.description
 
-func row_edit(row_id: int, event_id: int, event: ItemEvent) -> void:
+var cur_ev_btn : EditorEvBtn
+func row_edit(row_id: int, event_id: int, event: ItemEvent, btn: EditorEvBtn) -> void:
 	%Edit.setup(row_id, event_id, event)
+	if cur_ev_btn:
+		cur_ev_btn.set_highlighted(false)
+	cur_ev_btn = btn
+	cur_ev_btn.set_highlighted(true)
 func _on_edit_update(row_id: int, event_id: int, event: ItemEvent) -> void:
 	%Rows.get_child(row_id).update_button(event_id, event)
 

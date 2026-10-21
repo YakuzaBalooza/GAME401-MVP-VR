@@ -1,6 +1,6 @@
 class_name EditorItemRow extends Control
 
-signal edit(row_id: int, event_id: int, event: ItemEvent)
+signal edit(row_id: int, event_id: int, event: ItemEvent, btn: EditorEvBtn)
 
 @export var container : HBoxContainer
 @export var Name : String = "Item 1"
@@ -35,7 +35,7 @@ func make_button(data: ItemEvent) -> void:
 		i += 1
 
 func ev_edit(i: int) -> void:
-	edit.emit(ItemId, i, events[i])
+	edit.emit(ItemId, i, events[i], container.get_child(i))
 
 func ev_delete(id: int) -> void:
 	events.remove_at(id)
