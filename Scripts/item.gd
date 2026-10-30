@@ -44,7 +44,7 @@ func process_event() -> void:
 	match action:
 		"rise":
 			%Mesh.rotation = events[ev_id].rotation
-			%Mesh.mesh = meshes.MeshRes[events[ev_id].mesh_id]
+			%Mesh.mesh = meshes.MeshRes.find_key(events[ev_id].mesh)
 			do_rise()
 		"fall":
 			do_fall()

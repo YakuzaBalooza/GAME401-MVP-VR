@@ -16,6 +16,7 @@
 [ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="14_dy4ll"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="15_xbwxi"]
 [ext_resource type="ArrayMesh" uid="uid://bf7w6yfek3gy5" path="res://Assets/Mvp3dModels/Res/ashtray.res" id="16_f424x"]
+[ext_resource type="PackedScene" uid="uid://cftq7fu3gq550" path="res://Scenes/Hud/editor_generator.tscn" id="17_f424x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q3yw1"]
 sky_top_color = Color(0.12941177, 0.1764706, 0.2, 1)
@@ -50,19 +51,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="Main" unique_id=542576433]
+[node name="RowsOLD" type="Panel" parent="Main" unique_id=542576433]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
 offset_top = 256.0
-offset_right = 24.0
-offset_bottom = 216.0
+offset_right = -64.0
+offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Main/Panel" unique_id=442843239]
+[node name="MarginContainer" type="MarginContainer" parent="Main/RowsOLD" unique_id=442843239]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,153 +76,153 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main/Panel/MarginContainer" unique_id=1711870380]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/RowsOLD/MarginContainer" unique_id=1711870380]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Main/Panel/MarginContainer/VBoxContainer" unique_id=1736827113]
+[node name="ScrollContainer" type="ScrollContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer" unique_id=1736827113]
 custom_minimum_size = Vector2(224, 0)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 3
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=511802310]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer" unique_id=511802310]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Rows" type="VBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2" unique_id=680380723]
+[node name="Rows" type="VBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2" unique_id=680380723]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="Row1" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1840829530 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row1" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1840829530 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain1")
 Icon = ExtResource("3_lojcb")
 
-[node name="Row2" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1464140849 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row2" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1464140849 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain2")
 Name = "Item 2"
 ItemId = 1
 Icon = ExtResource("4_bn6fx")
 
-[node name="Row3" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=172207089 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row3" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=172207089 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain3")
 Name = "Item 3"
 ItemId = 2
 Icon = ExtResource("5_5dlpq")
 
-[node name="Row4" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=188717569 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row4" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=188717569 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain4")
 Name = "Item 4"
 ItemId = 3
 Icon = ExtResource("6_dy4ll")
 
-[node name="Row5" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1234028455 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row5" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1234028455 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain5")
 Name = "Item 5"
 ItemId = 4
 Icon = ExtResource("7_u5br0")
 
-[node name="Row6" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1698489780 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row6" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1698489780 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain6")
 Name = "Item 6"
 ItemId = 5
 Icon = ExtResource("8_xbwxi")
 
-[node name="Row7" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1507835335 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row7" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1507835335 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain7")
 Name = "Item 7"
 ItemId = 6
 Icon = ExtResource("9_f424x")
 
-[node name="Row8" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1789273973 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row8" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=1789273973 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain8")
 Name = "Item 8"
 ItemId = 7
 Icon = ExtResource("10_q3yw1")
 
-[node name="Row9" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=879625851 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
+[node name="Row9" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/Rows" unique_id=879625851 node_paths=PackedStringArray("container") instance=ExtResource("2_okujr")]
 layout_mode = 2
 container = NodePath("../../ScrollContainer2/Containers/Contain9")
 Name = "Item 9"
 ItemId = 8
 Icon = ExtResource("11_wy4ou")
 
-[node name="ScrollContainer2" type="ScrollContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2" unique_id=402024680]
+[node name="ScrollContainer2" type="ScrollContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2" unique_id=402024680]
 layout_mode = 2
 size_flags_horizontal = 3
 vertical_scroll_mode = 3
 
-[node name="Containers" type="VBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2" unique_id=1364647889]
+[node name="Containers" type="VBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2" unique_id=1364647889]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="Contain1" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1593964794]
+[node name="Contain1" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1593964794]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain2" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1737291444]
+[node name="Contain2" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1737291444]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain3" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1323404151]
+[node name="Contain3" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1323404151]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain4" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=328833170]
+[node name="Contain4" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=328833170]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain5" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=453327679]
+[node name="Contain5" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=453327679]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain6" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=2081579876]
+[node name="Contain6" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=2081579876]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain7" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=960513875]
+[node name="Contain7" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=960513875]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain8" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=422351495]
+[node name="Contain8" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=422351495]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Contain9" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1635795423]
+[node name="Contain9" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer2/ScrollContainer2/Containers" unique_id=1635795423]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/Panel/MarginContainer/VBoxContainer" unique_id=1292934261]
+[node name="HBoxContainer" type="HBoxContainer" parent="Main/RowsOLD/MarginContainer/VBoxContainer" unique_id=1292934261]
 layout_mode = 2
 theme_override_constants/separation = 64
 
-[node name="Save" type="Button" parent="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=906257644]
+[node name="Save" type="Button" parent="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer" unique_id=906257644]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("12_5dlpq")
 text = "Save"
 
-[node name="Reset" type="Button" parent="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=835189464]
+[node name="Reset" type="Button" parent="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer" unique_id=835189464]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("12_5dlpq")
 text = "Reset"
 
-[node name="Exit" type="Button" parent="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=303149189]
+[node name="Exit" type="Button" parent="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer" unique_id=303149189]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -229,25 +231,26 @@ text = "Exit"
 
 [node name="Edit" parent="Main" unique_id=1669572999 instance=ExtResource("12_bn6fx")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_bottom = 0.0
-offset_left = 1304.0
+offset_left = -576.0
 offset_top = 32.0
-offset_right = 1816.0
+offset_right = -64.0
 offset_bottom = 224.0
 grow_horizontal = 0
 grow_vertical = 1
 
-[node name="Panel2" type="Panel" parent="Main" unique_id=1647400948]
+[node name="Header" type="Panel" parent="Main" unique_id=1647400948]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 32.0
 offset_right = 1280.0
 offset_bottom = 224.0
 
-[node name="MarginContainer" type="MarginContainer" parent="Main/Panel2" unique_id=1137102382]
+[node name="MarginContainer" type="MarginContainer" parent="Main/Header" unique_id=1137102382]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -259,24 +262,32 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main/Panel2/MarginContainer" unique_id=305240173]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Header/MarginContainer" unique_id=305240173]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Name" type="LineEdit" parent="Main/Panel2/MarginContainer/VBoxContainer" unique_id=398510362]
+[node name="Name" type="LineEdit" parent="Main/Header/MarginContainer/VBoxContainer" unique_id=398510362]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("12_5dlpq")
 placeholder_text = "Type the name for this EventData"
 
-[node name="Desc" type="TextEdit" parent="Main/Panel2/MarginContainer/VBoxContainer" unique_id=136643288]
+[node name="Desc" type="TextEdit" parent="Main/Header/MarginContainer/VBoxContainer" unique_id=136643288]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("14_dy4ll")
 placeholder_text = "Type a short description for this EventData"
 
+[node name="Generator" parent="Main" unique_id=600297158 instance=ExtResource("17_f424x")]
+layout_mode = 1
+offset_left = 64.0
+offset_top = 256.0
+offset_right = -64.0
+offset_bottom = -56.0
+
 [node name="3dPanel" type="Panel" parent="." unique_id=2128860721]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -338,8 +349,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 visible = false
 mesh = ExtResource("16_f424x")
 
-[connection signal="pressed" from="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
-[connection signal="pressed" from="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="Main/Panel/MarginContainer/VBoxContainer/HBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="Main/RowsOLD/MarginContainer/VBoxContainer/HBoxContainer/Exit" to="." method="_on_exit_pressed"]
 [connection signal="start_rotation_edit" from="Main/Edit" to="." method="_on_edit_start_rotation_edit"]
 [connection signal="update" from="Main/Edit" to="." method="_on_edit_update"]

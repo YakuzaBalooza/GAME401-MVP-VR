@@ -16,7 +16,7 @@ func _on_main_pressed() -> void:
 func _on_simulator_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_sim.tscn")
 func _on_editor_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Hud/editor_start.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Hud/editor_v2.tscn")
 
 var res_paths : Array[String]
 func make_buttons() -> void:

@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://cftq7fu3gq550"]
+
+[ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="1_bfhm0"]
+[ext_resource type="Script" uid="uid://csbrfvoq3f3ia" path="res://Scripts/editor_generator.gd" id="2_f6op7"]
+
+[node name="Generator" type="Panel" unique_id=600297158]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -704.0
+offset_bottom = -376.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bfhm0")
+script = ExtResource("2_f6op7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=466878889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=174472158]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1850678303]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="TxtTrailNum" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1645125055]
+layout_mode = 2
+size_flags_vertical = 3
+text = "# of Trials"
+vertical_alignment = 1
+
+[node name="EditTrialNum" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=855016166]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Type any non-decimal number, negatives will be turned positive"
+
+[node name="BoxRandomBool" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1391999911]
+layout_mode = 2
+
+[node name="TxtRandom" type="Label" parent="MarginContainer/VBoxContainer/GridContainer/BoxRandomBool" unique_id=434979824]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Randomize Trials"
+vertical_alignment = 1
+
+[node name="EditRandom" type="CheckButton" parent="MarginContainer/VBoxContainer/GridContainer/BoxRandomBool" unique_id=1568072338]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="BoxRandomSeed" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=458514154]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="TxtRandom" type="Label" parent="MarginContainer/VBoxContainer/GridContainer/BoxRandomSeed" unique_id=1123795300]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Randomization Seed"
+vertical_alignment = 1
+
+[node name="EditRandoSeed" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer/BoxRandomSeed" unique_id=524241489]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Type any non-decimal number"
+
+[node name="TxtMeshNum" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1282101078]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Meshes"
+vertical_alignment = 1
+
+[node name="EditMeshNum" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=39523368]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "List models to use in trials, see docs for valid names, seperate w/ \";\" (Ashtray;Bell;Golf)"
+
+[node name="TxtMeshOccur" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=877961584]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Mesh Occurance"
+vertical_alignment = 1
+
+[node name="EditMeshOccur" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=276513415]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Type any non-decimal number, negatives will be turned positive"
+
+[node name="TxtPosNum" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1468037972]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Positions"
+vertical_alignment = 1
+
+[node name="EditPosNum" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=159538687]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "List positions separated with commas (1, 2, 3, etc.), see docs for info and positions"
+
+[node name="TxtPosOccur" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1512751419]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Position Occurance"
+vertical_alignment = 1
+
+[node name="EditPosOccur" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1174792805]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Type any non-decimal number, negatives will be turned positive"
+
+[node name="TxtRotNum" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1074275450]
+layout_mode = 2
+size_flags_vertical = 3
+text = "# of Rotations"
+vertical_alignment = 1
+
+[node name="EditRotNum" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1373041597]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "List all rotation directions to use in trials, see docs for valid names"
+
+[node name="TxtRotOccur" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=2048396568]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Rotation Occurance"
+vertical_alignment = 1
+
+[node name="EditRotOccur" type="LineEdit" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1006483831]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Type any non-decimal number, negatives will be turned positive"
+
+[node name="Generate" type="Button" parent="MarginContainer/VBoxContainer" unique_id=370282083]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Generate Trials"
+
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditTrialNum" to="." method="text_update" binds= [0]]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/GridContainer/BoxRandomBool/EditRandom" to="." method="_on_edit_random_toggled"]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/BoxRandomSeed/EditRandoSeed" to="." method="text_update" binds= [1]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditMeshNum" to="." method="text_update" binds= [2]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditMeshOccur" to="." method="text_update" binds= [3]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditPosNum" to="." method="text_update" binds= [4]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditPosOccur" to="." method="text_update" binds= [5]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditRotNum" to="." method="text_update" binds= [6]]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/GridContainer/EditRotOccur" to="." method="text_update" binds= [7]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Generate" to="." method="_on_generate_pressed"]

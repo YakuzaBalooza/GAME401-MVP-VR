@@ -16,5 +16,18 @@
 
 [resource]
 script = ExtResource("1_tmumi")
-MeshRes = Array[ArrayMesh]([ExtResource("1_j4w6f"), ExtResource("2_2t6hj"), ExtResource("3_b1llk"), ExtResource("4_lrxt1"), ExtResource("5_n58ru"), ExtResource("6_2at6j"), ExtResource("7_83swq"), ExtResource("8_1d4po"), ExtResource("9_ndipq"), ExtResource("10_6kmsp"), ExtResource("11_dr660"), ExtResource("13_qwvyw")])
+MeshRes = Dictionary[String, ArrayMesh]({
+"Ashtray": ExtResource("1_j4w6f"),
+"Baseball": ExtResource("2_2t6hj"),
+"Bell": ExtResource("3_b1llk"),
+"Bottle": ExtResource("5_n58ru"),
+"Button": ExtResource("7_83swq"),
+"Chalice": ExtResource("8_1d4po"),
+"Chess": ExtResource("9_ndipq"),
+"Coil": ExtResource("10_6kmsp"),
+"Comb": ExtResource("11_dr660"),
+"Golf": ExtResource("13_qwvyw"),
+"Lego": ExtResource("6_2at6j"),
+"Screw": ExtResource("4_lrxt1")
+})
 metadata/_custom_type_script = "uid://bxvwmv68tcnfc"
