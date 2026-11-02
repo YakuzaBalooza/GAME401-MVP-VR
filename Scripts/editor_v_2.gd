@@ -12,4 +12,7 @@ func _on_data_list_on_data_update(d: EventData) -> void:
 func update() -> void:
 	%Name.text = cur_data.name
 	%Desc.text = cur_data.description
-	%Generator.update(cur_data)
+	%GeneratorV2.update(cur_data)
+
+func _on_generator_on_generate(d: EventData) -> void:
+	ResourceSaver.save(d, "user://event_" + d.name + "_" + d.date + ".tres")

@@ -5,6 +5,8 @@ class_name Item extends Node3D
 
 ##Reference to MeshData resource for random Item meshes.
 @export var meshes : MeshData
+##Reference to RotData, for rotations.
+@export var rots : RotData
 ##The length of the MeshRes array in meshes.
 var mesh_length : int = 0
 
@@ -39,19 +41,13 @@ func _on_timer_timeout() -> void:
 		process_event()
 
 func process_event() -> void:
-	$Timer.wait_time = events[ev_id].time
-	var action : String = events[ev_id].action
-	match action:
-		"rise":
-			%Mesh.rotation = events[ev_id].rotation
-			%Mesh.mesh = meshes.MeshRes.find_key(events[ev_id].mesh)
-			do_rise()
-		"fall":
-			do_fall()
-		"wait":
-			$Timer.start()
-			return
+	var e : ItemEvent = events[ev_id]
+	$Timer.wait_time = e.time_rise + e.time_wait + e.time_fall + e.time_delay
+	%Mesh.rotation = rots.Rotations.find_key(events[ev_id].rotation)
+	%Mesh.mesh = meshes.MeshRes.find_key(events[ev_id].mesh)
+	do_rise()
 	$Timer.start()
+	await $Timer.timeout
 	ev_id += 1
 
 ##Rise up and allow to be hit.
@@ -62,12 +58,16 @@ func do_rise() -> void:
 		$Root.show()
 		risen = true
 		$Sfx.play_sound(SfxRise, 0.2)
-		anim.play("Rise", -1, 1.0/$Timer.wait_time)
+		anim.play("Rise", -1, 1.0/events[ev_id].time_rise)
+		await anim.animation_finished
+		$ActionTimer.wait_time = events[ev_id].time_wait
+		await $ActionTimer.timeout
+		do_fall()
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
 func do_fall() -> void:
-	anim.play("Fall", -1, 1.0/$Timer.wait_time)
+	anim.play("Fall", -1, 1.0/events[ev_id].time_fall)
 	await anim.animation_finished
 	risen = false
 	$Root.hide()

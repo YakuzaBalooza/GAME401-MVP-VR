@@ -209,7 +209,7 @@ transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Root/MeshRoot" unique_id=239756563]
 unique_name_in_owner = true
-transform = Transform3D(0.4829629, -0.1294095, 0, -5.65667e-09, -2.1110978e-08, -0.49999997, 0.12940952, 0.48296288, -2.1855692e-08, 0, 0, 0)
+transform = Transform3D(0.49999994, 0, 0, 0, -2.1855692e-08, -0.49999994, 0, 0.49999994, -2.1855692e-08, 0, 0, 0)
 mesh = ExtResource("2_76mu4")
 
 [node name="Area3D" type="Area3D" parent="Root" unique_id=1133645597]
@@ -233,6 +233,8 @@ axis = 1
 texture = ExtResource("5_tnst4")
 
 [node name="Timer" type="Timer" parent="." unique_id=398473884]
+
+[node name="ActionTimer" type="Timer" parent="." unique_id=1116876250]
 
 [node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=917317096]
 stream = ExtResource("6_renmp")

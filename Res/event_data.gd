@@ -11,20 +11,12 @@ class_name EventData extends Resource
 
 @export_group("Generation Vars")
 ##The number of trials to generate.
-@export var NumTrials : int
+@export var NumTrials : int = 20
 ##Whether to randomize trials or not.
-@export var Randomize : bool
+@export var Randomize : bool = false
 ##The randomization seed to use, if Randomize is true.
-@export var RandoSeed : int
+@export var RandoSeed : int = 0
 ##The meshes to use in trials.
-@export var Meshes : Array[String]
-##How many times each individual mesh should appear.
-@export var MeshOccur : int
-##The possible positions items can appear from.
-@export var Positions : Array[int]
-##How many times each individual item appears.
-@export var PositionOccur : int
+@export var Meshes : Array[String] = ["Button", "Bell", "Bottle"]
 ##The possible rotations items can appear in.
-@export var Rotations : Array[String]
-##How many times each individual rotation appears.
-@export var RotationOccur : int
+@export var Rotations : Array[String] = ["Forward"]
