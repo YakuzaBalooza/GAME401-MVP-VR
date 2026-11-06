@@ -3,10 +3,13 @@ extends Control
 signal on_generate(d: EventData)
 
 var cur_data : EventData
+@export var mesh_data : MeshData
+@export var rot_data : RotData
 
-func update(d: EventData) -> void:
-	cur_data = d
-	
+func _ready() -> void:
+	cur_data = EventData.new()
+
+func update_text() -> void:
 	#Determine text to overwrite in TextEdit, based on new generation vars
 	var s : String = ""
 	s += str(cur_data.NumTrials) + ";"
@@ -47,6 +50,7 @@ func determine_generation() -> void:
 
 func _on_generate_pressed() -> void:
 	determine_generation() #Set vars for generation in cur_data
+	cur_data.name = %TextEdit.text
 	
 	#Fill ItemEvents with empty/default res data
 	cur_data.events.clear()
@@ -69,3 +73,24 @@ func _on_generate_pressed() -> void:
 	
 	#Emit signal with new data, other scripts in Editor handle saving data
 	on_generate.emit(cur_data)
+
+func _on_random_pressed() -> void:
+	cur_data.NumTrials = randi_range(1,100)
+	cur_data.Randomize = bool(randi_range(0,1))
+	cur_data.RandoSeed = randi_range(0,999)
+	
+	cur_data.Meshes.clear()
+	var meshes : Array[String] = mesh_data.MeshRes.keys()
+	for i in randi_range(1,meshes.size()-1):
+		var s : String = meshes.pick_random()
+		cur_data.Meshes.append(s)
+		meshes.erase(s)
+	
+	cur_data.Rotations.clear()
+	var rots : Array[String] = rot_data.Rotations.keys()
+	for i in randi_range(1,rots.size()-1):
+		var s : String = rots.pick_random()
+		cur_data.Rotations.append(s)
+		rots.erase(s)
+	
+	update_text()

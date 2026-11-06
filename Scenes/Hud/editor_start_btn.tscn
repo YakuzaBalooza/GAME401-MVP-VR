@@ -17,6 +17,28 @@ theme = ExtResource("1_sc1e6")
 alignment = 0
 script = ExtResource("2_s0tbc")
 
+[node name="Date" type="Label" parent="." unique_id=20945403]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 424.0
+offset_bottom = 28.0
+size_flags_vertical = 3
+theme = ExtResource("2_i5pdy")
+text = "EventData Date"
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="." unique_id=2124256058]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 440.0
+offset_bottom = 120.0
+size_flags_vertical = 3
+theme = ExtResource("2_i5pdy")
+text = "EventData Name"
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1976902559]
 layout_mode = 1
 anchors_preset = 14
@@ -29,17 +51,6 @@ offset_bottom = 31.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="VBoxContainer" unique_id=2124256058]
-unique_name_in_owner = true
-layout_mode = 2
-text = "EventData Name"
-
-[node name="Date" type="Label" parent="VBoxContainer" unique_id=20945403]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_i5pdy")
-text = "EventData Date"
 
 [node name="Delete" type="Button" parent="." unique_id=1429871606]
 layout_mode = 1

@@ -14,8 +14,9 @@ func make_buttons() -> void:
 	
 	res_paths.clear()
 	for f in DirAccess.get_files_at("user://"):
-		if f.contains("event"):
+		if f.contains("event") or f.contains("ev"):
 			res_paths.append(f)
+			print(f)
 	
 	for p in res_paths:
 		var spawn = load("res://Scenes/Hud/editor_start_btn.tscn")
@@ -24,6 +25,7 @@ func make_buttons() -> void:
 		inst.setup("user://" + p)
 		inst.connect("btn_go", update)
 		inst.connect("btn_gone", reset)
+		inst.connect("highlight", highlight)
 
 var cur_data : EventData
 func update(d: EventData) -> void:
@@ -33,10 +35,16 @@ func update(d: EventData) -> void:
 func reset() -> void:
 	cur_data = null
 
+var cur_btn_highlight : EditorStartBtn
+func highlight(btn: EditorStartBtn) -> void:
+	if cur_btn_highlight: cur_btn_highlight.set_highlighted(false)
+	cur_btn_highlight = btn
+	btn.set_highlighted(true)
+
 func _on_new_pressed() -> void:
 	var new : EventData = EventData.new()
-	new.name = "New Event"
+	#TODO: Create a duplicated "New Event [n]" name if new resource already exists (?)
+	new.name = "20;0;0;Button,Bell,Bottle;Forward"
 	new.date = Time.get_date_string_from_system()
-	new.description = "A new, blank event resource."
-	ResourceSaver.save(new, "user://event_" + new.date + ".tres")
+	ResourceSaver.save(new, "user://ev_" + new.name + "_" + new.date + ".tres")
 	make_buttons()
