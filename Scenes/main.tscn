@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqq0g2debr71y" path="res://Scripts/main.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/Asset/env_room.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_8gbba"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_jmixh"]

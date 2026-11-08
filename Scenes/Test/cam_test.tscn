@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc1hj4bw7o6mv"]
 
-[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/Asset/env_room.tscn" id="3_uveuy"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="3_uveuy"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="4_erwqo"]
 [ext_resource type="Script" uid="uid://cq53gisi77ys7" path="res://Scripts/main_sim_altcam.gd" id="7_wb62m"]
 

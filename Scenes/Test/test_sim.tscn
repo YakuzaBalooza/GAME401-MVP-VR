@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3gvsytp52kwp"]
 
-[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Scenes/Asset/env_room.tscn" id="2_ldthy"]
+[ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_ldthy"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="3_25ek4"]
 [ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/Hud/sim_hud.tscn" id="5_ldthy"]
 

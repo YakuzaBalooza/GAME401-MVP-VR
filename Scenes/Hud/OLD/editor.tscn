@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blr88gaiitn6u"]
 
 [ext_resource type="Script" uid="uid://cmi38w48i21yd" path="res://Scripts/editor.gd" id="1_juoph"]
-[ext_resource type="PackedScene" uid="uid://dq3n34trjsnki" path="res://Scenes/Hud/editor_item_row.tscn" id="2_okujr"]
+[ext_resource type="PackedScene" uid="uid://dq3n34trjsnki" path="res://Scenes/Hud/OLD/editor_item_row.tscn" id="2_okujr"]
 [ext_resource type="Texture2D" uid="uid://bxpakyd1u5334" path="res://Assets/Icon/Item1.png" id="3_lojcb"]
 [ext_resource type="Texture2D" uid="uid://cxitj77y8t2gb" path="res://Assets/Icon/Item2.png" id="4_bn6fx"]
 [ext_resource type="Texture2D" uid="uid://dk41llliik75m" path="res://Assets/Icon/Item3.png" id="5_5dlpq"]
@@ -12,11 +12,11 @@
 [ext_resource type="Texture2D" uid="uid://csfrh1ametmr0" path="res://Assets/Icon/Item8.png" id="10_q3yw1"]
 [ext_resource type="Texture2D" uid="uid://btlogc0ibl500" path="res://Assets/Icon/Item9.png" id="11_wy4ou"]
 [ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="12_5dlpq"]
-[ext_resource type="PackedScene" uid="uid://o0q7mkeu67ei" path="res://Scenes/Hud/editor_ev_edit.tscn" id="12_bn6fx"]
+[ext_resource type="PackedScene" uid="uid://o0q7mkeu67ei" path="res://Scenes/Hud/OLD/editor_ev_edit.tscn" id="12_bn6fx"]
 [ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="14_dy4ll"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="15_xbwxi"]
 [ext_resource type="ArrayMesh" uid="uid://bf7w6yfek3gy5" path="res://Assets/Mvp3dModels/Res/ashtray.res" id="16_f424x"]
-[ext_resource type="PackedScene" uid="uid://cftq7fu3gq550" path="res://Scenes/Hud/editor_generator.tscn" id="17_f424x"]
+[ext_resource type="PackedScene" uid="uid://cftq7fu3gq550" path="res://Scenes/Hud/OLD/editor_generator.tscn" id="17_f424x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q3yw1"]
 sky_top_color = Color(0.12941177, 0.1764706, 0.2, 1)
