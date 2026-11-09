@@ -1,5 +1,8 @@
 extends Control
 
+#Referenced and adapted logic from:
+#https://forum.godotengine.org/t/problem-storing-csv-data-using-fileacces-store-csv-line/49092/7
+
 func _on_button_pressed() -> void:
 	var file : FileAccess
 	
