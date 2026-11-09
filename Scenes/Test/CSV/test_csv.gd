@@ -1,0 +1,30 @@
+extends Control
+
+func _on_button_pressed() -> void:
+	var file : FileAccess
+	
+	if FileAccess.file_exists('user://test.csv'):
+		file = FileAccess.open('user://csv_test.csv', FileAccess.READ_WRITE)
+	else:
+		file = FileAccess.open('user://csv_test.csv', FileAccess.WRITE)
+		file.store_csv_line(["Name", "ID", "Color"])
+		file.seek_end()
+	
+	var s : String = %TextEdit.text
+	s = s.replace("\n", ",")
+	
+	var data : PackedStringArray = s.split(",")
+	var step : int = 0
+	var line : int = 0
+	var new : PackedStringArray
+	for x in data:
+		new.append(data[step + (line * 3)])
+		step += 1
+		if step > 2:
+			step = 0
+			line += 1
+			file.store_csv_line(new)
+			file.seek_end()
+			new.clear()
+	
+	file.close()
