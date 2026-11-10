@@ -18,6 +18,7 @@ config/icon="uid://d0ujj6dxwloke"
 [autoload]
 
 Global="*uid://bvmjekd1stnjq"
+CsvMgr="*uid://dvymuidpcxuyu"
 
 [display]
 

@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://dd4w8pnjmd8pq"]
 
 [ext_resource type="Script" uid="uid://u8d8n8dm46kb" path="res://Scenes/Test/CSV/test_csv.gd" id="1_1uiuu"]
+[ext_resource type="Script" uid="uid://btafo0m4cheul" path="res://Res/trial_event.gd" id="2_jaidb"]
 [ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="2_tvvwh"]
+[ext_resource type="Resource" uid="uid://dyqh7e3x0py6k" path="res://Res/Test/trial_0.tres" id="3_avj0q"]
 [ext_resource type="Theme" uid="uid://bmxfq4y0fpyvs" path="res://Assets/Font/TxtBig.tres" id="3_nmb0o"]
+[ext_resource type="Resource" uid="uid://vpi6whg40t1l" path="res://Res/Test/trial_1.tres" id="4_080h8"]
+[ext_resource type="Resource" uid="uid://dnow5a2qbuf4g" path="res://Res/Test/trial_2.tres" id="5_lo6r4"]
 
 [node name="TestCsv" type="Control" unique_id=1380388589]
 layout_mode = 3
@@ -12,6 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1uiuu")
+test = Array[ExtResource("2_jaidb")]([ExtResource("3_avj0q"), ExtResource("4_080h8"), ExtResource("5_lo6r4")])
 
 [node name="Panel" type="Panel" parent="." unique_id=353226571]
 layout_mode = 1

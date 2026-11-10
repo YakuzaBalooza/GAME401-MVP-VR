@@ -1,0 +1,78 @@
+class_name CsvManager extends Node
+#CsvMgr handles taking an input array of data and parsing it into a valid CSV file.
+
+##The name of the CSV file to save.
+var file_name : String
+##The data to process into the CSV file.
+var file_data : Array[Variant]
+##The processed data from file_data, as Strings.
+var file_strings : PackedStringArray
+##The type of data processed from file_data.
+var file_type : int = 0
+##The size of each CSV line, based on type of processed data.
+var line_size : int = 0
+
+##Begin the process of making and saving the CSV file.
+##The first element of Variant array d determines how data is processed and formatted.
+##Ensure all elements of d are of the same type as element 0 in d.
+func save_csv(n: String, d: Array[Variant]) -> void:
+	#Store name and data to be used later
+	file_name = n
+	file_data = d
+	
+	#Process data into file_strings PackedStringArray, based on type of element 0 of data
+	if file_data[0] is TrialEvent:
+		parse_trials()
+	else:
+		parse_dummy_test()
+	
+	#Initialize file to save to
+	var file : FileAccess
+	if FileAccess.file_exists("user://" + file_name + ".csv"):
+		file = FileAccess.open("user://" + file_name + ".csv", FileAccess.READ_WRITE)
+	else:
+		file = FileAccess.open("user://" + file_name + ".csv", FileAccess.WRITE)
+		file.store_csv_line(get_csv_head())
+		file.seek_end()
+	
+	#Step through strings to create then store each line, based on line size
+	var step : int = 0
+	var id : int = 0
+	var new : PackedStringArray
+	for x in file_strings:
+		new.append(file_strings[id])
+		step += 1
+		id += 1
+		if step > line_size:
+			step = 0
+			file.store_csv_line(new)
+			file.seek_end()
+			new.clear()
+	
+	#Close the file to save it
+	file.close()
+
+func get_csv_head() -> PackedStringArray:
+	match file_type:
+		0:
+			return ["Frame", "Game Time", "What", "LHand Transform", "LHand Gesture", "RHand Transform", "RHand Gesture", "Camera Transform"]
+		1:
+			return ["Name", "ID", "Color"]
+	push_warning("Type ID " + str(file_type) + "not defined; what is it?")
+	return [""]
+
+##Parse file_data as TrialEvents, will data appended to file_strings.
+func parse_trials() -> void:
+	file_type = 0
+	line_size = 7
+	for x in file_data:
+		var array = [x.frame, x.game_time, x.what, x.hand_left_transform, x.hand_left_gesture,
+		x.hand_right_transform, x.hand_right_gesture, x.cam_transform]
+		for i in array:
+			file_strings.append(str(i))
+
+##Parse Strings for CSV file testing, from test_csv.gd
+func parse_dummy_test() -> void:
+	file_type = 1
+	line_size = 2
+	file_strings = file_data

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrialEvent" format=3 uid="uid://dyqh7e3x0py6k"]
+
+[ext_resource type="Script" uid="uid://btafo0m4cheul" path="res://Res/trial_event.gd" id="1_pp7ll"]
+
+[resource]
+script = ExtResource("1_pp7ll")
+what = "event 1"
+hand_left_gesture = "a"
+hand_right_gesture = "a"
+metadata/_custom_type_script = "uid://btafo0m4cheul"

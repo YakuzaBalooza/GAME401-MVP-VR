@@ -3,7 +3,13 @@ extends Control
 #Referenced and adapted logic from:
 #https://forum.godotengine.org/t/problem-storing-csv-data-using-fileacces-store-csv-line/49092/7
 
+@export var test : Array[TrialEvent]
+
 func _on_button_pressed() -> void:
+	var d : PackedStringArray = %TextEdit.text.replace("\n", ",").split(",")
+	CsvMgr.save_csv("test_data", d)
+
+func save() -> void:
 	var file : FileAccess
 	
 	if FileAccess.file_exists('user://test.csv'):

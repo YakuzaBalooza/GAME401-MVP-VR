@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrialEvent" format=3 uid="uid://dnow5a2qbuf4g"]
+
+[ext_resource type="Script" uid="uid://btafo0m4cheul" path="res://Res/trial_event.gd" id="1_kkjuy"]
+
+[resource]
+script = ExtResource("1_kkjuy")
+frame = 20
+game_time = 20.0
+what = "event 3"
+hand_left_gesture = "c"
+hand_right_gesture = "c"
+metadata/_custom_type_script = "uid://btafo0m4cheul"
