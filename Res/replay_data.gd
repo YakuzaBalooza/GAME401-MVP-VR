@@ -7,9 +7,8 @@ class_name ReplayData extends Resource
 ##The length of this replay, in frames.
 @export var frames : int
 
-##The events that have occured in this replay, as a formatted String.
-##Up to ";" indicates the frame of the event, with following text describing the event.
-@export var events : Array[String]
+##The events that have occured in this replay, using a nested resource Array.
+@export var events : Array[TrialEvent]
 
 ##The inputs made this session; each index is a different physics frame.
 @export var input_test1 : Array[bool]

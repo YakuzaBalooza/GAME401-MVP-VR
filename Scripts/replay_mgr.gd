@@ -53,9 +53,19 @@ func _physics_process(_delta: float) -> void:
 	cur_data.controller_transform_right.append(%RightHand.transform)
 	cur_data.camera_transform.append(%XRCamera3D.transform)
 
+var time : float = 0.0
+func _process(delta: float) -> void:
+	time += delta
+
 func add_replay_event(s: String) -> void:
 	if replay_running:
-		var e : String = str(frame)
-		e += ";"
-		e += s
-		cur_data.events.append(e)
+		var new : TrialEvent = TrialEvent.new()
+		new.frame = frame
+		new.game_time = time
+		new.what = s
+		new.hand_left_transform = %LeftHand.transform
+		new.hand_left_gesture = str(%LeftHand.get_pose().name)
+		new.hand_right_transform = %RightHand.transform
+		new.hand_right_gesture = str(%RightHand.get_pose().name)
+		new.cam_transform = %XRCamera3D.transform
+		cur_data.events.append(new)

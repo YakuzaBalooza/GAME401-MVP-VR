@@ -10,7 +10,7 @@ var cur_data : ReplayData
 var frame : int = 0
 var sim_active : bool = false
 #var event_id : int = 0  //goes unused
-var event_queue : Array[String]
+var event_queue : Array[TrialEvent]
 
 func _ready() -> void:
 	btn_desc(3)
@@ -108,12 +108,11 @@ func _on_camera_mouse_exited() -> void:
 	btn_desc(3)
 
 func try_events_on_this_frame() -> void:
-	var a : Array[String] #String array for possible events this frame.
+	var a : Array[TrialEvent] #String array for possible events this frame.
 	
 	#Loop through all events, append to a if frame matches current frame.
 	for e in event_queue:
-		var i := int(e.left(e.find(";")))
-		if frame == i:
+		if frame == e.frame:
 			a.append(e)
 	
 	#Loop through all queued events for this frame and add to UI.
@@ -121,7 +120,7 @@ func try_events_on_this_frame() -> void:
 		for s in a:
 			add_event_to_ui(s)
 
-func add_event_to_ui(s: String) -> void:
+func add_event_to_ui(s: TrialEvent) -> void:
 	var txt : EventTxt = EventTxt.new()
 	txt.setup(s)
 	%Events.add_child(txt)
