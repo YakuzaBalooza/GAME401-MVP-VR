@@ -23,8 +23,10 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 	#Process data into file_strings PackedStringArray, based on type of element 0 of data
 	if file_data[0] is TrialEvent:
 		parse_trials()
-	else:
+	elif file_data[0] is String:
 		parse_dummy_test()
+	elif file_data[0] is ItemEvent:
+		parse_items()
 	
 	#Initialize file to save to
 	var file : FileAccess
@@ -54,14 +56,13 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 
 func get_csv_head() -> PackedStringArray:
 	match file_type:
-		0:
-			return ["Frame", "Game Time", "What", "LHand Transform", "LHand Gesture", "RHand Transform", "RHand Gesture", "Camera Transform"]
-		1:
-			return ["Name", "ID", "Color"]
+		0: return ["Frame", "Game Time", "What", "LHand Transform", "LHand Gesture", "RHand Transform", "RHand Gesture", "Camera Transform"]
+		1: return ["Name", "ID", "Color"]
+		2: return ["Item ID", "Mesh", "Rotation", "TimeRise", "TimeWait", "TimeFall", "TimeDelay"]
 	push_warning("Type ID " + str(file_type) + "not defined; what is it?")
 	return [""]
 
-##Parse file_data as TrialEvents, will data appended to file_strings.
+##Parse file_data as TrialEvents, with data appended to file_strings.
 func parse_trials() -> void:
 	file_type = 0
 	line_size = 7
@@ -76,3 +77,12 @@ func parse_dummy_test() -> void:
 	file_type = 1
 	line_size = 2
 	file_strings = file_data
+
+##Parse file_data as ItemEvents, with data appended to file_strings.
+func parse_items() -> void:
+	file_type = 2
+	line_size = 6
+	for x in file_data:
+		var array = [x.item_id, x.mesh, x.rotation, x.time_rise, x.time_wait, x.time_fall, x.time_delay]
+		for i in array:
+			file_strings.append(str(i))

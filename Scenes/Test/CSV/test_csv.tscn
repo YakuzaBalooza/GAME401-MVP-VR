@@ -47,6 +47,10 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_tvvwh")
+text = "John,0,red
+John,0,red
+John,0,red
+John,0,red"
 
 [node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=157242742]
 custom_minimum_size = Vector2(0, 64)

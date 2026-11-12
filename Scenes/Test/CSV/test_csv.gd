@@ -7,7 +7,7 @@ extends Control
 
 func _on_button_pressed() -> void:
 	var d : PackedStringArray = %TextEdit.text.replace("\n", ",").split(",")
-	CsvMgr.save_csv("test_data", d)
+	CsvMgr.save_csv("test_data", test)
 
 func save() -> void:
 	var file : FileAccess

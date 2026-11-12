@@ -27,6 +27,9 @@ func replay_stop() -> void:
 		cur_data.date = t
 		cur_data.frames = cur_data.camera_transform.size()
 		ResourceSaver.save(cur_data, s)
+		
+		#Also save data as CSV
+		CsvMgr.save_csv("replay_" + t + "_" + str(Global.rng.seed), cur_data.events)
 
 func _physics_process(_delta: float) -> void:
 	##Process test numpad.

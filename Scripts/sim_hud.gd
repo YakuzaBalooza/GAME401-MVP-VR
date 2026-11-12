@@ -53,7 +53,6 @@ func _on_start_pressed() -> void:
 	if cur_data:
 		if !sim_active:
 			sim_active = true
-			add_event_to_ui("0;Starting replay playback.")
 		else:
 			btn_warn(1)
 	else:
@@ -63,7 +62,6 @@ func _physics_process(_delta: float) -> void:
 	if sim_active:
 		if frame >= cur_data.camera_transform.size():
 			sim_active = false
-			add_event_to_ui(str(frame) + ";" + "Replay finished.")
 			%Scroll.vertical_scroll_mode = %Scroll.SCROLL_MODE_AUTO
 		else:
 			process_frame(frame)

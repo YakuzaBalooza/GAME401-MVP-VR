@@ -9,3 +9,6 @@ func _on_generator_on_generate(d: EventData) -> void:
 	var data = d
 	ResourceSaver.save(data, "user://ev_" + data.name + "_" + data.date + ".tres")
 	%DataListV2._ready()
+	
+	#Save generates events to CSV file
+	CsvMgr.save_csv("ev_" + data.name, data.events)

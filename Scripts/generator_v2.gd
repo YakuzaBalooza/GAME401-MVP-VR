@@ -57,12 +57,23 @@ func _on_generate_pressed() -> void:
 	for x in cur_data.NumTrials:
 		cur_data.events.append(ItemEvent.new())
 	
+	#Assign item id to res data
+	var item_id : int = 0
+	for x in cur_data.events:
+		x.item_id = item_id
+		item_id += 1
+		if item_id >= 9: item_id = 0
+	
+	try_shuffle_data()
+	
 	#Apply mesh data
 	var mesh_id : int = 0
 	for x in cur_data.events:
 		x.mesh = cur_data.Meshes[mesh_id]
 		mesh_id += 1
 		if mesh_id >= cur_data.Meshes.size(): mesh_id = 0
+	
+	try_shuffle_data()
 	
 	#Apply rotation data
 	var rot_id : int = 0
@@ -71,8 +82,15 @@ func _on_generate_pressed() -> void:
 		rot_id += 1
 		if rot_id >= cur_data.Rotations.size(): rot_id = 0
 	
+	try_shuffle_data()
+	
 	#Emit signal with new data, other scripts in Editor handle saving data
 	on_generate.emit(cur_data)
+
+func try_shuffle_data() -> void:
+	if cur_data.Randomize:
+		seed(cur_data.RandoSeed)
+		cur_data.events.shuffle()
 
 func _on_random_pressed() -> void:
 	cur_data.NumTrials = randi_range(1,100)
