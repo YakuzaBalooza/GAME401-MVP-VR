@@ -18,3 +18,9 @@ class_name EventData extends Resource
 @export var Meshes : Array[String] = ["Button", "Bell", "Bottle"]
 ##The possible rotations items can appear in.
 @export var Rotations : Array[String] = ["Forward"]
+
+@export_group("Item Timers")
+##Scale of how long Items should take to do their events
+@export var ItemActScale : float = 1.0
+##Time (in seconds) to wait between Board processing events
+@export var ItemActDelay : float = 2.0

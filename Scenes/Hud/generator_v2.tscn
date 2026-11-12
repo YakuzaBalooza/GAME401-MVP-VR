@@ -36,7 +36,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("3_32xsg")
-placeholder_text = "x;y;z;a;b"
+placeholder_text = "x;y;z;a;b;c;d"
 wrap_mode = 1
 autowrap_mode = 2
 

@@ -22,6 +22,10 @@ func update_text() -> void:
 	for r in cur_data.Rotations: #Loop and add rotation strings with appended comma
 		s += r + ","
 	s = s.left(-1) #Correct and remove last comma from loop
+	s += ";"
+	s += str(cur_data.ItemActScale)
+	s += ";"
+	s += str(cur_data.ItemActDelay)
 	%TextEdit.text = s
 
 func determine_generation() -> void:
@@ -54,8 +58,13 @@ func _on_generate_pressed() -> void:
 	
 	#Fill ItemEvents with empty/default res data
 	cur_data.events.clear()
-	for x in cur_data.NumTrials:
-		cur_data.events.append(ItemEvent.new())
+	for x in cur_data.NumTrials-1:
+		var new : ItemEvent = ItemEvent.new()
+		#Set timers in ItemEvent, since Items already use those (more convenient than more rewrites)
+		new.time_rise *= cur_data.ItemActScale
+		new.time_wait *= cur_data.ItemActScale
+		new.time_fall *= cur_data.ItemActScale
+		cur_data.events.append(new)
 	
 	#Assign item id to res data
 	var item_id : int = 0
@@ -96,6 +105,7 @@ func _on_random_pressed() -> void:
 	cur_data.NumTrials = randi_range(1,100)
 	cur_data.Randomize = bool(randi_range(0,1))
 	cur_data.RandoSeed = randi_range(0,999)
+	seed(cur_data.RandoSeed)
 	
 	cur_data.Meshes.clear()
 	var meshes : Array[String] = mesh_data.MeshRes.keys()
@@ -110,5 +120,8 @@ func _on_random_pressed() -> void:
 		var s : String = rots.pick_random()
 		cur_data.Rotations.append(s)
 		rots.erase(s)
+	
+	cur_data.ItemActScale = randf_range(0.5, 2.0)
+	cur_data.ItemActDelay = randf_range(2.0, 5.0)
 	
 	update_text()
