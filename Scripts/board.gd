@@ -30,6 +30,16 @@ func start_game() -> void:
 			Global.replay_mgr.add_replay_event("Starting whack-a-mole.")
 		update_mat(true)
 
+var event_id : int = 0
+func event_step() -> void:
+	var event : ItemEvent = Global.cur_data.events[event_id]
+	var item : Item = $Items.get_child(event.item_id)
+	item.process_event(event)
+	await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
+	event_id += 1
+	if event_id < Global.cur_data.events.size():
+		event_step()
+
 func _process(_delta: float) -> void:
 	if Global.whack_active:
 		Global.whack_time_left = $WhackTimer.time_left
@@ -37,7 +47,8 @@ func _process(_delta: float) -> void:
 	%Time.text = str(int(Global.whack_time_left))
 
 func _on_whack_timer_timeout() -> void:
-	stop_game()
+	#stop_game()
+	pass
 
 func stop_game() -> void:
 	Global.whack_active = false
@@ -50,7 +61,3 @@ func _on_area_3d_body_entered(_body: Node3D) -> void:
 
 func _on_area_3d_area_entered(_area: Area3D) -> void:
 	start_game()
-
-func init_event_data(data: EventData) -> void:
-	for d in data.events:
-		$Items.get_child(d.item_id).events.append(d)

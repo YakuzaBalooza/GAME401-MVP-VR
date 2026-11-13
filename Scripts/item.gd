@@ -12,16 +12,13 @@ var mesh_length : int = 0
 
 ##Whether or not this Item is currently risen and thus interactable.
 var risen : bool = false
-##The random range of time (in seconds) to wait before rising again.
-@export var RandomDelayTime : Vector2 = Vector2(2.0, 10.0)
 
 @export var SfxRise : AudioStream
 @export var SfxHit : AudioStream
 
 var index : int = 0
 
-var events : Array[ItemEvent]
-var ev_id : int = 0
+var cur_event : ItemEvent
 
 func _ready() -> void:
 	$Root.hide()
@@ -32,23 +29,12 @@ func _physics_process(delta: float) -> void:
 	if %Area3D.get_overlapping_areas().size() > 0:
 		try_hit(%Area3D.get_overlapping_areas()[0].position)
 
-##Start normal gameplay loop.
-func start() -> void:
-	process_event()
-
-func _on_timer_timeout() -> void:
-	if Global.whack_active:
-		process_event()
-
-func process_event() -> void:
-	var e : ItemEvent = events[ev_id]
-	$Timer.wait_time = e.time_rise + e.time_wait + e.time_fall + e.time_delay
-	%Mesh.rotation = rots.Rotations.find_key(events[ev_id].rotation)
-	%Mesh.mesh = meshes.MeshRes.find_key(events[ev_id].mesh)
+func process_event(data: ItemEvent) -> void:
+	cur_event = data
+	$Timer.wait_time = cur_event.time_rise + cur_event.time_wait + cur_event.time_fall + cur_event.time_delay
+	%Mesh.rotation = rots.Rotations.find_key(cur_event.rotation)
+	%Mesh.mesh = meshes.MeshRes.find_key(cur_event.mesh)
 	do_rise()
-	$Timer.start()
-	await $Timer.timeout
-	ev_id += 1
 
 ##Rise up and allow to be hit.
 func do_rise() -> void:
@@ -58,16 +44,16 @@ func do_rise() -> void:
 		$Root.show()
 		risen = true
 		$Sfx.play_sound(SfxRise, 0.2)
-		anim.play("Rise", -1, 1.0/events[ev_id].time_rise)
+		anim.play("Rise", -1, 1.0/cur_event.time_rise)
 		await anim.animation_finished
-		$ActionTimer.wait_time = events[ev_id].time_wait
+		$ActionTimer.wait_time = cur_event.time_wait
 		await $ActionTimer.timeout
 		do_fall()
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
 func do_fall() -> void:
-	anim.play("Fall", -1, 1.0/events[ev_id].time_fall)
+	anim.play("Fall", -1, 1.0/cur_event.time_fall)
 	await anim.animation_finished
 	risen = false
 	$Root.hide()

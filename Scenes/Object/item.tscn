@@ -232,8 +232,6 @@ modulate = Color(1, 1, 0, 0)
 axis = 1
 texture = ExtResource("5_tnst4")
 
-[node name="Timer" type="Timer" parent="." unique_id=398473884]
-
 [node name="ActionTimer" type="Timer" parent="." unique_id=1116876250]
 
 [node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=917317096]
@@ -242,4 +240,3 @@ script = ExtResource("7_66iod")
 
 [connection signal="area_entered" from="Root/Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Root/Area3D" to="." method="_on_area_3d_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
