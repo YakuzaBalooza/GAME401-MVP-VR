@@ -30,6 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="DataListV2" parent="Main" unique_id=1775084600 instance=ExtResource("3_m012g")]
 unique_name_in_owner = true
