@@ -23,7 +23,6 @@ func start_game() -> void:
 	if !Global.whack_active:
 		Global.whack_active = true
 		Global.score = 0
-		$WhackTimer.start()
 		for c in $Items.get_children():
 			c.start()
 		if Global.replay_mgr:
@@ -39,16 +38,12 @@ func event_step() -> void:
 	event_id += 1
 	if event_id < Global.cur_data.events.size():
 		event_step()
+	else:
+		stop_game()
 
 func _process(_delta: float) -> void:
-	if Global.whack_active:
-		Global.whack_time_left = $WhackTimer.time_left
 	%Score.text = str(Global.score)
 	%Time.text = str(int(Global.whack_time_left))
-
-func _on_whack_timer_timeout() -> void:
-	#stop_game()
-	pass
 
 func stop_game() -> void:
 	Global.whack_active = false

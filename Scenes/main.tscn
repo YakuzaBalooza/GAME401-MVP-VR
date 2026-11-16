@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bymg1qpy1tu2w" path="res://Assets/Hand/RightHandHumanoid.gltf" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://d5webhwjwbls" path="res://Assets/Env/env_carpet.png" id="4_6bp64"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_jmixh"]
 radius = 0.05
@@ -25,12 +26,13 @@ sky_material = SubResource("ProceduralSkyMaterial_jjgbg")
 background_mode = 2
 sky = SubResource("Sky_bo1nx")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
-albedo_color = Color(0.2, 0.2, 0.2, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
+albedo_texture = ExtResource("4_6bp64")
+uv1_scale = Vector3(4, 4, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
-material = SubResource("StandardMaterial3D_bo1nx")
-size = Vector3(10, 0.5, 10)
+[sub_resource type="PlaneMesh" id="PlaneMesh_21xkr"]
+material = SubResource("StandardMaterial3D_21xkr")
+size = Vector2(10, 10)
 
 [node name="Main" type="Node3D" unique_id=1528990105]
 script = ExtResource("1_jjgbg")
@@ -92,8 +94,7 @@ transform = Transform3D(1, 6.352574e-08, -6.8784125e-08, 3.8154546e-09, 0.707106
 shadow_enabled = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=377314717]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-mesh = SubResource("BoxMesh_bo1nx")
+mesh = SubResource("PlaneMesh_21xkr")
 
 [node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("2_jjvhh")]
 

@@ -3,8 +3,11 @@
 [ext_resource type="ArrayMesh" uid="uid://boytthu77tt07" path="res://Assets/Debug/DebugArrow.res" id="1_p2uld"]
 [ext_resource type="Script" uid="uid://bjynulv0x1s7h" path="res://Scripts/main_sim.gd" id="1_qedjf"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="2_p2uld"]
+[ext_resource type="Texture2D" uid="uid://d5webhwjwbls" path="res://Assets/Env/env_carpet.png" id="3_4mb62"]
+[ext_resource type="PackedScene" uid="uid://3gjkc6qju2n3" path="res://Assets/Hand/LeftHandHumanoid.gltf" id="3_aym7k"]
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="3_pwbqi"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="3_qedjf"]
+[ext_resource type="PackedScene" uid="uid://bymg1qpy1tu2w" path="res://Assets/Hand/RightHandHumanoid.gltf" id="3_r16dk"]
 [ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/Hud/sim_hud.tscn" id="4_p2uld"]
 [ext_resource type="Script" uid="uid://cq53gisi77ys7" path="res://Scripts/main_sim_altcam.gd" id="7_uqcyf"]
 
@@ -26,12 +29,13 @@ sky_material = SubResource("ProceduralSkyMaterial_jjgbg")
 background_mode = 2
 sky = SubResource("Sky_bo1nx")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
-albedo_color = Color(0.2, 0.2, 0.2, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
+albedo_texture = ExtResource("3_4mb62")
+uv1_scale = Vector3(4, 4, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
-material = SubResource("StandardMaterial3D_bo1nx")
-size = Vector3(10, 0.5, 10)
+[sub_resource type="PlaneMesh" id="PlaneMesh_21xkr"]
+material = SubResource("StandardMaterial3D_21xkr")
+size = Vector2(10, 10)
 
 [node name="Main" type="Node3D" unique_id=1528990105]
 script = ExtResource("1_qedjf")
@@ -58,6 +62,12 @@ mesh = SubResource("SphereMesh_jmixh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/Area3D" unique_id=1751020160]
 shape = SubResource("SphereShape3D_3ivh0")
 
+[node name="LeftHandHumanoid2" parent="XROrigin3D/LeftHand" unique_id=332195959 instance=ExtResource("3_aym7k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
+
+[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 895288746) index="1" unique_id=19327646]
+bone_update = 1
+
 [node name="RightHand" type="MeshInstance3D" parent="XROrigin3D" unique_id=1791488301]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
@@ -67,6 +77,13 @@ mesh = SubResource("SphereMesh_jmixh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/Area3D" unique_id=199392766]
 shape = SubResource("SphereShape3D_3ivh0")
+
+[node name="RightHandHumanoid2" parent="XROrigin3D/RightHand" unique_id=1107182026 instance=ExtResource("3_r16dk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
+
+[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 470600236) index="1" unique_id=810313273]
+hand_tracker = &"/user/hand_tracker/right"
+bone_update = 1
 
 [node name="Environment" type="Node3D" parent="." unique_id=1217847796]
 
@@ -78,8 +95,7 @@ transform = Transform3D(1, 6.352574e-08, -6.8784125e-08, 3.8154546e-09, 0.707106
 shadow_enabled = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=377314717]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-mesh = SubResource("BoxMesh_bo1nx")
+mesh = SubResource("PlaneMesh_21xkr")
 
 [node name="EnvRoom" parent="Environment" unique_id=778616997 instance=ExtResource("3_pwbqi")]
 
@@ -100,3 +116,6 @@ transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.70710
 script = ExtResource("7_uqcyf")
 
 [connection signal="try_cam_change" from="SimHud" to="." method="_on_sim_hud_try_cam_change"]
+
+[editable path="XROrigin3D/LeftHand/LeftHandHumanoid2"]
+[editable path="XROrigin3D/RightHand/RightHandHumanoid2"]
