@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bn8ljrrkpvm5a"]
+
+[ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="1_w4u56"]
+[ext_resource type="Script" uid="uid://b7r8j08jovlp1" path="res://UI/Opening/opening_btn.gd" id="2_fdkj0"]
+
+[node name="Main" type="Button" unique_id=1520854275]
+custom_minimum_size = Vector2(0, 96)
+theme = ExtResource("1_w4u56")
+text = "Start Game"
+script = ExtResource("2_fdkj0")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

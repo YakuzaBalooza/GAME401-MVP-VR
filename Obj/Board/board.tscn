@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ddfikoj2h4xmr"]
+
+[ext_resource type="Script" uid="uid://c7aci441a6gj4" path="res://Obj/Board/board.gd" id="1_2wvcj"]
+[ext_resource type="PackedScene" uid="uid://dcbc4we3pd0ll" path="res://Obj/Item/item.tscn" id="1_tnbny"]
+[ext_resource type="ArrayMesh" uid="uid://bi5hid1ogiqo3" path="res://Assets/Env/Res/env_board.res" id="3_uh3b8"]
+[ext_resource type="FontFile" uid="uid://dye4lnjkxt5p8" path="res://Assets/Font/ChivoMono-Bold.ttf" id="4_shhme"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shhme"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.5
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bh37u"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+metallic = 0.5
+metallic_specular = 1.0
+roughness = 0.0
+emission_enabled = true
+emission = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shhme"]
+size = Vector3(1.25, 0.1, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s4i1f"]
+size = Vector3(1.25, 0.1, 0.25)
+
+[node name="Board" type="Node3D" unique_id=316085282]
+script = ExtResource("1_2wvcj")
+BtnMatOff = SubResource("StandardMaterial3D_shhme")
+BtnMatOn = SubResource("StandardMaterial3D_bh37u")
+
+[node name="Items" type="Node3D" parent="." unique_id=272172732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.125)
+
+[node name="Item1" parent="Items" unique_id=204959076 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.625, 0, -1.5)
+
+[node name="Item2" parent="Items" unique_id=2110475964 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, -1.5)
+
+[node name="Item3" parent="Items" unique_id=1488957598 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.625, 0, -1.5)
+
+[node name="Item4" parent="Items" unique_id=287825476 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.625, 0, -1)
+
+[node name="Item5" parent="Items" unique_id=1108774939 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, -1)
+
+[node name="Item6" parent="Items" unique_id=1763004009 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.625, 0, -1)
+
+[node name="Item7" parent="Items" unique_id=1760490061 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.625, 0, -0.5)
+
+[node name="Item8" parent="Items" unique_id=1538769413 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, -0.5)
+
+[node name="Item9" parent="Items" unique_id=1493845589 instance=ExtResource("1_tnbny")]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.59999996, 0.625, 0, -0.5)
+
+[node name="EnvBoard" type="MeshInstance3D" parent="." unique_id=724755671]
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 1, 0, 0.8, 0, -3.4969112e-08, 0, 0, -0.5)
+mesh = ExtResource("3_uh3b8")
+
+[node name="Text" type="Node3D" parent="." unique_id=1300502818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.375)
+
+[node name="Score" type="Label3D" parent="Text" unique_id=805207454]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.25, 0.01, -2.125)
+text = "0"
+font = ExtResource("4_shhme")
+font_size = 42
+outline_size = 8
+
+[node name="Label" type="Label3D" parent="Text" unique_id=254649883]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.75, 0.01, -2.125)
+text = "SCORE"
+font = ExtResource("4_shhme")
+font_size = 28
+outline_size = 4
+
+[node name="Time" type="Label3D" parent="Text" unique_id=1337789424]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.875, 0.01, -2.125)
+text = "0"
+font = ExtResource("4_shhme")
+font_size = 42
+outline_size = 8
+
+[node name="Label2" type="Label3D" parent="Text" unique_id=1910711936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.375, 0.01, -2.125)
+text = "TIME"
+font = ExtResource("4_shhme")
+font_size = 28
+outline_size = 4
+
+[node name="Area3D" type="Area3D" parent="." unique_id=832344671]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=376881234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.125)
+shape = SubResource("BoxShape3D_shhme")
+
+[node name="Mesh" type="MeshInstance3D" parent="Area3D" unique_id=1172379729]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.125)
+mesh = SubResource("BoxMesh_s4i1f")
+
+[node name="Label3D" type="Label3D" parent="Area3D" unique_id=1104108588]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.06, 0.125)
+text = "Push to Start"
+font = ExtResource("4_shhme")
+font_size = 24
+outline_size = 0
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

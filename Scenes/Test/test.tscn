@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cy5wgqqll6c06"]
 
-[ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Scripts/replay_mgr.gd" id="1_qc4db"]
-[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="2_qc4db"]
+[ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Globals/replay_mgr.gd" id="1_qc4db"]
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Obj/Board/board.tscn" id="2_qc4db"]
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_ys1qc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]

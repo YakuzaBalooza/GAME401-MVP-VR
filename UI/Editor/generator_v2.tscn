@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://daeim3xh442ew"]
+
+[ext_resource type="Script" uid="uid://3l0ej68mfg2r" path="res://UI/Editor/generator_v2.gd" id="1_alup7"]
+[ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_551sx"]
+[ext_resource type="Resource" uid="uid://cmgybcvdxsvlf" path="res://Res/RotData.tres" id="3_me83y"]
+[ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="4_57w3c"]
+
+[node name="GeneratorV2" type="Panel" unique_id=682178863]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_alup7")
+mesh_data = ExtResource("2_551sx")
+rot_data = ExtResource("3_me83y")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1360331398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=305369237]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/VBoxContainer" unique_id=1441291115]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("4_57w3c")
+placeholder_text = "x;y;z;a;b;c;d"
+wrap_mode = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=939174204]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Random" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1400509893]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4_57w3c")
+text = "Random Values"
+
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1719400828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4_57w3c")
+text = "Save as New"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Random" to="." method="_on_random_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_generate_pressed"]

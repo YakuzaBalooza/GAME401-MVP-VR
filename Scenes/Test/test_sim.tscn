@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://3gvsytp52kwp"]
 
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_ldthy"]
-[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Scenes/Object/board.tscn" id="3_25ek4"]
-[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://Scenes/Hud/sim_hud.tscn" id="5_ldthy"]
+[ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Obj/Board/board.tscn" id="3_25ek4"]
+[ext_resource type="PackedScene" uid="uid://b66vak6k3b42a" path="res://UI/Sim/sim_hud.tscn" id="5_ldthy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
