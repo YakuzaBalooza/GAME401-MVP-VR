@@ -23,11 +23,10 @@ func start_game() -> void:
 	if !Global.whack_active:
 		Global.whack_active = true
 		Global.score = 0
-		for c in $Items.get_children():
-			c.start()
 		if Global.replay_mgr:
 			Global.replay_mgr.add_replay_event("Starting whack-a-mole.")
 		update_mat(true)
+		event_step()
 
 var event_id : int = 0
 func event_step() -> void:

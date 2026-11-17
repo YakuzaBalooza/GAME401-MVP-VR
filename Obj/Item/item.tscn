@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcbc4we3pd0ll"]
 
-[ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Obj/Board/item.gd" id="1_ys0gr"]
+[ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Obj/Item/item.gd" id="1_ys0gr"]
 [ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
 [ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_u06aw"]
 [ext_resource type="AudioStream" uid="uid://cn41jlwuujtlb" path="res://Assets/Audio/itemRise.ogg" id="3_jmixh"]
@@ -233,6 +233,8 @@ axis = 1
 texture = ExtResource("5_tnst4")
 
 [node name="ActionTimer" type="Timer" parent="." unique_id=1116876250]
+process_callback = 0
+one_shot = true
 
 [node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=917317096]
 stream = ExtResource("6_renmp")

@@ -1,0 +1,183 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_jj1g1"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_7scxq"]
+
+[sub_resource type="Resource" id="Resource_tgds1"]
+script = ExtResource("1_jj1g1")
+mesh = "Chalice"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_f4v13"]
+script = ExtResource("1_jj1g1")
+item_id = 6
+mesh = "Ashtray"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_1hl3e"]
+script = ExtResource("1_jj1g1")
+item_id = 2
+mesh = "Chalice"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_m4gx4"]
+script = ExtResource("1_jj1g1")
+item_id = 1
+mesh = "Ashtray"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_glbli"]
+script = ExtResource("1_jj1g1")
+mesh = "Chalice"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_mw4g2"]
+script = ExtResource("1_jj1g1")
+item_id = 3
+mesh = "Button"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_g7apt"]
+script = ExtResource("1_jj1g1")
+item_id = 4
+mesh = "Screw"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_66bdq"]
+script = ExtResource("1_jj1g1")
+item_id = 2
+mesh = "Button"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_wqa1g"]
+script = ExtResource("1_jj1g1")
+item_id = 8
+mesh = "Chalice"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_q0pvy"]
+script = ExtResource("1_jj1g1")
+mesh = "Ashtray"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_gwgxj"]
+script = ExtResource("1_jj1g1")
+item_id = 7
+mesh = "Ashtray"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_fs2al"]
+script = ExtResource("1_jj1g1")
+item_id = 7
+mesh = "Ashtray"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_vdxri"]
+script = ExtResource("1_jj1g1")
+item_id = 8
+mesh = "Button"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_yyqb2"]
+script = ExtResource("1_jj1g1")
+item_id = 6
+mesh = "Screw"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_yetj0"]
+script = ExtResource("1_jj1g1")
+item_id = 5
+mesh = "Button"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_kwfqq"]
+script = ExtResource("1_jj1g1")
+item_id = 1
+mesh = "Screw"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_rktmi"]
+script = ExtResource("1_jj1g1")
+item_id = 4
+mesh = "Screw"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_4dghk"]
+script = ExtResource("1_jj1g1")
+item_id = 5
+mesh = "Chalice"
+rotation = "Forward"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[sub_resource type="Resource" id="Resource_4amen"]
+script = ExtResource("1_jj1g1")
+item_id = 3
+mesh = "Button"
+rotation = "Up"
+time_rise = 0.9348842381335589
+time_wait = 1.8697684762671178
+time_fall = 0.9348842381335589
+
+[resource]
+script = ExtResource("2_7scxq")
+name = "20;1;488;Button,Ashtray,Chalice,Screw;Forward,Up;0.93488423813356;3.65746508512047"
+events = Array[ExtResource("1_jj1g1")]([SubResource("Resource_tgds1"), SubResource("Resource_f4v13"), SubResource("Resource_1hl3e"), SubResource("Resource_m4gx4"), SubResource("Resource_glbli"), SubResource("Resource_mw4g2"), SubResource("Resource_g7apt"), SubResource("Resource_66bdq"), SubResource("Resource_wqa1g"), SubResource("Resource_q0pvy"), SubResource("Resource_gwgxj"), SubResource("Resource_fs2al"), SubResource("Resource_vdxri"), SubResource("Resource_yyqb2"), SubResource("Resource_yetj0"), SubResource("Resource_kwfqq"), SubResource("Resource_rktmi"), SubResource("Resource_4dghk"), SubResource("Resource_4amen")])
+Randomize = true
+RandoSeed = 488
+Meshes = Array[String](["Button", "Ashtray", "Chalice", "Screw"])
+Rotations = Array[String](["Forward", "Up"])
+ItemActScale = 0.9348842381335589
+ItemActDelay = 3.657465085120471

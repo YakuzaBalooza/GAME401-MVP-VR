@@ -31,9 +31,8 @@ func _physics_process(delta: float) -> void:
 
 func process_event(data: ItemEvent) -> void:
 	cur_event = data
-	$Timer.wait_time = cur_event.time_rise + cur_event.time_wait + cur_event.time_fall + cur_event.time_delay
-	%Mesh.rotation = rots.Rotations.find_key(cur_event.rotation)
-	%Mesh.mesh = meshes.MeshRes.find_key(cur_event.mesh)
+	%Mesh.rotation = rots.Rotations[cur_event.rotation]
+	%Mesh.mesh = meshes.MeshRes[cur_event.mesh]
 	do_rise()
 
 ##Rise up and allow to be hit.
@@ -47,12 +46,14 @@ func do_rise() -> void:
 		anim.play("Rise", -1, 1.0/cur_event.time_rise)
 		await anim.animation_finished
 		$ActionTimer.wait_time = cur_event.time_wait
+		$ActionTimer.start()
 		await $ActionTimer.timeout
 		do_fall()
 
 ##Fall back down and hide after fall is complete.
 ##Can still be hit so long as the fall is still ongoing!
 func do_fall() -> void:
+	$ActionTimer.stop()
 	anim.play("Fall", -1, 1.0/cur_event.time_fall)
 	await anim.animation_finished
 	risen = false
@@ -61,12 +62,12 @@ func do_fall() -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	try_hit(body.position)
 
-func try_hit(p: Vector3) -> void:
+func try_hit(_p: Vector3) -> void:
 	if risen:
 		risen = false
-		if Global.replay_mgr:
-			Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p) +
-			", " + str(2.0 - $Timer.time_left) + "sec since rise.")
+		#if Global.replay_mgr: #OLD, from old replay data struct
+			#Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p) +
+			#", " + str(2.0 - $Timer.time_left) + "sec since rise.")
 		do_fall()
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)
