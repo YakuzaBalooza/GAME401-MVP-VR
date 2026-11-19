@@ -24,8 +24,8 @@ func _ready() -> void:
 	$Root.hide()
 	mesh_length = meshes.MeshRes.size() - 1
 
-func _physics_process(delta: float) -> void:
-	%Mesh.rotation.z += delta * 2
+func _physics_process(_delta: float) -> void:
+	#%Mesh.rotation.z += delta * 2 #Disabled due to adding variability
 	if %Area3D.get_overlapping_areas().size() > 0:
 		try_hit(%Area3D.get_overlapping_areas()[0].position)
 

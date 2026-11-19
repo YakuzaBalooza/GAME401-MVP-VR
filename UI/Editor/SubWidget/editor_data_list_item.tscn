@@ -30,11 +30,13 @@ theme_override_constants/separation = 0
 
 [node name="Date" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1552688584]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 6
 theme = ExtResource("1_m6y5m")
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 text = "Date"
+autowrap_mode = 1
 
 [node name="Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1864575690]
 unique_name_in_owner = true

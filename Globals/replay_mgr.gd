@@ -61,29 +61,32 @@ func _physics_process(_delta: float) -> void:
 		#cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))
 		#frame += 1
 	
-	#Process controller and camera transforms
-	cur_data.controller_transform_left.append(%LeftHand.transform)
-	cur_data.controller_transform_right.append(%RightHand.transform)
-	cur_data.camera_transform.append(%XRCamera3D.transform)
-	
-	#Determine controller velocity/speed
-	last_pos_left = cur_pos_left
-	cur_pos_left = %LeftHand.position
-	last_pos_right = cur_pos_right
-	cur_pos_right = %RightHand.position
-	
-	#Save information from this frame to frame data array
-	var new : TrialEvent = TrialEvent.new()
-	new.frame = frame
-	new.game_time = time
-	new.hand_left_transform = %LeftHand.transform
-	#new.hand_left_gesture = str(%LeftHand.pose.name)
-	new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)
-	new.hand_right_transform = %RightHand.transform
-	#new.hand_right_gesture = str(%RightHand.pose.name)
-	new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
-	new.cam_transform = %XRCamera3D.transform
-	frame_data.append(new)
+	if replay_running:
+		#Process controller and camera transforms
+		cur_data.controller_transform_left.append(%LeftHand.transform)
+		cur_data.controller_transform_right.append(%RightHand.transform)
+		cur_data.camera_transform.append(%XRCamera3D.transform)
+		
+		#Determine controller velocity/speed
+		last_pos_left = cur_pos_left
+		cur_pos_left = %LeftHand.position
+		last_pos_right = cur_pos_right
+		cur_pos_right = %RightHand.position
+		
+		#Save information from this frame to frame data array
+		var new : TrialEvent = TrialEvent.new()
+		new.frame = frame
+		new.game_time = time
+		new.hand_left_transform = %LeftHand.transform
+		#new.hand_left_gesture = str(%LeftHand.pose.name)
+		new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)
+		new.hand_right_transform = %RightHand.transform
+		#new.hand_right_gesture = str(%RightHand.pose.name)
+		new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
+		new.cam_transform = %XRCamera3D.transform
+		frame_data.append(new)
+		
+		frame += 1
 
 var time : float = 0.0
 func _process(delta: float) -> void:

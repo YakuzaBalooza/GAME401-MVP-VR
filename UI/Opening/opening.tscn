@@ -13,32 +13,35 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_c8s8l")
 
-[node name="Btns" type="VBoxContainer" parent="." unique_id=1791574606]
+[node name="Btns" type="HBoxContainer" parent="." unique_id=1184107302]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = 64.0
-offset_right = 640.0
-offset_bottom = -56.0
-grow_vertical = 2
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 128.0
+grow_horizontal = 2
 theme_override_constants/separation = 32
 
 [node name="Main" parent="Btns" unique_id=1520854275 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
 tooltip_text = "Select an EventData to the right first!"
 Subtitle = "Open the main game scene, which has the whack-a-mole game."
 
 [node name="Editor" parent="Btns" unique_id=1719521302 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
 text = "Event Editor"
 Subtitle = "Open the Event Editor, where game events for trials can be created and edited."
 
 [node name="Simulator" parent="Btns" unique_id=1003227574 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
 text = "Open Simulator"
 Subtitle = "Open the Simulator, which shows a replay of past play sessions."
@@ -50,9 +53,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = -136.0
-offset_bottom = -55.0
+offset_left = 32.0
+offset_top = -920.0
+offset_right = -32.0
+offset_bottom = -880.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 1)
@@ -62,16 +66,16 @@ vertical_alignment = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=174724655]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -960.0
-offset_top = 64.0
-offset_right = -64.0
-offset_bottom = -120.0
-grow_horizontal = 0
-grow_vertical = 2
+offset_left = 32.0
+offset_top = -856.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1854686958]
 layout_mode = 1
@@ -80,15 +84,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer" unique_id=22171170]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=545195812]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Buttons" type="VBoxContainer" parent="Panel/MarginContainer/ScrollContainer" unique_id=519830952]
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=148944053]
+layout_mode = 2
+theme = ExtResource("3_r0fqe")
+text = "Select EventData (needed to start game)"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=22171170]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=519830952]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
