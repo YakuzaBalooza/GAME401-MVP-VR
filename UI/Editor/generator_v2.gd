@@ -6,8 +6,11 @@ var cur_data : EventData
 @export var mesh_data : MeshData
 @export var rot_data : RotData
 
+var error : String = ""
+
 func _ready() -> void:
 	cur_data = EventData.new()
+	%Error.hide()
 
 func update_text() -> void:
 	#Determine text to overwrite in TextEdit, based on new generation vars
@@ -28,32 +31,81 @@ func update_text() -> void:
 	s += str(cur_data.ItemActDelay)
 	%TextEdit.text = s
 
+##Determines if generation data is valid.[br]
+##If it is, return true and set up EventData for generation.[br]
+##Else, return false and prompt an error for the data that is invalid.
 func determine_generation() -> void:
 	var string : String = %TextEdit.text #Save TextEdit text to local var for convenience
 	
-	#Save ints/bools first
-	cur_data.NumTrials = int(string.get_slice(";", 0))
-	cur_data.Randomize = bool(int(string.get_slice(";", 1)))
+	#First check that we have the right slice count (parameters) present.
+	#If not, return error.
+	var a : int = string.get_slice_count(";")
+	var b : int = %TextEdit.placeholder_text.get_slice_count(";")
+	if a != b:
+		error = "Incorrect parameter count, expected %s but got %s instead."
+		error = error % [str(b), str(a)]
+		return
+	
+	#NumTrials is absolute of slice 0's number, converted to an integer.
+	cur_data.NumTrials = abs(int(string.get_slice(";", 0)))
+	
+	#Randomize should be boolean gotten from slice 1's number, which can be 0 or 1.
+	#Clamp slice number to a max of 1 before converting to boolean, to prevent error.
+	var gen_randomize : int = abs(int(string.get_slice(";", 1)))
+	gen_randomize = clamp(gen_randomize, 0, 1)
+	cur_data.Randomize = bool(gen_randomize)
+	
+	#RandoSeed is slice 2's number, converted to an integer.
+	#We don't abs() it since seeds can also be negative, nor do we clamp it.
 	cur_data.RandoSeed = int(string.get_slice(";", 2))
 	
 	#Clear Meshes, then loop and append string slices (comma delimiter)
 	cur_data.Meshes.clear()
 	var mesh_string : String = string.get_slice(";", 3)
+	var mesh_error : PackedStringArray
 	var i : int = 0
 	for s in mesh_string.get_slice_count(","):
-		cur_data.Meshes.append(mesh_string.get_slice(",", i))
+		#First ensure mesh exists in MeshData; if it doesn't, add to list of invalid meshes.
+		var mesh : String = (mesh_string.get_slice(",", i))
+		if (mesh_data.MeshRes.has(mesh)):
+			cur_data.Meshes.append(mesh)
+		else:
+			mesh_error.append(mesh)
 		i += 1
+	#If we had invalid meshes, return error with list of meshes.
+	if mesh_error.size() > 0:
+		error = "The following meshes are invalid: " + str(mesh_error)
+		return
 	
 	#Clear Rotations, then loop and append string slices (comma delimiter)
 	cur_data.Rotations.clear()
 	var rot_string : String = string.get_slice(";", 4)
+	var rot_error : PackedStringArray
 	i = 0
 	for s in rot_string.get_slice_count(","):
-		cur_data.Rotations.append(rot_string.get_slice(",", i))
+		#First ensure rotation exists in RotData; if it doesn't, add to list of invalid rotations.
+		var rot : String = (rot_string.get_slice(",", i))
+		if (rot_data.Rotations.has(rot)):
+			cur_data.Rotations.append(rot)
+		else:
+			rot_error.append(rot)
 		i += 1
+	#If we had invalid meshes, return error with list of meshes.
+	if rot_error.size() > 0:
+		error = "The following rotations are invalid: " + str(rot_error)
+		return
+	
+	error = ""
+	%Error.hide()
 
 func _on_generate_pressed() -> void:
 	determine_generation() #Set vars for generation in cur_data
+	
+	#If we found some error when trying to generate data, print error and stop this function.
+	if error != "":
+		%Error.text = error
+		%Error.show()
+		return
 	cur_data.name = %TextEdit.text
 	
 	#Fill ItemEvents with empty/default res data
@@ -121,7 +173,12 @@ func _on_random_pressed() -> void:
 		cur_data.Rotations.append(s)
 		rots.erase(s)
 	
-	cur_data.ItemActScale = randf_range(0.5, 2.0)
-	cur_data.ItemActDelay = randf_range(2.0, 5.0)
+	#Random float in range, rounded to nearest hundredths place
+	cur_data.ItemActScale = round_to_dec(randf_range(0.5, 2.0), 2)
+	cur_data.ItemActDelay = round_to_dec(randf_range(2.0, 5.0), 2)
 	
 	update_text()
+
+#Sourced from: https://forum.godotengine.org/t/how-to-round-to-a-specific-decimal-place/27552/3
+func round_to_dec(num, digit) -> float:
+	return round(num * pow(10.0, digit)) / pow(10.0, digit)
