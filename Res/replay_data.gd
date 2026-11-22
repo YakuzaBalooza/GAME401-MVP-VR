@@ -10,17 +10,8 @@ class_name ReplayData extends Resource
 ##The events that have occured in this replay, using a nested resource Array.
 @export var events : Array[TrialEvent]
 
-##The inputs made this session; each index is a different physics frame.
-@export var input_test1 : Array[bool]
-@export var input_test2 : Array[bool]
-@export var input_test3 : Array[bool]
-@export var input_test4 : Array[bool]
-@export var input_test5 : Array[bool]
-@export var input_test6 : Array[bool]
-@export var input_test7 : Array[bool]
-@export var input_test8 : Array[bool]
-@export var input_test9 : Array[bool]
-@export var input_testStart : Array[bool]
+##The item events that were used for this play session. Saved for use in Simulator.
+@export var item_events : Array[ItemEvent]
 
 @export var controller_transform_left : Array[Transform3D]
 @export var controller_transform_right : Array[Transform3D]

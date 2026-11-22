@@ -39,4 +39,4 @@ func make_buttons() -> void:
 func update(d: EventData) -> void:
 	Global.cur_data = d
 	%Main.disabled = false
-	%Main.tooltip_text = ""
+	%Main.tooltip_text = "Begin the experiment in the main game scene."

@@ -20,6 +20,7 @@ offset_left = 32.0
 offset_top = 32.0
 offset_right = 96.0
 offset_bottom = 64.0
+tooltip_text = "Click to return to the main menu."
 theme = ExtResource("14_gag16")
 text = "Back"
 
@@ -38,6 +39,8 @@ layout_mode = 1
 offset_top = 80.0
 offset_right = -32.0
 offset_bottom = -696.0
+tooltip_text = "This panel has all existing EventData game scenarios."
+theme = ExtResource("14_gag16")
 
 [node name="GeneratorV2" parent="Main" unique_id=682178863 instance=ExtResource("3_5fpto")]
 unique_name_in_owner = true

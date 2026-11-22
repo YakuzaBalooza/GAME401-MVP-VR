@@ -53,9 +53,9 @@ Warnings = Array[String](["Cannot start without ReplayData! Load data first.", "
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
-offset_top = 40.0
+offset_top = 88.0
 offset_right = 285.0
-offset_bottom = 60.0
+offset_bottom = 108.0
 theme = ExtResource("2_8liaa")
 text = "Load a ReplayData .tres file."
 
@@ -65,9 +65,9 @@ modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 0.19999999, 0.19999999, 1)
 layout_mode = 0
 offset_left = 16.0
-offset_top = 16.0
+offset_top = 64.0
 offset_right = 285.0
-offset_bottom = 36.0
+offset_bottom = 84.0
 theme = ExtResource("2_8liaa")
 text = "Load a ReplayData .tres file."
 
@@ -80,32 +80,37 @@ speed_scale = 0.75
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
-offset_top = 64.0
+offset_top = 112.0
 offset_right = 256.0
-offset_bottom = 320.0
+offset_bottom = 368.0
 theme_override_constants/separation = 8
 
 [node name="Load" type="Button" parent="Btns" unique_id=1881814911]
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "Click to load a ReplayData .tres file."
 theme = ExtResource("2_8liaa")
 text = "Load Replay Data"
 
 [node name="Start" type="Button" parent="Btns" unique_id=1476771377]
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "Click to start playing back the selected ReplayData.
+Ensure you've done \"Load Replay Data\" first."
 theme = ExtResource("2_8liaa")
 text = "Start Replay"
 
 [node name="Reset" type="Button" parent="Btns" unique_id=80833702]
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "Click to reload and reset this simulator scene."
 theme = ExtResource("2_8liaa")
 text = "Reset Scene"
 
 [node name="Camera" type="Button" parent="Btns" unique_id=1965377511]
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "Click to change between third-person and player camera views."
 theme = ExtResource("2_8liaa")
 disabled = true
 text = "Change Camera View"
@@ -121,6 +126,8 @@ offset_top = 16.0
 offset_right = -16.0
 offset_bottom = 152.0
 grow_horizontal = 0
+tooltip_text = "This panel contains information about the currently loaded replay, such as its randomization seed and its duration."
+theme = ExtResource("2_8liaa")
 
 [node name="MarginContainer" type="MarginContainer" parent="GridContainer" unique_id=112046843]
 layout_mode = 1
@@ -198,10 +205,13 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -264.0
-offset_right = 384.0
+offset_top = -248.0
+offset_right = 576.0
 offset_bottom = -16.0
 grow_vertical = 0
+tooltip_text = "This panel lists all significant game events that have occured so far.
+This includes Items rising or being hit, the game starting or stopping, etc."
+theme = ExtResource("2_8liaa")
 
 [node name="Scroll" type="ScrollContainer" parent="Panel" unique_id=547075058]
 unique_name_in_owner = true
@@ -230,6 +240,16 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 2
 
+[node name="Back" type="Button" parent="." unique_id=1734458849]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 48.0
+tooltip_text = "Click to return to the main menu."
+theme = ExtResource("2_8liaa")
+text = "Back"
+
 [connection signal="mouse_entered" from="Btns/Load" to="." method="_on_load_mouse_entered"]
 [connection signal="mouse_exited" from="Btns/Load" to="." method="_on_load_mouse_exited"]
 [connection signal="pressed" from="Btns/Load" to="." method="_on_load_pressed"]
@@ -242,3 +262,4 @@ alignment = 2
 [connection signal="mouse_entered" from="Btns/Camera" to="." method="_on_camera_mouse_entered"]
 [connection signal="mouse_exited" from="Btns/Camera" to="." method="_on_camera_mouse_exited"]
 [connection signal="pressed" from="Btns/Camera" to="." method="_on_camera_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

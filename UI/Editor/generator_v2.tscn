@@ -36,6 +36,8 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+tooltip_text = "Type generation parameters for game scenarios.
+See documentation for formatting and required parameters for valid data."
 theme = ExtResource("4_57w3c")
 placeholder_text = "x;y;z;a;b;c;d"
 wrap_mode = 1
@@ -67,6 +69,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Click to randomly generate game scenario information."
 theme = ExtResource("4_57w3c")
 text = "Random Values"
 
@@ -75,6 +78,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Click to generate game scenario data.
+Data will only be created if parameters are valid. If these are invalid, a warning message will appear."
 theme = ExtResource("4_57w3c")
 text = "Save as New"
 

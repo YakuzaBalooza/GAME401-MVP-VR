@@ -39,6 +39,7 @@ func setup(s: String) -> void:
 			Global.rng.seed = cur_data.rng_seed
 			update()
 			event_queue = cur_data.events
+			Global.cur_data.events = cur_data.item_events
 		else:
 			btn_warn(3)
 	else:
@@ -69,13 +70,6 @@ func _physics_process(_delta: float) -> void:
 			frame += 1
 
 func process_frame(f: int) -> void:
-	##Process test input
-	#for i in range(1, 10):
-		#if cur_data.get("input_test" + str(i))[f]:
-			#BoardRef.test_hit(i-1)
-	#if cur_data.input_testStart[f]:
-		#BoardRef.start_game()
-	
 	#Process controller and camera transforms
 	%XRCamera3D.transform = cur_data.camera_transform[f]
 	%LeftHand.transform = cur_data.controller_transform_left[f]
@@ -126,3 +120,6 @@ func add_event_to_ui(s: TrialEvent) -> void:
 
 func _on_camera_pressed() -> void:
 	try_cam_change.emit()
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://UI/Opening/opening.tscn")

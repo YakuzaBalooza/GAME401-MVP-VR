@@ -3,6 +3,7 @@ class_name ReplayMgr extends Node3D
 var replay_running : bool = false
 var cur_data : ReplayData
 var frame : int = 0
+var time : float = 0.0
 
 var cur_pos_left : Vector3
 var last_pos_left : Vector3
@@ -41,26 +42,7 @@ func replay_stop() -> void:
 		#Also save data gotten from every frame
 		CsvMgr.save_csv("replay_" + t + "_" + str(Global.rng.seed) + "_" + "FrameData", frame_data)
 
-func _physics_process(_delta: float) -> void:
-	##Process test numpad.
-	#for i in range(1, 10):
-		#var input : bool = Input.is_action_just_pressed("test" + str(i))
-		#if input:
-			#$Objects/Board.test_hit(i-1)
-			#if replay_running:
-				#add_replay_event("Input "+'test'+str(i)+" made.")
-		#if replay_running:
-			#cur_data.get("input_test" + str(i)).append(input)
-	#
-	##Process test start.
-	#if Input.is_action_just_pressed("testStart"):
-		#$Objects/Board.start_game()
-		#if replay_running:
-			#add_replay_event("Input 'testStart' made.")
-	#if replay_running:
-		#cur_data.input_testStart.append(Input.is_action_just_pressed("testStart"))
-		#frame += 1
-	
+func _physics_process(delta: float) -> void:
 	if replay_running:
 		#Process controller and camera transforms
 		cur_data.controller_transform_left.append(%LeftHand.transform)
@@ -85,11 +67,8 @@ func _physics_process(_delta: float) -> void:
 		new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
 		new.cam_transform = %XRCamera3D.transform
 		frame_data.append(new)
-		
-		frame += 1
-
-var time : float = 0.0
-func _process(delta: float) -> void:
+	
+	frame += 1
 	time += delta
 
 func add_replay_event(s: String) -> void:

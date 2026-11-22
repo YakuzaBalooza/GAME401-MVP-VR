@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4bb7pkfsay5g" path="res://UI/Opening/opening.gd" id="1_c8s8l"]
 [ext_resource type="PackedScene" uid="uid://bn8ljrrkpvm5a" path="res://UI/Opening/opening_btn.tscn" id="2_1n4kf"]
 [ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="3_r0fqe"]
+[ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="4_6ib74"]
 
 [node name="Opening" type="Control" unique_id=1739453258]
 layout_mode = 3
@@ -29,13 +30,14 @@ theme_override_constants/separation = 32
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
-tooltip_text = "Select an EventData to the right first!"
+tooltip_text = "Select EventData first!"
 Subtitle = "Open the main game scene, which has the whack-a-mole game."
 
 [node name="Editor" parent="Btns" unique_id=1719521302 instance=ExtResource("2_1n4kf")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
+tooltip_text = "Open the Event Editor, where game scenarios can be created."
 text = "Event Editor"
 Subtitle = "Open the Event Editor, where game events for trials can be created and edited."
 
@@ -43,6 +45,7 @@ Subtitle = "Open the Event Editor, where game events for trials can be created a
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 96)
 layout_mode = 2
+tooltip_text = "Open the Simulator, where past experiments can be rewatched."
 text = "Open Simulator"
 Subtitle = "Open the Simulator, which shows a replay of past play sessions."
 
@@ -76,6 +79,7 @@ offset_right = -32.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("4_6ib74")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1854686958]
 layout_mode = 1
