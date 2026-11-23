@@ -4,11 +4,12 @@ signal on_generate(d: EventData)
 
 var cur_data : EventData
 
-var error : String = ""
+var errors : Array[String]
 
 func _ready() -> void:
 	cur_data = EventData.new()
 	%Error.hide()
+	errors.clear()
 
 func update_text() -> void:
 	#Determine text to overwrite in TextEdit, based on new generation vars
@@ -40,12 +41,16 @@ func determine_generation() -> void:
 	var a : int = string.get_slice_count(";")
 	var b : int = %TextEdit.placeholder_text.get_slice_count(";")
 	if a != b:
-		error = "Incorrect parameter count, expected %s but got %s instead."
-		error = error % [str(b), str(a)]
-		return
+		var e := "Incorrect parameter count, expected %s but got %s instead."
+		e = e % [str(b), str(a)]
+		errors.append(e)
 	
 	#NumTrials is absolute of slice 0's number, converted to an integer.
-	cur_data.NumTrials = abs(int(string.get_slice(";", 0)))
+	var num : String = string.get_slice(";", 0)
+	if num.is_valid_int() or num.is_valid_float():
+		cur_data.NumTrials = abs(int(num))
+	else:
+		errors.append("Number of trials is not a number.")
 	
 	#Randomize should be boolean gotten from slice 1's number, which can be 0 or 1.
 	#Clamp slice number to a max of 1 before converting to boolean, to prevent error.
@@ -55,7 +60,11 @@ func determine_generation() -> void:
 	
 	#RandoSeed is slice 2's number, converted to an integer.
 	#We don't abs() it since seeds can also be negative, nor do we clamp it.
-	cur_data.RandoSeed = int(string.get_slice(";", 2))
+	var rando_seed : String = string.get_slice(";", 2)
+	if rando_seed.is_valid_int() or rando_seed.is_valid_float():
+		cur_data.RandoSeed = int(string.get_slice(";", 2))
+	else:
+		errors.append("Randomization seed is not a number.")
 	
 	#Clear Meshes, then loop and append string slices (comma delimiter)
 	cur_data.Meshes.clear()
@@ -72,8 +81,7 @@ func determine_generation() -> void:
 		i += 1
 	#If we had invalid meshes, return error with list of meshes.
 	if mesh_error.size() > 0:
-		error = "The following meshes are invalid: " + str(mesh_error)
-		return
+		errors.append("The following meshes are invalid: " + str(mesh_error))
 	
 	#Clear Rotations, then loop and append string slices (comma delimiter)
 	cur_data.Rotations.clear()
@@ -90,18 +98,21 @@ func determine_generation() -> void:
 		i += 1
 	#If we had invalid meshes, return error with list of meshes.
 	if rot_error.size() > 0:
-		error = "The following rotations are invalid: " + str(rot_error)
-		return
+		errors.append("The following rotations are invalid: " + str(rot_error))
 	
-	error = ""
 	%Error.hide()
 
 func _on_generate_pressed() -> void:
 	determine_generation() #Set vars for generation in cur_data
 	
 	#If we found some error when trying to generate data, print error and stop this function.
-	if error != "":
-		%Error.text = error
+	if errors.size() > 0:
+		var text : String = ""
+		for e in errors:
+			text += e
+			text += "\n"
+		text = text.left(text.length() - 1)
+		%Error.text = text
 		%Error.show()
 		return
 	cur_data.name = %TextEdit.text
