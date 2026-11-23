@@ -18,10 +18,8 @@ func cam_view_third() -> void:
 	%CamArrow.show()
 	%XRCamera3D.current = false
 	%Camera3D.current = true
-	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
 
 func cam_view_normal() -> void:
 	%CamArrow.hide()
 	%Camera3D.current = false
 	%XRCamera3D.current = true
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

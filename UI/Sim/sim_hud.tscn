@@ -112,7 +112,6 @@ layout_mode = 2
 size_flags_vertical = 3
 tooltip_text = "Click to change between third-person and player camera views."
 theme = ExtResource("2_8liaa")
-disabled = true
 text = "Change Camera View"
 
 [node name="GridContainer" type="Panel" parent="." unique_id=1392503992]
