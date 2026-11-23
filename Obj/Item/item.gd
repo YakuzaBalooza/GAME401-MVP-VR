@@ -3,10 +3,6 @@ class_name Item extends Node3D
 
 @onready var anim := $AnimationPlayer
 
-##Reference to MeshData resource for random Item meshes.
-@export var meshes : MeshData
-##Reference to RotData, for rotations.
-@export var rots : RotData
 ##The length of the MeshRes array in meshes.
 var mesh_length : int = 0
 
@@ -22,7 +18,7 @@ var cur_event : ItemEvent
 
 func _ready() -> void:
 	$Root.hide()
-	mesh_length = meshes.MeshRes.size() - 1
+	mesh_length = Data.MeshRes.size() - 1
 
 func _physics_process(_delta: float) -> void:
 	#%Mesh.rotation.z += delta * 2 #Disabled due to adding variability
@@ -31,8 +27,8 @@ func _physics_process(_delta: float) -> void:
 
 func process_event(data: ItemEvent) -> void:
 	cur_event = data
-	%Mesh.rotation = rots.Rotations[cur_event.rotation]
-	%Mesh.mesh = meshes.MeshRes[cur_event.mesh]
+	%Mesh.rotation = Data.Rotations[cur_event.rotation]
+	%Mesh.mesh = Data.MeshRes[cur_event.mesh]
 	do_rise()
 
 ##Rise up and allow to be hit.

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://chjsm7rssjcii" path="res://Obj/Item/item.gd" id="1_ys0gr"]
 [ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="2_76mu4"]
-[ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_u06aw"]
 [ext_resource type="AudioStream" uid="uid://cn41jlwuujtlb" path="res://Assets/Audio/itemRise.ogg" id="3_jmixh"]
 [ext_resource type="ArrayMesh" uid="uid://cdjmqhnun80a1" path="res://Assets/Env/Res/env_hole.res" id="4_btogu"]
 [ext_resource type="Texture2D" uid="uid://bdb14jlcn5kpy" path="res://Assets/Env/env_light.png" id="5_tnst4"]
@@ -198,7 +197,6 @@ _data = {
 
 [node name="Item" type="Node3D" unique_id=1760490061]
 script = ExtResource("1_ys0gr")
-meshes = ExtResource("2_u06aw")
 SfxRise = ExtResource("3_jmixh")
 SfxHit = ExtResource("6_renmp")
 

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c8tc4i507r2l1"]
+
+[ext_resource type="Script" uid="uid://bba8bintbmqpm" path="res://Res/data.gd" id="1_67la6"]
+[ext_resource type="ArrayMesh" uid="uid://bf7w6yfek3gy5" path="res://Assets/Mvp3dModels/Res/ashtray.res" id="2_mu255"]
+[ext_resource type="ArrayMesh" uid="uid://cc7axj1xawxt0" path="res://Assets/Mvp3dModels/Res/baseball.res" id="3_0h3cq"]
+[ext_resource type="ArrayMesh" uid="uid://dvhj56hj62en5" path="res://Assets/Mvp3dModels/Res/bell.res" id="4_x225i"]
+[ext_resource type="ArrayMesh" uid="uid://bhcjuer1ryuws" path="res://Assets/Mvp3dModels/Res/bottle.res" id="5_t0iwl"]
+[ext_resource type="ArrayMesh" uid="uid://c2erqmav00mxo" path="res://Assets/Mvp3dModels/Res/button.res" id="6_nf1ew"]
+[ext_resource type="ArrayMesh" uid="uid://cc1mkoq0xthfe" path="res://Assets/Mvp3dModels/Res/chalice.res" id="7_m40tt"]
+[ext_resource type="ArrayMesh" uid="uid://if0nir1slr46" path="res://Assets/Mvp3dModels/Res/chess.res" id="8_acf42"]
+[ext_resource type="ArrayMesh" uid="uid://bd7v21g633n4g" path="res://Assets/Mvp3dModels/Res/coil.res" id="9_asou8"]
+[ext_resource type="ArrayMesh" uid="uid://ckerskbqbym" path="res://Assets/Mvp3dModels/Res/comb.res" id="10_cohs7"]
+[ext_resource type="ArrayMesh" uid="uid://umni6w4ro6xn" path="res://Assets/Mvp3dModels/Res/golfball.res" id="11_0ur5s"]
+[ext_resource type="ArrayMesh" uid="uid://c25v6hsox0gvj" path="res://Assets/Mvp3dModels/Res/brick.res" id="12_puetn"]
+[ext_resource type="ArrayMesh" uid="uid://cwfkicsq1eaic" path="res://Assets/Mvp3dModels/Res/bolt.res" id="13_1svok"]
+
+[node name="Data" type="Node" unique_id=132035886]
+script = ExtResource("1_67la6")
+MeshRes = Dictionary[String, ArrayMesh]({
+"Ashtray": ExtResource("2_mu255"),
+"Baseball": ExtResource("3_0h3cq"),
+"Bell": ExtResource("4_x225i"),
+"Bottle": ExtResource("5_t0iwl"),
+"Button": ExtResource("6_nf1ew"),
+"Chalice": ExtResource("7_m40tt"),
+"Chess": ExtResource("8_acf42"),
+"Coil": ExtResource("9_asou8"),
+"Comb": ExtResource("10_cohs7"),
+"Golf": ExtResource("11_0ur5s"),
+"Lego": ExtResource("12_puetn"),
+"Screw": ExtResource("13_1svok")
+})
+Rotations = Dictionary[String, Vector3]({
+"Backward": Vector3(-1.5707964, 3.1415927, 0),
+"Down": Vector3(-3.552714e-15, 0, 0),
+"Forward": Vector3(1.5707964, 0, 0),
+"Left": Vector3(-4.371139e-08, -1.5707964, -1.5707964),
+"Right": Vector3(-4.371139e-08, 1.5707964, 1.5707964),
+"Up": Vector3(-3.1415925, 0, 0)
+})

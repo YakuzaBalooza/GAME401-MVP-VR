@@ -19,6 +19,7 @@ config/icon="uid://d0ujj6dxwloke"
 
 Global="*uid://bvmjekd1stnjq"
 CsvMgr="*uid://dvymuidpcxuyu"
+Data="*uid://c8tc4i507r2l1"
 
 [display]
 

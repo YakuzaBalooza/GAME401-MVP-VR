@@ -3,8 +3,6 @@ extends Control
 signal on_generate(d: EventData)
 
 var cur_data : EventData
-@export var mesh_data : MeshData
-@export var rot_data : RotData
 
 var error : String = ""
 
@@ -67,7 +65,7 @@ func determine_generation() -> void:
 	for s in mesh_string.get_slice_count(","):
 		#First ensure mesh exists in MeshData; if it doesn't, add to list of invalid meshes.
 		var mesh : String = (mesh_string.get_slice(",", i))
-		if (mesh_data.MeshRes.has(mesh)):
+		if (Data.MeshRes.has(mesh)):
 			cur_data.Meshes.append(mesh)
 		else:
 			mesh_error.append(mesh)
@@ -85,7 +83,7 @@ func determine_generation() -> void:
 	for s in rot_string.get_slice_count(","):
 		#First ensure rotation exists in RotData; if it doesn't, add to list of invalid rotations.
 		var rot : String = (rot_string.get_slice(",", i))
-		if (rot_data.Rotations.has(rot)):
+		if (Data.Rotations.has(rot)):
 			cur_data.Rotations.append(rot)
 		else:
 			rot_error.append(rot)
@@ -160,14 +158,14 @@ func _on_random_pressed() -> void:
 	seed(cur_data.RandoSeed)
 	
 	cur_data.Meshes.clear()
-	var meshes : Array[String] = mesh_data.MeshRes.keys()
+	var meshes : Array[String] = Data.MeshRes.keys()
 	for i in randi_range(1,meshes.size()-1):
 		var s : String = meshes.pick_random()
 		cur_data.Meshes.append(s)
 		meshes.erase(s)
 	
 	cur_data.Rotations.clear()
-	var rots : Array[String] = rot_data.Rotations.keys()
+	var rots : Array[String] = Data.Rotations.keys()
 	for i in randi_range(1,rots.size()-1):
 		var s : String = rots.pick_random()
 		cur_data.Rotations.append(s)

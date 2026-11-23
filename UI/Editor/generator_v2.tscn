@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://daeim3xh442ew"]
 
 [ext_resource type="Script" uid="uid://3l0ej68mfg2r" path="res://UI/Editor/generator_v2.gd" id="1_alup7"]
-[ext_resource type="Resource" uid="uid://cdwvm716t463p" path="res://Res/MeshData.tres" id="2_551sx"]
-[ext_resource type="Resource" uid="uid://cmgybcvdxsvlf" path="res://Res/RotData.tres" id="3_me83y"]
 [ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="4_57w3c"]
 [ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="5_551sx"]
 
@@ -13,8 +11,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_alup7")
-mesh_data = ExtResource("2_551sx")
-rot_data = ExtResource("3_me83y")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1360331398]
 layout_mode = 1
