@@ -58,12 +58,28 @@ func do_fall() -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	try_hit(body.position)
 
-func try_hit(_p: Vector3) -> void:
+func try_hit(p: Vector3) -> void:
 	if risen:
 		risen = false
-		#if Global.replay_mgr: #OLD, from old replay data struct
-			#Global.replay_mgr.add_replay_event("Hit #" + str(index) + " at " + str(p) +
-			#", " + str(2.0 - $Timer.time_left) + "sec since rise.")
+		var dot : Vector3 = %Mesh.global_position.dot(p).snapped(Vector3.ONE)
+		var side : String = ""
+		match dot:
+			Vector3.LEFT:
+				side = "Left"
+			Vector3.RIGHT:
+				side = "Right"
+			Vector3.UP:
+				side = "Up"
+			Vector3.DOWN:
+				side = "Down"
+			Vector3.FORWARD:
+				side = "Forward"
+			Vector3.BACK:
+				side = "Back"
+		if Global.replay_mgr:
+			var s : String = "Hit %d, time left %d, on side %d"
+			s = s.format([str(index), str($ActionTimer.time_left), side])
+			Global.replay_mgr.add_replay_event(s)
 		do_fall()
 		Global.score += 1
 		$Sfx.play_sound(SfxHit, 0.9)

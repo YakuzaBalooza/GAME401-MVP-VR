@@ -23,3 +23,7 @@ var replay_mgr : ReplayMgr
 
 ##Current data to edit in Event Editor.
 var cur_data : EventData
+
+#Sourced from: https://forum.godotengine.org/t/how-to-round-to-a-specific-decimal-place/27552/3
+func round_to_dec(num, digit) -> float:
+	return round(num * pow(10.0, digit)) / pow(10.0, digit)

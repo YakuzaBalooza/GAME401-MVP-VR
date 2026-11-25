@@ -183,11 +183,7 @@ func _on_random_pressed() -> void:
 		rots.erase(s)
 	
 	#Random float in range, rounded to nearest hundredths place
-	cur_data.ItemActScale = round_to_dec(randf_range(0.5, 2.0), 2)
-	cur_data.ItemActDelay = round_to_dec(randf_range(2.0, 5.0), 2)
+	cur_data.ItemActScale = Global.round_to_dec(randf_range(0.5, 2.0), 2)
+	cur_data.ItemActDelay = Global.round_to_dec(randf_range(2.0, 5.0), 2)
 	
 	update_text()
-
-#Sourced from: https://forum.godotengine.org/t/how-to-round-to-a-specific-decimal-place/27552/3
-func round_to_dec(num, digit) -> float:
-	return round(num * pow(10.0, digit)) / pow(10.0, digit)

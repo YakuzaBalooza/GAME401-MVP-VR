@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	
 	frame += 1
 	time += delta
+	time = Global.round_to_dec(time, 2)
 
 func add_replay_event(s: String) -> void:
 	if replay_running:
