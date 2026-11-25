@@ -39,7 +39,7 @@ script = ExtResource("1_jjgbg")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
-[node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1070489544]
+[node name="LeftHand" type="XRNode3D" parent="XROrigin3D" unique_id=221405881]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 tracker = &"left_hand"
@@ -52,10 +52,10 @@ shape = SubResource("BoxShape3D_21xkr")
 [node name="LeftHandHumanoid2" parent="XROrigin3D/LeftHand" unique_id=332195959 instance=ExtResource("2_21xkr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
 
-[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 895288746) index="1" unique_id=1602118794]
+[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 1864911081) index="1" unique_id=1602118794]
 bone_update = 1
 
-[node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1138320486]
+[node name="RightHand" type="XRNode3D" parent="XROrigin3D" unique_id=1263927729]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
@@ -68,7 +68,7 @@ shape = SubResource("BoxShape3D_21xkr")
 [node name="RightHandHumanoid2" parent="XROrigin3D/RightHand" unique_id=1107182026 instance=ExtResource("3_6bp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
 
-[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 470600236) index="1" unique_id=1178775019]
+[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 1493318290) index="1" unique_id=1178775019]
 hand_tracker = &"/user/hand_tracker/right"
 bone_update = 1
 

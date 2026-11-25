@@ -56,12 +56,12 @@ func do_fall() -> void:
 	$Root.hide()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	try_hit(body.position)
+	try_hit(body.global_position)
 
 func try_hit(p: Vector3) -> void:
 	if risen:
 		risen = false
-		var dot : Vector3 = %Mesh.global_position.dot(p).snapped(Vector3.ONE)
+		var dot : Vector3 = (%Mesh.global_position - p).normalized().snappedf(1.0)
 		var side : String = ""
 		match dot:
 			Vector3.LEFT:
@@ -76,8 +76,9 @@ func try_hit(p: Vector3) -> void:
 				side = "Forward"
 			Vector3.BACK:
 				side = "Back"
+		print(str(dot) + ": " + side)
 		if Global.replay_mgr:
-			var s : String = "Hit %d, time left %d, on side %d"
+			var s : String = "Hit {0}, time left {1}, on side {2}"
 			s = s.format([str(index), str($ActionTimer.time_left), side])
 			Global.replay_mgr.add_replay_event(s)
 		do_fall()

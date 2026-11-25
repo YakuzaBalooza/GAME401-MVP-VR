@@ -2,6 +2,12 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#Ensure directories exist
+	var dirs := ["experiments", "replays", "csv"]
+	for d in dirs:
+		if !DirAccess.dir_exists_absolute("user://" + d + "/"):
+			DirAccess.make_dir_absolute("user://" + d + "/")
+	
 	%Label.text = ""
 	for c in %Btns.get_children():
 		c.connect("btn_hover", do_label)
@@ -33,7 +39,7 @@ func make_buttons() -> void:
 		var spawn = load("res://UI/Editor/SubWidget/editor_start_btn.tscn")
 		var inst = spawn.instantiate()
 		%Buttons.add_child(inst)
-		inst.setup("user://" + p)
+		inst.setup("user://experiments/" + p)
 		inst.connect("btn_go", update)
 
 func update(d: EventData) -> void:

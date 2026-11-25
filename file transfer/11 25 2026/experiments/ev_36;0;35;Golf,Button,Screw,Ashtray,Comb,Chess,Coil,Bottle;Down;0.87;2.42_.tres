@@ -1,0 +1,326 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_e6ipa"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_s4k03"]
+
+[sub_resource type="Resource" id="Resource_fc2oh"]
+script = ExtResource("1_e6ipa")
+mesh = "Golf"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_2v2ry"]
+script = ExtResource("1_e6ipa")
+item_id = 1
+mesh = "Button"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_a65pv"]
+script = ExtResource("1_e6ipa")
+item_id = 2
+mesh = "Screw"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_1yoyc"]
+script = ExtResource("1_e6ipa")
+item_id = 3
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_ikv6j"]
+script = ExtResource("1_e6ipa")
+item_id = 4
+mesh = "Comb"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_5jfto"]
+script = ExtResource("1_e6ipa")
+item_id = 5
+mesh = "Chess"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_p6xjl"]
+script = ExtResource("1_e6ipa")
+item_id = 6
+mesh = "Coil"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_1wry3"]
+script = ExtResource("1_e6ipa")
+item_id = 7
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_2argl"]
+script = ExtResource("1_e6ipa")
+item_id = 8
+mesh = "Golf"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_7suyk"]
+script = ExtResource("1_e6ipa")
+mesh = "Button"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_y0st1"]
+script = ExtResource("1_e6ipa")
+item_id = 1
+mesh = "Screw"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_utoon"]
+script = ExtResource("1_e6ipa")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_steac"]
+script = ExtResource("1_e6ipa")
+item_id = 3
+mesh = "Comb"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_2v2xc"]
+script = ExtResource("1_e6ipa")
+item_id = 4
+mesh = "Chess"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_oh62r"]
+script = ExtResource("1_e6ipa")
+item_id = 5
+mesh = "Coil"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_56a81"]
+script = ExtResource("1_e6ipa")
+item_id = 6
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_swqk8"]
+script = ExtResource("1_e6ipa")
+item_id = 7
+mesh = "Golf"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_p7atd"]
+script = ExtResource("1_e6ipa")
+item_id = 8
+mesh = "Button"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_uvmm6"]
+script = ExtResource("1_e6ipa")
+mesh = "Screw"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_knofw"]
+script = ExtResource("1_e6ipa")
+item_id = 1
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_br5tv"]
+script = ExtResource("1_e6ipa")
+item_id = 2
+mesh = "Comb"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_3cdsk"]
+script = ExtResource("1_e6ipa")
+item_id = 3
+mesh = "Chess"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_6xpcr"]
+script = ExtResource("1_e6ipa")
+item_id = 4
+mesh = "Coil"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_73xjf"]
+script = ExtResource("1_e6ipa")
+item_id = 5
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_ye6va"]
+script = ExtResource("1_e6ipa")
+item_id = 6
+mesh = "Golf"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_mce4l"]
+script = ExtResource("1_e6ipa")
+item_id = 7
+mesh = "Button"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_4xnj5"]
+script = ExtResource("1_e6ipa")
+item_id = 8
+mesh = "Screw"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_737vu"]
+script = ExtResource("1_e6ipa")
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_148ec"]
+script = ExtResource("1_e6ipa")
+item_id = 1
+mesh = "Comb"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_2gypj"]
+script = ExtResource("1_e6ipa")
+item_id = 2
+mesh = "Chess"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_bkwi6"]
+script = ExtResource("1_e6ipa")
+item_id = 3
+mesh = "Coil"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_bx2mr"]
+script = ExtResource("1_e6ipa")
+item_id = 4
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_4wkha"]
+script = ExtResource("1_e6ipa")
+item_id = 5
+mesh = "Golf"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_76j6x"]
+script = ExtResource("1_e6ipa")
+item_id = 6
+mesh = "Button"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[sub_resource type="Resource" id="Resource_05ckh"]
+script = ExtResource("1_e6ipa")
+item_id = 7
+mesh = "Screw"
+rotation = "Down"
+time_rise = 0.87
+time_wait = 1.74
+time_fall = 0.87
+
+[resource]
+script = ExtResource("2_s4k03")
+name = "36;0;35;Golf,Button,Screw,Ashtray,Comb,Chess,Coil,Bottle;Down;0.87;2.42"
+events = Array[ExtResource("1_e6ipa")]([SubResource("Resource_fc2oh"), SubResource("Resource_2v2ry"), SubResource("Resource_a65pv"), SubResource("Resource_1yoyc"), SubResource("Resource_ikv6j"), SubResource("Resource_5jfto"), SubResource("Resource_p6xjl"), SubResource("Resource_1wry3"), SubResource("Resource_2argl"), SubResource("Resource_7suyk"), SubResource("Resource_y0st1"), SubResource("Resource_utoon"), SubResource("Resource_steac"), SubResource("Resource_2v2xc"), SubResource("Resource_oh62r"), SubResource("Resource_56a81"), SubResource("Resource_swqk8"), SubResource("Resource_p7atd"), SubResource("Resource_uvmm6"), SubResource("Resource_knofw"), SubResource("Resource_br5tv"), SubResource("Resource_3cdsk"), SubResource("Resource_6xpcr"), SubResource("Resource_73xjf"), SubResource("Resource_ye6va"), SubResource("Resource_mce4l"), SubResource("Resource_4xnj5"), SubResource("Resource_737vu"), SubResource("Resource_148ec"), SubResource("Resource_2gypj"), SubResource("Resource_bkwi6"), SubResource("Resource_bx2mr"), SubResource("Resource_4wkha"), SubResource("Resource_76j6x"), SubResource("Resource_05ckh")])
+NumTrials = 36
+RandoSeed = 35
+Meshes = Array[String](["Golf", "Button", "Screw", "Ashtray", "Comb", "Chess", "Coil", "Bottle"])
+Rotations = Array[String](["Down"])
+ItemActScale = 0.87
+ItemActDelay = 2.42

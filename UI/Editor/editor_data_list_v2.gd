@@ -12,7 +12,7 @@ func make_buttons() -> void:
 	res_paths.clear()
 	for f in DirAccess.get_files_at("user://experiments/"):
 		if (f.contains("event") or f.contains("ev_")) and (f.contains(".tres")):
-			res_paths.append(f)
+			res_paths.append("user://experiments/" + f)
 	
 	for p in res_paths:
 		var spawn = load("res://UI/Editor/SubWidget/editor_data_list_item.tscn")
