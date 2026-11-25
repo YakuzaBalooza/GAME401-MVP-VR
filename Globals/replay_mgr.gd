@@ -31,7 +31,7 @@ func replay_stop() -> void:
 	if replay_running:
 		replay_running = false
 		var t := Time.get_date_string_from_system()
-		var s := "user://replay_" + t + "_" + str(Global.rng.seed) + ".tres"
+		var s := "user://replays/replay_" + t + "_" + str(Global.rng.seed) + ".tres"
 		cur_data.date = t
 		cur_data.frames = cur_data.camera_transform.size()
 		ResourceSaver.save(cur_data, s)

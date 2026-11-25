@@ -30,10 +30,10 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 	
 	#Initialize file to save to
 	var file : FileAccess
-	if FileAccess.file_exists("user://" + file_name + ".csv"):
-		file = FileAccess.open("user://" + file_name + ".csv", FileAccess.WRITE_READ)
+	if FileAccess.file_exists("user://csv/" + file_name + ".csv"):
+		file = FileAccess.open("user://csv/" + file_name + ".csv", FileAccess.WRITE_READ)
 	else:
-		file = FileAccess.open("user://" + file_name + ".csv", FileAccess.WRITE)
+		file = FileAccess.open("user://csv/" + file_name + ".csv", FileAccess.WRITE)
 		file.store_csv_line(get_csv_head())
 		file.seek_end()
 	

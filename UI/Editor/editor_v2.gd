@@ -7,7 +7,7 @@ func _on_back_pressed() -> void:
 
 func _on_generator_on_generate(d: EventData) -> void:
 	var data = d
-	ResourceSaver.save(data, "user://ev_" + data.name + "_" + data.date + ".tres")
+	ResourceSaver.save(data, "user://experiments/ev_" + data.name + "_" + data.date + ".tres")
 	%DataListV2._ready()
 	
 	#Save generated events to CSV file
