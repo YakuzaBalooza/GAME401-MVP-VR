@@ -55,28 +55,9 @@ func do_fall() -> void:
 	risen = false
 	$Root.hide()
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	try_hit(body.global_position)
-
-func try_hit(p: Vector3) -> void:
+func try_hit(side: String) -> void:
 	if risen:
 		risen = false
-		var dot : Vector3 = (%Mesh.global_position - p).normalized().snappedf(1.0)
-		var side : String = ""
-		match dot:
-			Vector3.LEFT:
-				side = "Left"
-			Vector3.RIGHT:
-				side = "Right"
-			Vector3.UP:
-				side = "Up"
-			Vector3.DOWN:
-				side = "Down"
-			Vector3.FORWARD:
-				side = "Forward"
-			Vector3.BACK:
-				side = "Back"
-		print(str(dot) + ": " + side)
 		if Global.replay_mgr:
 			var s : String = "Hit {0}, time left {1}, on side {2}"
 			s = s.format([str(index), str($ActionTimer.time_left), side])
@@ -89,5 +70,10 @@ func try_hit(p: Vector3) -> void:
 		var tween := create_tween()
 		tween.tween_property($EnvHole, "scale", Vector3(.8,.8,.8), 0.5)
 
-func _on_area_3d_area_entered(area: Area3D) -> void:
-	try_hit(area.position)
+func _on_area_3d_area_shape_entered(_area_rid: RID, _area: Area3D, _area_shape_index: int, local_shape_index: int) -> void:
+	var shape := %Area3D.get_child(local_shape_index)
+	try_hit(shape.name)
+
+func _on_area_3d_body_shape_entered(_body_rid: RID, _body: Node3D, _body_shape_index: int, local_shape_index: int) -> void:
+	var shape := %Area3D.get_child(local_shape_index)
+	try_hit(shape.name)

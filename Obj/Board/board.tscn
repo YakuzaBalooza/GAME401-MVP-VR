@@ -67,35 +67,37 @@ mesh = ExtResource("3_uh3b8")
 [node name="Text" type="Node3D" parent="." unique_id=1300502818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.375)
 
-[node name="Score" type="Label3D" parent="Text" unique_id=805207454]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.25, 0.01, -2.125)
-text = "0"
-font = ExtResource("4_shhme")
-font_size = 42
-outline_size = 8
-
 [node name="Label" type="Label3D" parent="Text" unique_id=254649883]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.75, 0.01, -2.125)
+transform = Transform3D(1, 0, 0, 0, -3.278354e-08, 1, 0, -0.75, -4.371139e-08, 0, 0.01, -2.1999998)
 text = "SCORE"
 font = ExtResource("4_shhme")
 font_size = 28
 outline_size = 4
 
-[node name="Time" type="Label3D" parent="Text" unique_id=1337789424]
+[node name="Score" type="Label3D" parent="Text" unique_id=805207454]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.875, 0.01, -2.125)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.050000004, 0.01, -2.0500002)
 text = "0"
 font = ExtResource("4_shhme")
 font_size = 42
 outline_size = 8
+horizontal_alignment = 2
 
-[node name="Label2" type="Label3D" parent="Text" unique_id=1910711936]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.375, 0.01, -2.125)
-text = "TIME"
+[node name="Label2" type="Label3D" parent="Text" unique_id=513523756]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.025, 0.01, -2.0500002)
+text = "/"
 font = ExtResource("4_shhme")
-font_size = 28
+font_size = 24
 outline_size = 4
+
+[node name="ScoreTotal" type="Label3D" parent="Text" unique_id=751906298]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.075, 0.01, -2.0249999)
+text = "0"
+font = ExtResource("4_shhme")
+font_size = 24
+outline_size = 4
+horizontal_alignment = 0
 
 [node name="Area3D" type="Area3D" parent="." unique_id=832344671]
 

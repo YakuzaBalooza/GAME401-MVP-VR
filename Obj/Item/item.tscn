@@ -8,8 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://ctm1bmmd7wxbb" path="res://Assets/Audio/itemHit.ogg" id="6_renmp"]
 [ext_resource type="Script" uid="uid://jef2g6m278yl" path="res://Globals/sfx_mgr.gd" id="7_66iod"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_76mu4"]
-radius = 0.25
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ivh0"]
+size = Vector3(0.25, 0.05, 0.25)
 
 [sub_resource type="Animation" id="Animation_tnst4"]
 resource_name = "Fall"
@@ -210,11 +210,33 @@ unique_name_in_owner = true
 transform = Transform3D(0.49999994, 0, 0, 0, -2.1855692e-08, -0.49999994, 0, 0.49999994, -2.1855692e-08, 0, 0, 0)
 mesh = ExtResource("2_76mu4")
 
-[node name="Area3D" type="Area3D" parent="Root" unique_id=1133645597]
+[node name="Area3D" type="Area3D" parent="Root/MeshRoot/Mesh" unique_id=1133645597]
 unique_name_in_owner = true
+transform = Transform3D(2.0000002, 0, 0, 0, -8.742279e-08, 2.0000002, 0, -2.0000002, -8.742279e-08, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Area3D" unique_id=793379951]
-shape = SubResource("SphereShape3D_76mu4")
+[node name="Top" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=849354678]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.15)
+shape = SubResource("BoxShape3D_3ivh0")
+
+[node name="Bottom" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=3642717]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.15)
+shape = SubResource("BoxShape3D_3ivh0")
+
+[node name="Left" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=1506181696]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.15, 0, 0)
+shape = SubResource("BoxShape3D_3ivh0")
+
+[node name="Right" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=1863059756]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.15, 0, 0)
+shape = SubResource("BoxShape3D_3ivh0")
+
+[node name="Front" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=1448408032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14999998, 5.3290697e-16)
+shape = SubResource("BoxShape3D_3ivh0")
+
+[node name="Back" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=1469744399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -5.3290707e-16)
+shape = SubResource("BoxShape3D_3ivh0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=413489501]
 libraries/ = SubResource("AnimationLibrary_btogu")
@@ -238,5 +260,5 @@ one_shot = true
 stream = ExtResource("6_renmp")
 script = ExtResource("7_66iod")
 
-[connection signal="area_entered" from="Root/Area3D" to="." method="_on_area_3d_area_entered"]
-[connection signal="body_entered" from="Root/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="area_shape_entered" from="Root/MeshRoot/Mesh/Area3D" to="." method="_on_area_3d_area_shape_entered"]
+[connection signal="body_shape_entered" from="Root/MeshRoot/Mesh/Area3D" to="." method="_on_area_3d_body_shape_entered"]

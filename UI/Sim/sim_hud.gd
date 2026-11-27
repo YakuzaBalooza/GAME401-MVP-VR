@@ -36,10 +36,10 @@ func setup(s: String) -> void:
 	if !sim_active:
 		if s.contains("replay") and s.contains(".tres"):
 			cur_data = ResourceLoader.load(s)
+			Global.cur_data = cur_data.event_data
 			Global.rng.seed = cur_data.rng_seed
 			update()
 			event_queue = cur_data.events
-			Global.cur_data.events = cur_data.item_events
 		else:
 			btn_warn(3)
 	else:

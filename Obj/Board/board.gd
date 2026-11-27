@@ -30,19 +30,27 @@ func start_game() -> void:
 
 var event_id : int = 0
 func event_step() -> void:
-	var event : ItemEvent = Global.cur_data.events[event_id]
-	var item : Item = $Items.get_child(event.item_id)
-	item.process_event(event)
-	await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
-	event_id += 1
-	if event_id < Global.cur_data.events.size():
-		event_step()
-	else:
-		stop_game()
+	event_id = 0
+	for event in Global.cur_data.events:
+		var item : Item = $Items.get_child(event.item_id)
+		item.process_event(event)
+		event_id += 1
+		await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
+	stop_game()
+	
+	#if event_id < Global.cur_data.events.size():
+		#var event : ItemEvent = Global.cur_data.events[event_id]
+		#var item : Item = $Items.get_child(event.item_id)
+		#item.process_event(event)
+		#event_id += 1
+		#await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
+	#else:
+		#stop_game()
+		#event_id = 0
 
 func _process(_delta: float) -> void:
 	%Score.text = str(Global.score)
-	%Time.text = str(int(Global.whack_time_left))
+	%ScoreTotal.text = str(event_id)
 
 func stop_game() -> void:
 	Global.whack_active = false

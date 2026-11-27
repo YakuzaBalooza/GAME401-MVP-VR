@@ -10,8 +10,8 @@ class_name ReplayData extends Resource
 ##The events that have occured in this replay, using a nested resource Array.
 @export var events : Array[TrialEvent]
 
-##The item events that were used for this play session. Saved for use in Simulator.
-@export var item_events : Array[ItemEvent]
+##The EventData resource used in this replay, saved when replay is saved.
+@export var event_data : EventData
 
 @export var controller_transform_left : Array[Transform3D]
 @export var controller_transform_right : Array[Transform3D]
