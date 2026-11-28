@@ -21,7 +21,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0.01, -0.16666667, 0.165, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/1/type = "bezier"
@@ -32,7 +32,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0.01, -0.16666667, 0.165, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/2/type = "bezier"
@@ -43,7 +43,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.33333334, 0, 0.01, -0.16666667, 0.165, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/3/type = "bezier"
@@ -80,7 +80,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0.01, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
@@ -91,7 +91,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0.01, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/2/type = "bezier"
@@ -102,7 +102,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0.01, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/3/type = "bezier"
@@ -139,7 +139,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(2, 2, 0),
-"points": PackedFloat32Array(0, 0, 0, 0.25, 1, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
+"points": PackedFloat32Array(0.01, 0, 0, 0.083333336, 0.165, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 tracks/1/type = "bezier"
@@ -150,7 +150,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 2, 0),
-"points": PackedFloat32Array(0, 0, 0, 0.25, 1, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
+"points": PackedFloat32Array(0.01, 0, 0, 0.083333336, 0.165, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 tracks/2/type = "bezier"
@@ -161,7 +161,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(2, 2, 0),
-"points": PackedFloat32Array(0, 0, 0, 0.25, 1, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
+"points": PackedFloat32Array(0.01, 0, 0, 0.083333336, 0.165, 1, -0.16666667, 0, 0, 0, 1, -0.16666667, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 tracks/3/type = "bezier"
@@ -203,16 +203,17 @@ SfxHit = ExtResource("6_renmp")
 [node name="Root" type="Node3D" parent="." unique_id=206326401]
 
 [node name="MeshRoot" type="Node3D" parent="Root" unique_id=64402378]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Root/MeshRoot" unique_id=239756563]
 unique_name_in_owner = true
-transform = Transform3D(0.49999994, 0, 0, 0, -2.1855692e-08, -0.49999994, 0, 0.49999994, -2.1855692e-08, 0, 0, 0)
+transform = Transform3D(0.01, 0, 0, 0, -4.3711387e-10, -0.01, 0, 0.01, -4.3711387e-10, 0, 0, 0)
 mesh = ExtResource("2_76mu4")
 
 [node name="Area3D" type="Area3D" parent="Root/MeshRoot/Mesh" unique_id=1133645597]
 unique_name_in_owner = true
 transform = Transform3D(2.0000002, 0, 0, 0, -8.742279e-08, 2.0000002, 0, -2.0000002, -8.742279e-08, 0, 0, 0)
+collision_layer = 2
 
 [node name="Top" type="CollisionShape3D" parent="Root/MeshRoot/Mesh/Area3D" unique_id=849354678]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.15)

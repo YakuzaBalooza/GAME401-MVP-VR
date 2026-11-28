@@ -44,3 +44,16 @@ layout_mode = 2
 size_flags_vertical = 6
 theme = ExtResource("1_m6y5m")
 text = "Data"
+
+[node name="Delete" type="Button" parent="." unique_id=2147373253]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+theme = ExtResource("1_m6y5m")
+text = "DELETE"
+
+[connection signal="pressed" from="Delete" to="." method="_on_delete_pressed"]

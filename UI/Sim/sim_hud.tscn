@@ -123,7 +123,7 @@ anchor_right = 1.0
 offset_left = -256.0
 offset_top = 16.0
 offset_right = -16.0
-offset_bottom = 152.0
+offset_bottom = 176.0
 grow_horizontal = 0
 tooltip_text = "This panel contains information about the currently loaded replay, such as its randomization seed and its duration."
 theme = ExtResource("2_8liaa")
@@ -198,14 +198,28 @@ theme = ExtResource("2_8liaa")
 text = "x"
 horizontal_alignment = 2
 
+[node name="txtTime" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1659115888]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Duration:"
+
+[node name="Time" type="Label" parent="GridContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1147853401]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "x sec."
+horizontal_alignment = 2
+
 [node name="Panel" type="Panel" parent="." unique_id=1729331703]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -248.0
-offset_right = 576.0
+offset_top = -376.0
+offset_right = 640.0
 offset_bottom = -16.0
 grow_vertical = 0
 tooltip_text = "This panel lists all significant game events that have occured so far.

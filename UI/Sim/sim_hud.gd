@@ -49,6 +49,7 @@ func update() -> void:
 	%Date.text = cur_data.date
 	%Seed.text = str(cur_data.rng_seed)
 	%Frame.text = str(cur_data.frames)
+	%Time.text = str(Global.round_to_dec(cur_data.seconds, 2))
 
 func _on_start_pressed() -> void:
 	if cur_data:

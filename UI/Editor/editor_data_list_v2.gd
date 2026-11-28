@@ -1,4 +1,4 @@
-extends Control
+class_name EditorDataList extends Control
 
 func _ready() -> void:
 	make_buttons()
@@ -18,4 +18,4 @@ func make_buttons() -> void:
 		var spawn = load("res://UI/Editor/SubWidget/editor_data_list_item.tscn")
 		var inst = spawn.instantiate()
 		%Buttons.add_child(inst)
-		inst.setup("user://" + p)
+		inst.setup(p, self)

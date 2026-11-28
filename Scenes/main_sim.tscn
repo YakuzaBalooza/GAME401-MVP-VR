@@ -52,6 +52,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/LeftHand" unique_id=32618538]
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/Area3D" unique_id=1751020160]
 shape = SubResource("SphereShape3D_3ivh0")
@@ -67,6 +68,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/RightHand" unique_id=1862160022]
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/Area3D" unique_id=199392766]
 shape = SubResource("SphereShape3D_3ivh0")

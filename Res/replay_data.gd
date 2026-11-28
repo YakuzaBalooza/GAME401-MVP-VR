@@ -6,6 +6,8 @@ class_name ReplayData extends Resource
 @export var date : String
 ##The length of this replay, in frames.
 @export var frames : int
+##The length of this replay, in seconds.
+@export var seconds : float
 
 ##The events that have occured in this replay, using a nested resource Array.
 @export var events : Array[TrialEvent]

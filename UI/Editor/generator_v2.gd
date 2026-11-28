@@ -154,6 +154,8 @@ func _on_generate_pressed() -> void:
 	
 	try_shuffle_data()
 	
+	cur_data.date = Time.get_date_string_from_system()
+	
 	#Emit signal with new data, other scripts in Editor handle saving data
 	on_generate.emit(cur_data)
 
