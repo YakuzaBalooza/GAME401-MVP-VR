@@ -1,0 +1,371 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_g7t0a"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_gv4cy"]
+
+[sub_resource type="Resource" id="Resource_lrwjx"]
+script = ExtResource("1_g7t0a")
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_naggl"]
+script = ExtResource("1_g7t0a")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_ct2vx"]
+script = ExtResource("1_g7t0a")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_u430u"]
+script = ExtResource("1_g7t0a")
+item_id = 3
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_ycsia"]
+script = ExtResource("1_g7t0a")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_fg77j"]
+script = ExtResource("1_g7t0a")
+item_id = 5
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_7dks8"]
+script = ExtResource("1_g7t0a")
+item_id = 6
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_vpwwg"]
+script = ExtResource("1_g7t0a")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_hxd2e"]
+script = ExtResource("1_g7t0a")
+item_id = 8
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_nbnug"]
+script = ExtResource("1_g7t0a")
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_1wyol"]
+script = ExtResource("1_g7t0a")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_xrna8"]
+script = ExtResource("1_g7t0a")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_i8qnw"]
+script = ExtResource("1_g7t0a")
+item_id = 3
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_f027d"]
+script = ExtResource("1_g7t0a")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_4abxm"]
+script = ExtResource("1_g7t0a")
+item_id = 5
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_r44w3"]
+script = ExtResource("1_g7t0a")
+item_id = 6
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_5yj26"]
+script = ExtResource("1_g7t0a")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_3j7ye"]
+script = ExtResource("1_g7t0a")
+item_id = 8
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_rukqd"]
+script = ExtResource("1_g7t0a")
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_l4kis"]
+script = ExtResource("1_g7t0a")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_imedp"]
+script = ExtResource("1_g7t0a")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_04skx"]
+script = ExtResource("1_g7t0a")
+item_id = 3
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_xural"]
+script = ExtResource("1_g7t0a")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_68ifw"]
+script = ExtResource("1_g7t0a")
+item_id = 5
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_bcqky"]
+script = ExtResource("1_g7t0a")
+item_id = 6
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_1aism"]
+script = ExtResource("1_g7t0a")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_eer01"]
+script = ExtResource("1_g7t0a")
+item_id = 8
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_gpvkp"]
+script = ExtResource("1_g7t0a")
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_mga13"]
+script = ExtResource("1_g7t0a")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_m6yl4"]
+script = ExtResource("1_g7t0a")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_gqhtm"]
+script = ExtResource("1_g7t0a")
+item_id = 3
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_p4evi"]
+script = ExtResource("1_g7t0a")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_7ua6f"]
+script = ExtResource("1_g7t0a")
+item_id = 5
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_c7l3g"]
+script = ExtResource("1_g7t0a")
+item_id = 6
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_ci8qb"]
+script = ExtResource("1_g7t0a")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_q7bq3"]
+script = ExtResource("1_g7t0a")
+item_id = 8
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_825ff"]
+script = ExtResource("1_g7t0a")
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_ki4f6"]
+script = ExtResource("1_g7t0a")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_xxfuk"]
+script = ExtResource("1_g7t0a")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[sub_resource type="Resource" id="Resource_36ied"]
+script = ExtResource("1_g7t0a")
+item_id = 3
+mesh = "Bottle"
+rotation = "Down"
+time_rise = 0.86
+time_wait = 1.72
+time_fall = 0.86
+
+[resource]
+script = ExtResource("2_gv4cy")
+name = "41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94"
+date = "2026-11-28"
+events = Array[ExtResource("1_g7t0a")]([SubResource("Resource_lrwjx"), SubResource("Resource_naggl"), SubResource("Resource_ct2vx"), SubResource("Resource_u430u"), SubResource("Resource_ycsia"), SubResource("Resource_fg77j"), SubResource("Resource_7dks8"), SubResource("Resource_vpwwg"), SubResource("Resource_hxd2e"), SubResource("Resource_nbnug"), SubResource("Resource_1wyol"), SubResource("Resource_xrna8"), SubResource("Resource_i8qnw"), SubResource("Resource_f027d"), SubResource("Resource_4abxm"), SubResource("Resource_r44w3"), SubResource("Resource_5yj26"), SubResource("Resource_3j7ye"), SubResource("Resource_rukqd"), SubResource("Resource_l4kis"), SubResource("Resource_imedp"), SubResource("Resource_04skx"), SubResource("Resource_xural"), SubResource("Resource_68ifw"), SubResource("Resource_bcqky"), SubResource("Resource_1aism"), SubResource("Resource_eer01"), SubResource("Resource_gpvkp"), SubResource("Resource_mga13"), SubResource("Resource_m6yl4"), SubResource("Resource_gqhtm"), SubResource("Resource_p4evi"), SubResource("Resource_7ua6f"), SubResource("Resource_c7l3g"), SubResource("Resource_ci8qb"), SubResource("Resource_q7bq3"), SubResource("Resource_825ff"), SubResource("Resource_ki4f6"), SubResource("Resource_xxfuk"), SubResource("Resource_36ied")])
+NumTrials = 41
+RandoSeed = 4
+Meshes = Array[String](["Bottle", "Bell", "Ashtray"])
+Rotations = Array[String](["Down"])
+ItemActScale = 0.86
+ItemActDelay = 4.94

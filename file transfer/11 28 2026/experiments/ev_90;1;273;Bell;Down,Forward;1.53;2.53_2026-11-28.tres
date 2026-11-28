@@ -1,0 +1,808 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_4fcfu"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_euspl"]
+
+[sub_resource type="Resource" id="Resource_uiag0"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ouv5r"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_5c5fd"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_wxgu1"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_thpjd"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_a8wdp"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_vpnlv"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ar2jm"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_vp5j7"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_7ic4d"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_5xhh8"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ou05l"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_6j42c"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_otsmf"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_tyyhl"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_wjvey"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_fe6cc"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_fx3l3"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_012n4"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_i4sop"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_djg7e"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_x0otc"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_wmi6r"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_fdfij"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_vt6fa"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_lej6b"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_w3wk1"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_q6fol"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_23mxq"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_u1ei2"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ilq0l"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ve6bq"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_m0oi7"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ygmt1"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_j04sb"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_l217g"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_yow0c"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_65wer"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_sbcpf"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_rujji"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_a3urv"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_1pp1r"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_onfmb"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_xj1n4"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_kwa80"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_4gjgm"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_kmshh"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_8srkr"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_dpjnx"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_q6sys"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_rankt"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_cgjhl"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_e0pnx"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_d1pjd"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_tawh3"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_1fmhl"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_02vog"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_4t63x"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_6ogj5"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_kkpna"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_p5lag"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_ujj5e"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_m5bd8"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_i0j2c"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_o0ycx"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_k2vs7"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_0hhvl"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_d35tm"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_40wud"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_abwmw"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_15uwx"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_axgex"]
+script = ExtResource("1_4fcfu")
+item_id = 3
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_pf2ci"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_p1lix"]
+script = ExtResource("1_4fcfu")
+item_id = 1
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_df55w"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_v70yi"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_doky3"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_citsr"]
+script = ExtResource("1_4fcfu")
+item_id = 8
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_hdo2c"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_u1m80"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_iwmk2"]
+script = ExtResource("1_4fcfu")
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_dl832"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_fn5p3"]
+script = ExtResource("1_4fcfu")
+item_id = 2
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_vch7x"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_xxpc4"]
+script = ExtResource("1_4fcfu")
+item_id = 6
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_63ing"]
+script = ExtResource("1_4fcfu")
+item_id = 4
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_c654p"]
+script = ExtResource("1_4fcfu")
+item_id = 7
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_hey1s"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Down"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[sub_resource type="Resource" id="Resource_xd1pl"]
+script = ExtResource("1_4fcfu")
+item_id = 5
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 1.53
+time_wait = 3.06
+time_fall = 1.53
+
+[resource]
+script = ExtResource("2_euspl")
+name = "90;1;273;Bell;Down,Forward;1.53;2.53"
+date = "2026-11-28"
+events = Array[ExtResource("1_4fcfu")]([SubResource("Resource_uiag0"), SubResource("Resource_ouv5r"), SubResource("Resource_5c5fd"), SubResource("Resource_wxgu1"), SubResource("Resource_thpjd"), SubResource("Resource_a8wdp"), SubResource("Resource_vpnlv"), SubResource("Resource_ar2jm"), SubResource("Resource_vp5j7"), SubResource("Resource_7ic4d"), SubResource("Resource_5xhh8"), SubResource("Resource_ou05l"), SubResource("Resource_6j42c"), SubResource("Resource_otsmf"), SubResource("Resource_tyyhl"), SubResource("Resource_wjvey"), SubResource("Resource_fe6cc"), SubResource("Resource_fx3l3"), SubResource("Resource_012n4"), SubResource("Resource_i4sop"), SubResource("Resource_djg7e"), SubResource("Resource_x0otc"), SubResource("Resource_wmi6r"), SubResource("Resource_fdfij"), SubResource("Resource_vt6fa"), SubResource("Resource_lej6b"), SubResource("Resource_w3wk1"), SubResource("Resource_q6fol"), SubResource("Resource_23mxq"), SubResource("Resource_u1ei2"), SubResource("Resource_ilq0l"), SubResource("Resource_ve6bq"), SubResource("Resource_m0oi7"), SubResource("Resource_ygmt1"), SubResource("Resource_j04sb"), SubResource("Resource_l217g"), SubResource("Resource_yow0c"), SubResource("Resource_65wer"), SubResource("Resource_sbcpf"), SubResource("Resource_rujji"), SubResource("Resource_a3urv"), SubResource("Resource_1pp1r"), SubResource("Resource_onfmb"), SubResource("Resource_xj1n4"), SubResource("Resource_kwa80"), SubResource("Resource_4gjgm"), SubResource("Resource_kmshh"), SubResource("Resource_8srkr"), SubResource("Resource_dpjnx"), SubResource("Resource_q6sys"), SubResource("Resource_rankt"), SubResource("Resource_cgjhl"), SubResource("Resource_e0pnx"), SubResource("Resource_d1pjd"), SubResource("Resource_tawh3"), SubResource("Resource_1fmhl"), SubResource("Resource_02vog"), SubResource("Resource_4t63x"), SubResource("Resource_6ogj5"), SubResource("Resource_kkpna"), SubResource("Resource_p5lag"), SubResource("Resource_ujj5e"), SubResource("Resource_m5bd8"), SubResource("Resource_i0j2c"), SubResource("Resource_o0ycx"), SubResource("Resource_k2vs7"), SubResource("Resource_0hhvl"), SubResource("Resource_d35tm"), SubResource("Resource_40wud"), SubResource("Resource_abwmw"), SubResource("Resource_15uwx"), SubResource("Resource_axgex"), SubResource("Resource_pf2ci"), SubResource("Resource_p1lix"), SubResource("Resource_df55w"), SubResource("Resource_v70yi"), SubResource("Resource_doky3"), SubResource("Resource_citsr"), SubResource("Resource_hdo2c"), SubResource("Resource_u1m80"), SubResource("Resource_iwmk2"), SubResource("Resource_dl832"), SubResource("Resource_fn5p3"), SubResource("Resource_vch7x"), SubResource("Resource_xxpc4"), SubResource("Resource_63ing"), SubResource("Resource_c654p"), SubResource("Resource_hey1s"), SubResource("Resource_xd1pl")])
+NumTrials = 90
+Randomize = true
+RandoSeed = 273
+Meshes = Array[String](["Bell"])
+Rotations = Array[String](["Down", "Forward"])
+ItemActScale = 1.53
+ItemActDelay = 2.53
