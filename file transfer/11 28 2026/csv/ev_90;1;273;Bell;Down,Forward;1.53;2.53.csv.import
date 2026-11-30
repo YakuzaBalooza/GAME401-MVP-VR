@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://jwa4x2sd4r2u"
+
+[deps]
+
+files=["res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.Mesh.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.Rotation.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeRise.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeWait.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeFall.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeDelay.translation"]
+
+source_file="res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.csv"
+dest_files=["res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.Mesh.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.Rotation.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeRise.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeWait.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeFall.translation", "res://file transfer/11 28 2026/csv/ev_90;1;273;Bell;Down,Forward;1.53;2.53.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

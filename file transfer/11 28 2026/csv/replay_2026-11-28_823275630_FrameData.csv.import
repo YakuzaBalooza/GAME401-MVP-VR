@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b8jvy4hvpil6m"
+
+[deps]
+
+files=["res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.Game Time.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.What.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.LHand Transform.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.LHand Gesture.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.RHand Transform.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.RHand Gesture.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.Camera Transform.translation"]
+
+source_file="res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.csv"
+dest_files=["res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.Game Time.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.What.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.LHand Transform.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.LHand Gesture.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.RHand Transform.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.RHand Gesture.translation", "res://file transfer/11 28 2026/csv/replay_2026-11-28_823275630_FrameData.Camera Transform.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

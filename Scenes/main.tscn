@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://bymg1qpy1tu2w" path="res://Assets/Hand/RightHandHumanoid.gltf" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Globals/replay_mgr.gd" id="3_8gbba"]
+[ext_resource type="ArrayMesh" uid="uid://bjfvohvv6vf1p" path="res://Assets/Controller/controller_left.res" id="3_ynf5e"]
 [ext_resource type="Texture2D" uid="uid://d5webhwjwbls" path="res://Assets/Env/env_carpet.png" id="4_6bp64"]
+[ext_resource type="ArrayMesh" uid="uid://dkpqdk66w63w1" path="res://Assets/Controller/controller_right.res" id="5_hptm8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21xkr"]
 size = Vector3(0.1, 0.1, 0.2)
@@ -52,9 +54,14 @@ shape = SubResource("BoxShape3D_21xkr")
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/LeftHand" unique_id=332195959 instance=ExtResource("2_21xkr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
+visible = false
 
-[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 1864911081) index="1" unique_id=1602118794]
+[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 895288746) index="1" unique_id=1602118794]
 bone_update = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=1594134764]
+transform = Transform3D(-0.65, 0, -5.6824803e-08, 0, 0.65, 0, 5.6824803e-08, 0, -0.65, 0, 0.025, -0.015)
+mesh = ExtResource("3_ynf5e")
 
 [node name="RightHand" type="XRNode3D" parent="XROrigin3D" unique_id=1263927729]
 unique_name_in_owner = true
@@ -69,10 +76,15 @@ shape = SubResource("BoxShape3D_21xkr")
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/RightHand" unique_id=1107182026 instance=ExtResource("3_6bp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
+visible = false
 
-[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 1493318290) index="1" unique_id=1178775019]
+[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 470600236) index="1" unique_id=1178775019]
 hand_tracker = &"/user/hand_tracker/right"
 bone_update = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=1096333567]
+transform = Transform3D(-0.65, 0, -5.6824803e-08, 0, 0.65, 0, 5.6824803e-08, 0, -0.65, 0, 0.025, -0.015)
+mesh = ExtResource("5_hptm8")
 
 [node name="Environment" type="Node3D" parent="." unique_id=1217847796]
 

@@ -62,10 +62,8 @@ func _physics_process(delta: float) -> void:
 		new.frame = frame
 		new.game_time = Global.round_to_dec(time, 2)
 		new.hand_left_transform = %LeftHand.transform
-		#new.hand_left_gesture = str(%LeftHand.pose.name)
 		new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)
 		new.hand_right_transform = %RightHand.transform
-		#new.hand_right_gesture = str(%RightHand.pose.name)
 		new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
 		new.cam_transform = %XRCamera3D.transform
 		frame_data.append(new)
@@ -81,10 +79,8 @@ func add_replay_event(s: String) -> void:
 		new.game_time = Global.round_to_dec(time, 2)
 		new.what = s
 		new.hand_left_transform = %LeftHand.transform
-		#new.hand_left_gesture = str(%LeftHand.get_pose().name)
 		new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)
 		new.hand_right_transform = %RightHand.transform
-		#new.hand_right_gesture = str(%RightHand.get_pose().name)
 		new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
 		new.cam_transform = %XRCamera3D.transform
 		cur_data.events.append(new)

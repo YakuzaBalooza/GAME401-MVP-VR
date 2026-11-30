@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bl6cydk34kibw"
+
+[deps]
+
+files=["res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.Mesh.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.Rotation.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeRise.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeWait.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeFall.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeDelay.translation"]
+
+source_file="res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.csv"
+dest_files=["res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.Mesh.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.Rotation.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeRise.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeWait.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeFall.translation", "res://file transfer/11 28 2026/csv/ev_41;0;4;Bottle,Bell,Ashtray;Down;0.86;4.94.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
