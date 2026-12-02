@@ -84,3 +84,8 @@ func add_replay_event(s: String) -> void:
 		new.hand_right_velocity = last_pos_right.distance_to(cur_pos_left)
 		new.cam_transform = %XRCamera3D.transform
 		cur_data.events.append(new)
+
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("MainQuit"):
+		replay_stop()
+		get_tree().change_scene_to_file("res://UI/Opening/opening.tscn")

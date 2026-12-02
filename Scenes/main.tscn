@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://d2vobciwcg8b7"]
 
 [ext_resource type="Script" uid="uid://bqq0g2debr71y" path="res://Scenes/main.gd" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://3gjkc6qju2n3" path="res://Assets/Hand/LeftHandHumanoid.gltf" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://ddfikoj2h4xmr" path="res://Obj/Board/board.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://1df3p23agwye" path="res://Assets/env_room.tscn" id="2_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://bymg1qpy1tu2w" path="res://Assets/Hand/RightHandHumanoid.gltf" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://c66g6ruwr6j8d" path="res://Globals/replay_mgr.gd" id="3_8gbba"]
-[ext_resource type="ArrayMesh" uid="uid://bjfvohvv6vf1p" path="res://Assets/Controller/controller_left.res" id="3_ynf5e"]
+[ext_resource type="ArrayMesh" uid="uid://eio2yjilvax4" path="res://Assets/Controller/controller_left.res" id="3_ynf5e"]
 [ext_resource type="Texture2D" uid="uid://d5webhwjwbls" path="res://Assets/Env/env_carpet.png" id="4_6bp64"]
-[ext_resource type="ArrayMesh" uid="uid://dkpqdk66w63w1" path="res://Assets/Controller/controller_right.res" id="5_hptm8"]
+[ext_resource type="ArrayMesh" uid="uid://cixm3gfwdfnq3" path="res://Assets/Controller/controller_right.res" id="5_hptm8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21xkr"]
 size = Vector3(0.1, 0.1, 0.2)
@@ -17,19 +15,19 @@ size = Vector3(0.1, 0.1, 0.2)
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_bo1nx"]
+[sub_resource type="Sky" id="Sky_6bp64"]
 sky_material = SubResource("ProceduralSkyMaterial_jjgbg")
 
 [sub_resource type="Environment" id="Environment_8gbba"]
 background_mode = 2
-sky = SubResource("Sky_bo1nx")
+sky = SubResource("Sky_6bp64")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_344ge"]
 albedo_texture = ExtResource("4_6bp64")
 uv1_scale = Vector3(4, 4, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_21xkr"]
-material = SubResource("StandardMaterial3D_21xkr")
+material = SubResource("StandardMaterial3D_344ge")
 size = Vector2(10, 10)
 
 [node name="Main" type="Node3D" unique_id=1528990105]
@@ -52,13 +50,6 @@ collision_mask = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/Area3D" unique_id=1751020160]
 shape = SubResource("BoxShape3D_21xkr")
 
-[node name="LeftHandHumanoid2" parent="XROrigin3D/LeftHand" unique_id=332195959 instance=ExtResource("2_21xkr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
-visible = false
-
-[node name="XRHandModL" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(332195959, 895288746) index="1" unique_id=1602118794]
-bone_update = 1
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=1594134764]
 transform = Transform3D(-0.65, 0, -5.6824803e-08, 0, 0.65, 0, 5.6824803e-08, 0, -0.65, 0, 0.025, -0.015)
 mesh = ExtResource("3_ynf5e")
@@ -73,14 +64,6 @@ collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/Area3D" unique_id=199392766]
 shape = SubResource("BoxShape3D_21xkr")
-
-[node name="RightHandHumanoid2" parent="XROrigin3D/RightHand" unique_id=1107182026 instance=ExtResource("3_6bp64")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.049999982)
-visible = false
-
-[node name="XRHandModR" type="XRHandModifier3D" parent="XROrigin3D/RightHand/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1107182026, 470600236) index="1" unique_id=1178775019]
-hand_tracker = &"/user/hand_tracker/right"
-bone_update = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=1096333567]
 transform = Transform3D(-0.65, 0, -5.6824803e-08, 0, 0.65, 0, 5.6824803e-08, 0, -0.65, 0, 0.025, -0.015)
@@ -108,6 +91,3 @@ transform = Transform3D(0.35, 0, 0, 0, 0.09058665, -0.33807403, 0, 0.33807403, 0
 [node name="ReplayMgr" type="Node3D" parent="." unique_id=1366493940]
 script = ExtResource("3_8gbba")
 metadata/_custom_type_script = "uid://c66g6ruwr6j8d"
-
-[editable path="XROrigin3D/LeftHand/LeftHandHumanoid2"]
-[editable path="XROrigin3D/RightHand/RightHandHumanoid2"]

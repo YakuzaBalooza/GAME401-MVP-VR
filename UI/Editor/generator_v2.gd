@@ -35,6 +35,7 @@ func update_text() -> void:
 ##Else, return false and prompt an error for the data that is invalid.
 func determine_generation() -> void:
 	var string : String = %TextEdit.text #Save TextEdit text to local var for convenience
+	errors.clear()
 	
 	#First check that we have the right slice count (parameters) present.
 	#If not, return error.
@@ -99,6 +100,20 @@ func determine_generation() -> void:
 	#If we had invalid meshes, return error with list of meshes.
 	if rot_error.size() > 0:
 		errors.append("The following rotations are invalid: " + str(rot_error))
+	
+	#Check that ItemActDelay is a number, if not return error.
+	num = (string.get_slice(";", 5))
+	if num.is_valid_float():
+		cur_data.ItemActDelay = abs(float(num))
+	else:
+		errors.append("Item action delay is not a number.")
+	
+	#Check that ItemActScale is a number, if not return error.
+	num = (string.get_slice(";", 6))
+	if num.is_valid_float():
+		cur_data.ItemActScale = abs(float(num))
+	else:
+		errors.append("Item action scale is not a number.")
 	
 	%Error.hide()
 
