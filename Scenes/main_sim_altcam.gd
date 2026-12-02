@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 		var look_dir := Input.get_vector("LookLeft", "LookRight", "LookUp", "LookDown", 0.5)
 		if look_dir:
 			cam.rotate_x(look_dir.y * -delta * rot_speed)
+			cam.rotation.x = clampf(cam.rotation.x, -80, 80)
 			rotate_y(look_dir.x * -delta * rot_speed)
 		
 		var y : float = 0.0

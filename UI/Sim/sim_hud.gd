@@ -14,6 +14,7 @@ var event_queue : Array[TrialEvent]
 
 func _ready() -> void:
 	btn_desc(3)
+	$Controls.hide()
 
 func btn_desc(i: int) -> void:
 	%Desc.text = Descriptions[i]
@@ -121,6 +122,7 @@ func add_event_to_ui(s: TrialEvent) -> void:
 
 func _on_camera_pressed() -> void:
 	try_cam_change.emit()
+	$Controls.visible = !$Controls.visible
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://UI/Opening/opening.tscn")

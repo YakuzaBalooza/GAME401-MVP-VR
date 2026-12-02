@@ -36,6 +36,7 @@ func update_text() -> void:
 func determine_generation() -> void:
 	var string : String = %TextEdit.text #Save TextEdit text to local var for convenience
 	errors.clear()
+	$AnimationPlayer.stop()
 	
 	#First check that we have the right slice count (parameters) present.
 	#If not, return error.
@@ -45,6 +46,10 @@ func determine_generation() -> void:
 		var e := "Incorrect parameter count, expected %s but got %s instead."
 		e = e % [str(b), str(a)]
 		errors.append(e)
+	#If correct param count present, check to ensure last param isn't empty.
+	#If it is empty, then it is deemed invalid and returns error.
+	elif string.get_slice(";", string.get_slice_count(";")-1).is_empty():
+		errors.append("Last parameter is empty, please provide valid input.")
 	
 	#NumTrials is absolute of slice 0's number, converted to an integer.
 	var num : String = string.get_slice(";", 0)
@@ -129,6 +134,7 @@ func _on_generate_pressed() -> void:
 		text = text.left(text.length() - 1)
 		%Error.text = text
 		%Error.show()
+		$AnimationPlayer.play("Error")
 		return
 	cur_data.name = %TextEdit.text
 	

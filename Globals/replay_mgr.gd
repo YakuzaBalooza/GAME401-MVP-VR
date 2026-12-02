@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		#Save information from this frame to frame data array
 		var new : TrialEvent = TrialEvent.new()
 		new.frame = frame
-		new.game_time = Global.round_to_dec(time, 2)
+		new.game_time = time
 		new.hand_left_transform = %LeftHand.transform
 		new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)
 		new.hand_right_transform = %RightHand.transform
@@ -76,7 +76,7 @@ func add_replay_event(s: String) -> void:
 	if replay_running:
 		var new : TrialEvent = TrialEvent.new()
 		new.frame = frame
-		new.game_time = Global.round_to_dec(time, 2)
+		new.game_time = time
 		new.what = s
 		new.hand_left_transform = %LeftHand.transform
 		new.hand_left_velocity = last_pos_left.distance_to(cur_pos_left)

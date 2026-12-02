@@ -4,6 +4,43 @@
 [ext_resource type="Theme" uid="uid://bke48weafd0vw" path="res://Assets/Font/TxtGeneral.tres" id="4_57w3c"]
 [ext_resource type="Theme" uid="uid://be5mjra2qj4tu" path="res://Assets/Font/TxtSmall.tres" id="5_551sx"]
 
+[sub_resource type="Animation" id="Animation_7o364"]
+resource_name = "Error"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/TextEdit/Error:self_modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.1254902, 0.0627451, 1), Color(1, 0.5833334, 0.5, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_alup7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/TextEdit/Error:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.1254902, 0.0627451, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_alup7"]
+_data = {
+&"Error": SubResource("Animation_7o364"),
+&"RESET": SubResource("Animation_alup7")
+}
+
 [node name="GeneratorV2" type="Panel" unique_id=682178863]
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,6 +78,7 @@ autowrap_mode = 2
 
 [node name="Error" type="Label" parent="MarginContainer/VBoxContainer/TextEdit" unique_id=1607492815]
 unique_name_in_owner = true
+self_modulate = Color(1, 0.1254902, 0.0627451, 1)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -78,6 +116,10 @@ tooltip_text = "Click to generate game scenario data.
 Data will only be created if parameters are valid. If these are invalid, a warning message will appear."
 theme = ExtResource("4_57w3c")
 text = "Save as New"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1707413657]
+libraries/ = SubResource("AnimationLibrary_alup7")
+speed_scale = 0.5
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Random" to="." method="_on_random_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_generate_pressed"]

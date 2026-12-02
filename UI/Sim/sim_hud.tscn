@@ -263,6 +263,103 @@ tooltip_text = "Click to return to the main menu."
 theme = ExtResource("2_8liaa")
 text = "Back"
 
+[node name="Controls" type="Panel" parent="." unique_id=898008800]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -184.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "This panel contains information about the currently loaded replay, such as its randomization seed and its duration."
+theme = ExtResource("2_8liaa")
+
+[node name="MarginContainer" type="MarginContainer" parent="Controls" unique_id=2032440585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls/MarginContainer" unique_id=246944805]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls/MarginContainer/VBoxContainer" unique_id=1643963550]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Camera Controls"
+
+[node name="GridContainer" type="GridContainer" parent="Controls/MarginContainer/VBoxContainer" unique_id=1523066719]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ctrl" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=1185166546]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Move Around:"
+
+[node name="ctrl2" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=1210678366]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "WASD"
+horizontal_alignment = 2
+
+[node name="ctrl3" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=782949355]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Look Around:"
+
+[node name="ctrl4" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=967775465]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Arrow Keys"
+horizontal_alignment = 2
+
+[node name="ctrl5" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=46873409]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Rise:"
+
+[node name="ctrl6" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=1251500261]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Spacebar"
+horizontal_alignment = 2
+
+[node name="ctrl7" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=794228307]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Fall:"
+
+[node name="ctrl8" type="Label" parent="Controls/MarginContainer/VBoxContainer/GridContainer" unique_id=1142733726]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_8liaa")
+text = "Left Shift"
+horizontal_alignment = 2
+
 [connection signal="mouse_entered" from="Btns/Load" to="." method="_on_load_mouse_entered"]
 [connection signal="mouse_exited" from="Btns/Load" to="." method="_on_load_mouse_exited"]
 [connection signal="pressed" from="Btns/Load" to="." method="_on_load_pressed"]
