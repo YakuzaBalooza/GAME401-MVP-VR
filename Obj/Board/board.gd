@@ -37,16 +37,6 @@ func event_step() -> void:
 		event_id += 1
 		await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
 	stop_game()
-	
-	#if event_id < Global.cur_data.events.size():
-		#var event : ItemEvent = Global.cur_data.events[event_id]
-		#var item : Item = $Items.get_child(event.item_id)
-		#item.process_event(event)
-		#event_id += 1
-		#await get_tree().create_timer(Global.cur_data.ItemActDelay).timeout
-	#else:
-		#stop_game()
-		#event_id = 0
 
 func _process(_delta: float) -> void:
 	%Score.text = str(Global.score)

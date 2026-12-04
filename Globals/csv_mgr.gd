@@ -56,7 +56,7 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 
 func get_csv_head() -> PackedStringArray:
 	match file_type:
-		0: return ["Frame", "Game Time", "What", "LHand Transform", "LHand Gesture", "RHand Transform", "RHand Gesture", "Camera Transform"]
+		0: return ["Frame", "Game Time", "What", "LHand Transform", "RHand Transform", "Camera Transform"]
 		1: return ["Name", "ID", "Color"]
 		2: return ["Item ID", "Mesh", "Rotation", "TimeRise", "TimeWait", "TimeFall", "TimeDelay"]
 	push_warning("Type ID " + str(file_type) + "not defined; what is it?")
