@@ -80,7 +80,6 @@ func process_frame(f: int) -> void:
 func _on_reset_pressed() -> void:
 	Global.whack_active = false
 	Global.score = 0
-	Global.whack_time_left = 0
 	get_tree().reload_current_scene()
 
 func _on_load_mouse_entered() -> void:

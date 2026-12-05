@@ -54,11 +54,17 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 	#Close the file to save it
 	file.close()
 
+##Returns the header (first row) for this CSV file, based on file_type (set elsewhere).
 func get_csv_head() -> PackedStringArray:
 	match file_type:
-		0: return ["Frame", "Game Time", "What", "LHand Transform", "RHand Transform", "Camera Transform"]
-		1: return ["Name", "ID", "Color"]
-		2: return ["Item ID", "Mesh", "Rotation", "TimeRise", "TimeWait", "TimeFall", "TimeDelay"]
+		0: #TrialEvent CSV type
+			return ["Frame", "Game Time", "What", "LHand Transform", "RHand Transform", "Camera Transform"]
+		1: #Test CSV type
+			return ["Name", "ID", "Color"]
+		2: #ItemEvent CSV type
+			return ["Item ID", "Mesh", "Rotation", "TimeRise", "TimeWait", "TimeFall", "TimeDelay"]
+	
+	#If file_type is not in set range, push warning and return empty header
 	push_warning("Type ID " + str(file_type) + "not defined; what is it?")
 	return [""]
 

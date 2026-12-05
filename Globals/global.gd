@@ -1,32 +1,32 @@
 extends Node
+#Global holds variables that multiple different scripts use.
 
+##Reference to current RandomNumberGenerator (RNG).
 var rng : RandomNumberGenerator
 func _ready() -> void:
+	#Save new RNG reference and given initial seed
 	rng = RandomNumberGenerator.new()
 	rng.seed = randi()
-
-var time_elapsed : float = 0.0
-func _process(delta: float) -> void:
-	time_elapsed += delta
 
 ##The player's current score.
 var score : int = 0
 
 ##Whether the whack-a-mole game is active or not.
 var whack_active : bool = false
-##The current time left for whack-a-mole.
-var whack_time_left : float = 0.0
 
 ##The current ref to ReplayMgr.
 var replay_mgr : ReplayMgr
 
-##Current data to edit in Event Editor.
+##Current EventData loaded.
 var cur_data : EventData
 
-#Sourced from: https://forum.godotengine.org/t/how-to-round-to-a-specific-decimal-place/27552/3
+##Rounds given num to decimal place (digit).[br]
+##[br]
+##Sourced from: https://forum.godotengine.org/t/how-to-round-to-a-specific-decimal-place/27552/3
 func round_to_dec(num, digit) -> float:
 	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 
+##Rounds given Transform3D to decimal place (digit), for each axis.
 func round_transform_to_dec(num: Transform3D, digit) -> Transform3D:
 	var t : Transform3D = num
 	t.basis.x.x = round(t.basis.x.x * pow(10.0, digit)) / pow(10.0, digit)
