@@ -19,11 +19,11 @@ class_name EventData extends Resource
 @export var RandoSeed : int = 0
 ##The meshes to use in trials.
 @export var Meshes : Array[String] = ["Button", "Bell", "Bottle"]
-##The possible rotations items can appear in.
+##The possible rotations Items can appear in.
 @export var Rotations : Array[String] = ["Forward"]
 
 @export_group("Item Timers")
-##Scale of how long Items should take to do their events
+##Scale of how long Items should take to do their Events.
 @export var ItemActScale : float = 1.0
-##Time (in seconds) to wait between Board processing events
+##Time (in seconds) to wait between Board processing Events.
 @export var ItemActDelay : float = 2.0

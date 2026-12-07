@@ -3,9 +3,9 @@ class_name ItemEvent extends Resource
 
 ##The Item this Event is for.
 @export var item_id : int = 0
-##The mesh to switch to, if action is "rise".
+##The mesh to use for this Event.
 @export var mesh : String
-##The rotation of the Item, if action is "rise".
+##The rotation of the Item to use for this Event.
 @export var rotation : String
 
 @export_group("Timers")

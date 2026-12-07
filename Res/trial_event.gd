@@ -2,9 +2,9 @@ class_name TrialEvent extends Resource
 #TrialEvent holds information during a particular moment in an experiment.
 #This data struct is used both for Item events and for frame-based info.
 
-##The frame this event occured on.
+##The frame this event occurred on.
 @export var frame : int = 0
-##The game time this event occured at, gotten from delta calculation.
+##The game time this event occurred at, gotten from delta calculation.
 @export var game_time : float = 0.0
 ##Descriptor of event, formatted by event inducer.
 @export var what : String = ""

@@ -58,7 +58,7 @@ func save_csv(n: String, d: Array[Variant]) -> void:
 func get_csv_head() -> PackedStringArray:
 	match file_type:
 		0: #TrialEvent CSV type
-			return ["Frame", "Game Time", "What", "LHand Transform", "RHand Transform", "Camera Transform"]
+			return ["Frame", "Game Time", "What", "LHand Transform", "LHand Velocity", "RHand Transform", "RHand Velocity", "Camera Transform"]
 		1: #Test CSV type
 			return ["Name", "ID", "Color"]
 		2: #ItemEvent CSV type
@@ -73,8 +73,8 @@ func parse_trials() -> void:
 	file_type = 0
 	line_size = 7
 	for x in file_data:
-		var array = [x.frame, x.game_time, x.what, x.hand_left_transform, x.hand_left_gesture,
-		x.hand_right_transform, x.hand_right_gesture, x.cam_transform]
+		var array = [x.frame, x.game_time, x.what, x.hand_left_transform, x.hand_left_velocity, 
+		x.hand_right_transform, x.hand_right_velocity, x.cam_transform]
 		for i in array:
 			file_strings.append(str(i))
 
