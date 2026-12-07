@@ -1,4 +1,7 @@
 extends Control
+#TestCsv was used exclusively when first ensuring that CsvMgr worked properly.
+#As such, you can ignore this file. THis is also why the code is uncommented.
+#See CsvMgr for CSV save logic.
 
 #Referenced and adapted logic from:
 #https://forum.godotengine.org/t/problem-storing-csv-data-using-fileacces-store-csv-line/49092/7

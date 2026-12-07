@@ -1,4 +1,6 @@
 class_name TrialEvent extends Resource
+#TrialEvent holds information during a particular moment in an experiment.
+#This data struct is used both for Item events and for frame-based info.
 
 ##The frame this event occured on.
 @export var frame : int = 0

@@ -1,4 +1,7 @@
 class_name ReplayData extends Resource
+#ReplayData holds information used by the Simulator for playing back an experiment.
+#This includes the transforms of certain Nodes and the game events that were used.
+#Misc. information, like the date of creation and duration of gameplay, is also saved.
 
 ##The RNG seed used in this replay.
 @export var rng_seed : int

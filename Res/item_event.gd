@@ -1,4 +1,5 @@
 class_name ItemEvent extends Resource
+#ItemEvent holds information used by an Item to do gameplay actions.
 
 ##The Item this Event is for.
 @export var item_id : int = 0

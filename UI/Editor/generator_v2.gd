@@ -1,18 +1,20 @@
 extends Control
 
+##Emitted when data has been generated.
 signal on_generate(d: EventData)
-
+##Current EventData being worked with.
 var cur_data : EventData
-
+##Errors that were encountered during generation process.
 var errors : Array[String]
 
 func _ready() -> void:
+	#Initialize with empty EventData and reset error logic to default (empty)
 	cur_data = EventData.new()
 	%Error.hide()
 	errors.clear()
 
+##Updates TextEdit's text based on generation variables in current EventData.
 func update_text() -> void:
-	#Determine text to overwrite in TextEdit, based on new generation vars
 	var s : String = ""
 	s += str(cur_data.NumTrials) + ";"
 	s += str(int(cur_data.Randomize)) + ";"
@@ -136,6 +138,8 @@ func _on_generate_pressed() -> void:
 		%Error.show()
 		$AnimationPlayer.play("Error")
 		return
+	
+	#Otherwise, if no errors were found, continue as normal
 	cur_data.name = %TextEdit.text
 	
 	#Fill ItemEvents with empty/default res data
@@ -155,7 +159,7 @@ func _on_generate_pressed() -> void:
 		item_id += 1
 		if item_id >= 9: item_id = 0
 	
-	try_shuffle_data()
+	try_shuffle_data() #Attempt to shuffle data, if Randomize is enabled
 	
 	#Apply mesh data
 	var mesh_id : int = 0
@@ -164,7 +168,7 @@ func _on_generate_pressed() -> void:
 		mesh_id += 1
 		if mesh_id >= cur_data.Meshes.size(): mesh_id = 0
 	
-	try_shuffle_data()
+	try_shuffle_data() #Attempt to shuffle data, if Randomize is enabled
 	
 	#Apply rotation data
 	var rot_id : int = 0
@@ -173,24 +177,29 @@ func _on_generate_pressed() -> void:
 		rot_id += 1
 		if rot_id >= cur_data.Rotations.size(): rot_id = 0
 	
-	try_shuffle_data()
+	try_shuffle_data() #Attempt to shuffle data, if Randomize is enabled
 	
 	cur_data.date = Time.get_date_string_from_system()
 	
 	#Emit signal with new data, other scripts in Editor handle saving data
 	on_generate.emit(cur_data)
 
+##Attempt to shuffle data, if Randomize is true (1).
 func try_shuffle_data() -> void:
 	if cur_data.Randomize:
 		seed(cur_data.RandoSeed)
 		cur_data.events.shuffle()
 
+##Randomly create generation variables, then update display text to match.
 func _on_random_pressed() -> void:
+	#Randomize numerics
 	cur_data.NumTrials = randi_range(1,100)
 	cur_data.Randomize = bool(randi_range(0,1))
 	cur_data.RandoSeed = randi_range(0,999)
+	#Seed rando seed, so rand_range is predictable
 	seed(cur_data.RandoSeed)
 	
+	#Clear then set Meshes
 	cur_data.Meshes.clear()
 	var meshes : Array[String] = Data.MeshRes.keys()
 	for i in randi_range(1,meshes.size()-1):
@@ -198,6 +207,7 @@ func _on_random_pressed() -> void:
 		cur_data.Meshes.append(s)
 		meshes.erase(s)
 	
+	#Clear then set Rotations
 	cur_data.Rotations.clear()
 	var rots : Array[String] = Data.Rotations.keys()
 	for i in randi_range(1,rots.size()-1):
@@ -209,4 +219,5 @@ func _on_random_pressed() -> void:
 	cur_data.ItemActScale = Global.round_to_dec(randf_range(0.5, 2.0), 2)
 	cur_data.ItemActDelay = Global.round_to_dec(randf_range(2.0, 5.0), 2)
 	
+	#Finally, update displayed text (which is used when making data and saving)
 	update_text()

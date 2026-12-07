@@ -1,4 +1,6 @@
 extends Node3D
+#Main game scene's code script, exclusively used in OpenXR setup and processing.
+#See: https://docs.godotengine.org/en/stable/tutorials/xr/a_better_xr_start_script.html
 
 signal focus_lost
 signal focus_gained

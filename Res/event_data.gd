@@ -1,4 +1,7 @@
 class_name EventData extends Resource
+#EventData is the data struct used for game events during experiments.
+#It holds an array of ItemEvents for this purpose.
+#It also has the variables used in generating those ItemEvents.
 
 ##The name given to this resource.
 @export var name : String
