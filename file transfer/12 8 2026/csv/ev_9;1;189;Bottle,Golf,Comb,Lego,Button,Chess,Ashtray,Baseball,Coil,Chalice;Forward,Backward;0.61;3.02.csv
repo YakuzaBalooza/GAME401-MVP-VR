@@ -1,0 +1,9 @@
+Item ID,Mesh,Rotation,TimeRise,TimeWait,TimeFall,TimeDelay
+0,Bottle,Forward,3.02,6.04,3.02,2.0
+4,Baseball,Forward,3.02,6.04,3.02,2.0
+7,Ashtray,Backward,3.02,6.04,3.02,2.0
+5,Lego,Backward,3.02,6.04,3.02,2.0
+6,Golf,Forward,3.02,6.04,3.02,2.0
+3,Chess,Backward,3.02,6.04,3.02,2.0
+2,Button,Backward,3.02,6.04,3.02,2.0
+1,Comb,Forward,3.02,6.04,3.02,2.0

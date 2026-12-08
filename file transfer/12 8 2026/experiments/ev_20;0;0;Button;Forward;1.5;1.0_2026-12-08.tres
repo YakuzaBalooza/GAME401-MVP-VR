@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_yj1ud"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_jjgpm"]
+
+[sub_resource type="Resource" id="Resource_aqrjv"]
+script = ExtResource("1_yj1ud")
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_lc46k"]
+script = ExtResource("1_yj1ud")
+item_id = 1
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_c4jwl"]
+script = ExtResource("1_yj1ud")
+item_id = 2
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_5e01m"]
+script = ExtResource("1_yj1ud")
+item_id = 3
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_gvr5l"]
+script = ExtResource("1_yj1ud")
+item_id = 4
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_hjswe"]
+script = ExtResource("1_yj1ud")
+item_id = 5
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_prsi4"]
+script = ExtResource("1_yj1ud")
+item_id = 6
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_vtn0w"]
+script = ExtResource("1_yj1ud")
+item_id = 7
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_bxblj"]
+script = ExtResource("1_yj1ud")
+item_id = 8
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_ixmpi"]
+script = ExtResource("1_yj1ud")
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_x6h2m"]
+script = ExtResource("1_yj1ud")
+item_id = 1
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_16sv5"]
+script = ExtResource("1_yj1ud")
+item_id = 2
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_0685o"]
+script = ExtResource("1_yj1ud")
+item_id = 3
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_0y6dg"]
+script = ExtResource("1_yj1ud")
+item_id = 4
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_skjqd"]
+script = ExtResource("1_yj1ud")
+item_id = 5
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_11smk"]
+script = ExtResource("1_yj1ud")
+item_id = 6
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_7uhvg"]
+script = ExtResource("1_yj1ud")
+item_id = 7
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_g2d2n"]
+script = ExtResource("1_yj1ud")
+item_id = 8
+mesh = "Button"
+rotation = "Forward"
+
+[sub_resource type="Resource" id="Resource_230q0"]
+script = ExtResource("1_yj1ud")
+mesh = "Button"
+rotation = "Forward"
+
+[resource]
+script = ExtResource("2_jjgpm")
+name = "20;0;0;Button;Forward;1.5;1.0"
+date = "2026-12-08"
+events = Array[ExtResource("1_yj1ud")]([SubResource("Resource_aqrjv"), SubResource("Resource_lc46k"), SubResource("Resource_c4jwl"), SubResource("Resource_5e01m"), SubResource("Resource_gvr5l"), SubResource("Resource_hjswe"), SubResource("Resource_prsi4"), SubResource("Resource_vtn0w"), SubResource("Resource_bxblj"), SubResource("Resource_ixmpi"), SubResource("Resource_x6h2m"), SubResource("Resource_16sv5"), SubResource("Resource_0685o"), SubResource("Resource_0y6dg"), SubResource("Resource_skjqd"), SubResource("Resource_11smk"), SubResource("Resource_7uhvg"), SubResource("Resource_g2d2n"), SubResource("Resource_230q0")])
+Meshes = Array[String](["Button"])
+ItemActDelay = 1.5

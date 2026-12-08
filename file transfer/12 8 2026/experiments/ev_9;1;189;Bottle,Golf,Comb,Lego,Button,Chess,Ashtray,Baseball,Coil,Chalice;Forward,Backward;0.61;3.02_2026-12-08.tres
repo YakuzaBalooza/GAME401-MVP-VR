@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_12iuy"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_5hpjd"]
+
+[sub_resource type="Resource" id="Resource_m4im0"]
+script = ExtResource("1_12iuy")
+mesh = "Bottle"
+rotation = "Forward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_8i43m"]
+script = ExtResource("1_12iuy")
+item_id = 4
+mesh = "Baseball"
+rotation = "Forward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_d3ehk"]
+script = ExtResource("1_12iuy")
+item_id = 7
+mesh = "Ashtray"
+rotation = "Backward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_wdpne"]
+script = ExtResource("1_12iuy")
+item_id = 5
+mesh = "Lego"
+rotation = "Backward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_1ib0w"]
+script = ExtResource("1_12iuy")
+item_id = 6
+mesh = "Golf"
+rotation = "Forward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_02ng1"]
+script = ExtResource("1_12iuy")
+item_id = 3
+mesh = "Chess"
+rotation = "Backward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_heqfl"]
+script = ExtResource("1_12iuy")
+item_id = 2
+mesh = "Button"
+rotation = "Backward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[sub_resource type="Resource" id="Resource_i0838"]
+script = ExtResource("1_12iuy")
+item_id = 1
+mesh = "Comb"
+rotation = "Forward"
+time_rise = 3.02
+time_wait = 6.04
+time_fall = 3.02
+
+[resource]
+script = ExtResource("2_5hpjd")
+name = "9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02"
+date = "2026-12-08"
+events = Array[ExtResource("1_12iuy")]([SubResource("Resource_m4im0"), SubResource("Resource_8i43m"), SubResource("Resource_d3ehk"), SubResource("Resource_wdpne"), SubResource("Resource_1ib0w"), SubResource("Resource_02ng1"), SubResource("Resource_heqfl"), SubResource("Resource_i0838")])
+NumTrials = 9
+Randomize = true
+RandoSeed = 189
+Meshes = Array[String](["Bottle", "Golf", "Comb", "Lego", "Button", "Chess", "Ashtray", "Baseball", "Coil", "Chalice"])
+Rotations = Array[String](["Forward", "Backward"])
+ItemActScale = 3.02
+ItemActDelay = 0.61

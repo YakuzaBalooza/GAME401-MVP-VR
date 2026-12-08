@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_ub0tm"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_wcw5p"]
+
+[sub_resource type="Resource" id="Resource_8i16e"]
+script = ExtResource("1_ub0tm")
+mesh = "Bell"
+rotation = "Right"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_j8p61"]
+script = ExtResource("1_ub0tm")
+item_id = 1
+mesh = "Screw"
+rotation = "Backward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_1csj4"]
+script = ExtResource("1_ub0tm")
+item_id = 2
+mesh = "Comb"
+rotation = "Forward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_0no4d"]
+script = ExtResource("1_ub0tm")
+item_id = 3
+mesh = "Chalice"
+rotation = "Right"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_fd0ig"]
+script = ExtResource("1_ub0tm")
+item_id = 4
+mesh = "Baseball"
+rotation = "Backward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_luf48"]
+script = ExtResource("1_ub0tm")
+item_id = 5
+mesh = "Bottle"
+rotation = "Forward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_vh1sv"]
+script = ExtResource("1_ub0tm")
+item_id = 6
+mesh = "Ashtray"
+rotation = "Right"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_pdbqe"]
+script = ExtResource("1_ub0tm")
+item_id = 7
+mesh = "Golf"
+rotation = "Backward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_bjdxl"]
+script = ExtResource("1_ub0tm")
+item_id = 8
+mesh = "Bell"
+rotation = "Forward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_3yak1"]
+script = ExtResource("1_ub0tm")
+mesh = "Screw"
+rotation = "Right"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[sub_resource type="Resource" id="Resource_4ix5b"]
+script = ExtResource("1_ub0tm")
+item_id = 1
+mesh = "Comb"
+rotation = "Backward"
+time_rise = 3.95
+time_wait = 7.9
+time_fall = 3.95
+
+[resource]
+script = ExtResource("2_wcw5p")
+name = "12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95"
+date = "2026-12-08"
+events = Array[ExtResource("1_ub0tm")]([SubResource("Resource_8i16e"), SubResource("Resource_j8p61"), SubResource("Resource_1csj4"), SubResource("Resource_0no4d"), SubResource("Resource_fd0ig"), SubResource("Resource_luf48"), SubResource("Resource_vh1sv"), SubResource("Resource_pdbqe"), SubResource("Resource_bjdxl"), SubResource("Resource_3yak1"), SubResource("Resource_4ix5b")])
+NumTrials = 12
+RandoSeed = 385
+Meshes = Array[String](["Bell", "Screw", "Comb", "Chalice", "Baseball", "Bottle", "Ashtray", "Golf"])
+Rotations = Array[String](["Right", "Backward", "Forward"])
+ItemActScale = 3.95
+ItemActDelay = 1.01

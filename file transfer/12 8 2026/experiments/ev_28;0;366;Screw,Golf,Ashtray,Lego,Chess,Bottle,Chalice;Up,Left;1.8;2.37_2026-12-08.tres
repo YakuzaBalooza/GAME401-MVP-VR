@@ -1,0 +1,256 @@
+[gd_resource type="Resource" script_class="EventData" format=3]
+
+[ext_resource type="Script" path="res://Res/item_event.gd" id="1_msbnd"]
+[ext_resource type="Script" path="res://Res/event_data.gd" id="2_7l5ys"]
+
+[sub_resource type="Resource" id="Resource_8j850"]
+script = ExtResource("1_msbnd")
+mesh = "Screw"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_tgf5e"]
+script = ExtResource("1_msbnd")
+item_id = 1
+mesh = "Golf"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_es2jn"]
+script = ExtResource("1_msbnd")
+item_id = 2
+mesh = "Ashtray"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_g8x2g"]
+script = ExtResource("1_msbnd")
+item_id = 3
+mesh = "Lego"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_fkfkp"]
+script = ExtResource("1_msbnd")
+item_id = 4
+mesh = "Chess"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_5dj87"]
+script = ExtResource("1_msbnd")
+item_id = 5
+mesh = "Bottle"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_05ba5"]
+script = ExtResource("1_msbnd")
+item_id = 6
+mesh = "Chalice"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_yofs7"]
+script = ExtResource("1_msbnd")
+item_id = 7
+mesh = "Screw"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_3mexk"]
+script = ExtResource("1_msbnd")
+item_id = 8
+mesh = "Golf"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_a2blm"]
+script = ExtResource("1_msbnd")
+mesh = "Ashtray"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_6qoks"]
+script = ExtResource("1_msbnd")
+item_id = 1
+mesh = "Lego"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_v0r6u"]
+script = ExtResource("1_msbnd")
+item_id = 2
+mesh = "Chess"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_0p6ou"]
+script = ExtResource("1_msbnd")
+item_id = 3
+mesh = "Bottle"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_7c5js"]
+script = ExtResource("1_msbnd")
+item_id = 4
+mesh = "Chalice"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_mlmgt"]
+script = ExtResource("1_msbnd")
+item_id = 5
+mesh = "Screw"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_i7pkv"]
+script = ExtResource("1_msbnd")
+item_id = 6
+mesh = "Golf"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_w4s8c"]
+script = ExtResource("1_msbnd")
+item_id = 7
+mesh = "Ashtray"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_hw254"]
+script = ExtResource("1_msbnd")
+item_id = 8
+mesh = "Lego"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_jxgye"]
+script = ExtResource("1_msbnd")
+mesh = "Chess"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_267o8"]
+script = ExtResource("1_msbnd")
+item_id = 1
+mesh = "Bottle"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_hfhps"]
+script = ExtResource("1_msbnd")
+item_id = 2
+mesh = "Chalice"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_kwcl0"]
+script = ExtResource("1_msbnd")
+item_id = 3
+mesh = "Screw"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_88dni"]
+script = ExtResource("1_msbnd")
+item_id = 4
+mesh = "Golf"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_640ud"]
+script = ExtResource("1_msbnd")
+item_id = 5
+mesh = "Ashtray"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_h1byy"]
+script = ExtResource("1_msbnd")
+item_id = 6
+mesh = "Lego"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_st23y"]
+script = ExtResource("1_msbnd")
+item_id = 7
+mesh = "Chess"
+rotation = "Left"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[sub_resource type="Resource" id="Resource_qvpb1"]
+script = ExtResource("1_msbnd")
+item_id = 8
+mesh = "Bottle"
+rotation = "Up"
+time_rise = 2.37
+time_wait = 4.74
+time_fall = 2.37
+
+[resource]
+script = ExtResource("2_7l5ys")
+name = "28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37"
+date = "2026-12-08"
+events = Array[ExtResource("1_msbnd")]([SubResource("Resource_8j850"), SubResource("Resource_tgf5e"), SubResource("Resource_es2jn"), SubResource("Resource_g8x2g"), SubResource("Resource_fkfkp"), SubResource("Resource_5dj87"), SubResource("Resource_05ba5"), SubResource("Resource_yofs7"), SubResource("Resource_3mexk"), SubResource("Resource_a2blm"), SubResource("Resource_6qoks"), SubResource("Resource_v0r6u"), SubResource("Resource_0p6ou"), SubResource("Resource_7c5js"), SubResource("Resource_mlmgt"), SubResource("Resource_i7pkv"), SubResource("Resource_w4s8c"), SubResource("Resource_hw254"), SubResource("Resource_jxgye"), SubResource("Resource_267o8"), SubResource("Resource_hfhps"), SubResource("Resource_kwcl0"), SubResource("Resource_88dni"), SubResource("Resource_640ud"), SubResource("Resource_h1byy"), SubResource("Resource_st23y"), SubResource("Resource_qvpb1")])
+NumTrials = 28
+RandoSeed = 366
+Meshes = Array[String](["Screw", "Golf", "Ashtray", "Lego", "Chess", "Bottle", "Chalice"])
+Rotations = Array[String](["Up", "Left"])
+ItemActScale = 2.37
+ItemActDelay = 1.8
