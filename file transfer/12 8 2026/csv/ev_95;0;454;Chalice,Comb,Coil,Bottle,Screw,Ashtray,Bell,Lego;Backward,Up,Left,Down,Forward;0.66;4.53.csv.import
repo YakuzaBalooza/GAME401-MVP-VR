@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://85vt6d2rkpfy"
+
+[deps]
+
+files=["res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeDelay.translation"]
+
+source_file="res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.csv"
+dest_files=["res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_95;0;454;Chalice,Comb,Coil,Bottle,Screw,Ashtray,Bell,Lego;Backward,Up,Left,Down,Forward;0.66;4.53.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

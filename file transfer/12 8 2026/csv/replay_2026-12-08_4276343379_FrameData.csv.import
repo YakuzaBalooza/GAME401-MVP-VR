@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c3654t0wfd0qr"
+
+[deps]
+
+files=["res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.Button.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.Forward.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.2.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.2.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.translation"]
+
+source_file="res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.csv"
+dest_files=["res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.Button.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.Forward.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.2.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.2.0.translation", "res://file transfer/12 8 2026/csv/replay_2026-12-08_4276343379_FrameData.1.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

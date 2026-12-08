@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b2odrvbgaeowt"
+
+[deps]
+
+files=["res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeDelay.translation"]
+
+source_file="res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.csv"
+dest_files=["res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_28;0;366;Screw,Golf,Ashtray,Lego,Chess,Bottle,Chalice;Up,Left;1.8;2.37.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

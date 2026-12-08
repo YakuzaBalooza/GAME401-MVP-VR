@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://sob6gyhnueqp"
+
+[deps]
+
+files=["res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeDelay.translation"]
+
+source_file="res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.csv"
+dest_files=["res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_9;1;189;Bottle,Golf,Comb,Lego,Button,Chess,Ashtray,Baseball,Coil,Chalice;Forward,Backward;0.61;3.02.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

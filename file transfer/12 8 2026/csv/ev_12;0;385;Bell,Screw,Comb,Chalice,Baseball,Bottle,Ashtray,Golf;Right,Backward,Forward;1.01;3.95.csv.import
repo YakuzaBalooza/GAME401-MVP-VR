@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://xq8b4vdpqgan"
+
+[deps]
+
+files=["res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeDelay.translation"]
+
+source_file="res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.csv"
+dest_files=["res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.Mesh.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.Rotation.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeRise.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeWait.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeFall.translation", "res://file transfer/12 8 2026/csv/ev_12;0;385;Bell,Screw,Comb,Chalice,Baseball,Bottle,Ashtray,Golf;Right,Backward,Forward;1.01;3.95.TimeDelay.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
